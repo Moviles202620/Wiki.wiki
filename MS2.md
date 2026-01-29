@@ -243,8 +243,80 @@ This validates whether seat reservation and capacity management would reduce str
 **Why this question was selected:**  
 This closing question captures the user’s highest-priority need and helps define the core problem statement.
 
+---
+
+### Interview Summary
+[Interview Summary](https://youtu.be/NgML1magAXY)
 
 ---
+
+Situations -> University Transportation Problem Interview
+
+---
+
+### Situation 1: Unpredictable Commute Times
+
+**What**  
+Students experience high levels of uncertainty regarding their arrival time to campus.
+
+**How**  
+Even when leaving home at similar times every day, students may arrive 15 to 30 minutes earlier or later than expected due to traffic congestion, overcrowded buses, or long waiting times at stops.
+
+**Why**  
+Public transportation systems do not provide reliable, real-time, student-specific information, forcing students to overcompensate by leaving earlier than necessary.
+
+---
+
+### Situation 2: Overcrowding and Lack of Guaranteed Access
+
+**What**  
+Students often do not know whether they will be able to board a bus during peak commuting hours.
+
+**How**  
+Buses fill up quickly in the morning and afternoon, requiring students to wait for multiple buses or travel standing for long periods, increasing physical discomfort and stress.
+
+**Why**  
+There is no capacity management or reservation system in place to regulate demand or guarantee access for students commuting to campus.
+
+---
+
+### Situation 3: Safety Concerns During Early and Late Commutes
+
+**What**  
+Students feel less safe commuting early in the morning or late at night.
+
+**How**  
+Waiting alone at bus stops, poor lighting, and uncertainty about arrival times increase anxiety, leading students to choose more expensive transportation options such as ride-hailing services.
+
+**Why**  
+The lack of official, university-managed transportation options reduces perceived safety and trust in existing public alternatives.
+
+---
+
+### Situation 4: Transportation Costs Limit Campus Engagement
+
+**What**  
+Transportation costs influence students’ decisions to remain on campus beyond mandatory academic activities.
+
+**How**  
+Students avoid staying late for group work, events, or extracurricular activities due to the high cost of safe transportation options at night.
+
+**Why**  
+Affordable, predictable, and safe transportation alternatives are limited, forcing students to prioritize cost over engagement and participation.
+
+---
+
+### Situation 5: Openness to University-Managed, Real-Time Transportation Solutions
+
+**What**  
+Students show strong interest in a university-organized shuttle system with real-time tracking and seat reservation.
+
+**How**  
+Features such as fixed schedules, guaranteed seating, and live bus location tracking increase trust and reduce commuting-related stress.
+
+**Why**  
+Students are accustomed to digital services that optimize time and reduce uncertainty, and they value institutional solutions that improve daily routines.
+
 
 ## Interview 3: [Insert Name / Topic]
 *…and so on for all remaining interviews.*

@@ -158,9 +158,8 @@ Students are already accustomed to digital services in other aspects of their li
 
 ## Interview 2: Reserve Spot and Know in Real Time the Location of University Buses
 
-
 ### Overview
-**Interviewee:** Mateo Rincón Zarrate 
+**Interviewee:** David Hernández Asaf
 **Topic:** University Transportation & Shuttle System Problem  
 
 The interview was originally designed with **twelve planned questions**. During the conversation, **no additional follow-up questions** emerged, as the interviewee provided detailed responses that sufficiently addressed the research objectives.

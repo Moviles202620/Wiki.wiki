@@ -94,12 +94,12 @@ This follow-up explores the underlying causes of cashier delays to validate the 
 **Why this question was selected:**  
 This question helps understand the potential impact of the proposed solution on time management and behavior.
 
-# Interview Summary
+## Interview Summary
 [Interview Summary](https://youtu.be/NgML1magAXY)
 
-# Situations -> Pick & Go Food Problem Interview
+## Situations -> Pick & Go Food Problem Interview
 
-## Situation 1: Limited Time Between Classes
+### Situation 1: Limited Time Between Classes
 
 **What**  
 Students have very limited time between classes to buy and consume a complete meal on campus.
@@ -112,7 +112,7 @@ The university class schedule is dense, and class locations are spread across ca
 
 ---
 
-## Situation 2: Long Waiting Times at Food Locations
+### Situation 2: Long Waiting Times at Food Locations
 
 **What**  
 Waiting times at campus food locations are perceived as excessive by students.
@@ -125,7 +125,7 @@ Most food vendors rely on traditional in-person ordering and payment systems, cr
 
 ---
 
-## Situation 3: Skipping or Rushing Meals Due to Time Pressure
+### Situation 3: Skipping or Rushing Meals Due to Time Pressure
 
 **What**  
 Students frequently skip meals or rush through them due to time constraints.
@@ -138,7 +138,7 @@ The fear of being late to class outweighs the importance of having a proper meal
 
 ---
 
-## Situation 4: Openness to Digital Pre-Ordering Solutions
+### Situation 4: Openness to Digital Pre-Ordering Solutions
 
 **What**  
 Students show interest in solutions that reduce waiting time, such as food pre-ordering applications.

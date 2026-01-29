@@ -1,4 +1,3 @@
-Welcome to the Sprint 1 wiki!
 
 # Problem List 
 1. Reserve Occasional Jobs App

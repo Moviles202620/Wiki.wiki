@@ -329,52 +329,74 @@ This interview aims to explore how students manage their meals near university c
 Why this question was selected:
 This question provides context about the student’s daily routine, class distribution, and overall time pressure during the day.
 
+---
+
 #### 2. During a regular day on campus, when do you usually find time to eat?
 
 Why this question was selected:
 Instead of focusing only on time gaps, this question explores when meals realistically fit into the student’s schedule.
+
+---
 
 #### 3. How much time do you usually have available to buy and eat food between classes?
 
 Why this question was selected:
 This directly addresses time constraints and allows comparison with other interviews.
 
+---
+
 #### 4. Do you usually eat at restaurants near the university or inside campus? Why?
 
 Why this question was selected:
 This expands the scope slightly to include nearby restaurants, aligning with the Pick & Go concept.
+
+---
 
 #### 5. What are the main reasons you choose one food place over another?
 
 Why this question was selected:
 This explores decision-making factors such as speed, price, convenience, or food quality.
 
+---
+
 #### 6. Can you describe your experience the last time you bought food near the university?
 
 Why this question was selected:
 By focusing on a concrete example, this question helps uncover real pain points in the process.
+
+---
 
 #### 7. At what point in the food-buying process do you feel you lose the most time?
 
 Why this question was selected:
 This helps identify bottlenecks and validate assumptions about waiting times.
 
+---
+
 #### 8. Have long lines or waiting times ever made you change your eating plans?
 
 Why this question was selected:
 This assesses how waiting times directly affect student behavior and habits.
+
+---
 
 #### 9. Have you ever ordered food in advance using an app or website?
 
 Why this question was selected:
 This evaluates prior experience with pre-ordering systems, which can influence adoption.
 
+---
+
 #### 10. How do you feel about ordering and paying for food through a mobile app instead of in person?
 
 Why this question was selected:
 This explores comfort levels, trust, and potential barriers related to digital payments.
 
+---
+
 #### 11. What features would make a food pre-ordering app useful for you as a student?
 
 Why this question was selected:
 This identifies user expectations and helps prioritize features for Pick & Go.
+
+---

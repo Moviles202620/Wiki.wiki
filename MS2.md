@@ -1,9 +1,9 @@
 
 # Problem List 
-1. Reserve Occasional Jobs App
+1. Pick & Go app for Restaurants nearby the universities
 2. Reserve Spot and Know in Real Time the Ubication of Universities Buses
-3. Pick & Go app for Restaurants nearby the universities
-4. Tutoring by and for students
+3. Tutoring by and for students
+4. Reserve Occasional Jobs App
 
 # Interview Structure
 

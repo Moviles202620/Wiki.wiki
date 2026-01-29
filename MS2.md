@@ -400,3 +400,10 @@ This explores comfort levels, trust, and potential barriers related to digital p
 This identifies user expectations and helps prioritize features for Pick & Go.
 
 ---
+
+### Interview Summary
+[Interview Summary]()
+
+---
+
+### Situations -> Pick & Go Food Problem Interview

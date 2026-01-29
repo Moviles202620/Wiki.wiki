@@ -410,3 +410,13 @@ This identifies user expectations and helps prioritize features for Pick & Go.
 ---
 
 ### Situations -> Pick & Go Food Problem Interview
+
+
+---
+
+## Interview 4: Mobile app for occasional jobs
+
+### Overview
+**Interviewer #1:** Guillermo Hernández  
+**Interviewer #2:** Andrés Cárdenas  
+**Topic:** Problematic in occasional jobs at Uniandes  

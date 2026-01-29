@@ -10,4 +10,5 @@ Welcome to the Sprint 1 wiki!
 * Santiago Reyes interview - Pick & Go food app Problem
 
 The interview had ten questions planned and over the conversation two more questions pop up because a particular point caught my attention. Those questions were: 
-    *ghj
+    
+*ghj

@@ -8,9 +8,9 @@
 # Interview Structure
 
 Below are the interviews conducted for Sprint 1. Each interview is separated clearly with its own subsections for overview, context, questions, follow-ups, summary, and situations.
-- [Interview 1: Pick & Go – Food App Problem](url)
-- [Interview 2: Reserve Spot and Know in Real Time the Location of University Buses](url)
-- [Interview 3: Pick & Go – Food App Problem](url)
+- [Interview 1: Pick & Go – Food App Problem](https://github.com/Moviles202620/Wiki/wiki/MS2#interview-1-pick--go--food-app-problem)
+- [Interview 2: Reserve Spot and Know in Real Time the Location of University Buses](https://github.com/Moviles202620/Wiki/wiki/MS2#interview-2-reserve-spot-and-know-in-real-time-the-location-of-university-buses)
+- [Interview 3: Pick & Go – Food App Problem](https://github.com/Moviles202620/Wiki/wiki/MS2#interview-3-pick--go--food-app-for-restaurants-problem)
 
 ---
 

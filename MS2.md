@@ -17,7 +17,7 @@ Below are the interviews conducted for Sprint 1. Each interview is separated cle
 ## Interview 1: Pick & Go – Food App Problem
 
 ### Overview
-**Interviewee:** Santiago Reyes  
+**Interviewer:** Santiago Reyes  
 **Topic:** Pick & Go – Food App Problem  
 
 The interview was originally designed with **ten planned questions**. During the conversation, **two additional follow-up questions** emerged after specific points raised by the interviewee sparked further interest.

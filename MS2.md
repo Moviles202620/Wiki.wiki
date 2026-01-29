@@ -18,81 +18,50 @@ Below are the interviews conducted for Sprint 1. Each interview is separated cle
 **Interviewee:** Santiago Reyes  
 **Topic:** Pick & Go – Food App Problem  
 
-This interview had **ten planned questions**, and **two additional follow-up questions** emerged during the conversation based on the participant’s responses.
+The interview was originally designed with **ten planned questions**. During the conversation, **two additional follow-up questions** emerged after specific points raised by the interviewee sparked further interest.
 
 ### Interview Context
-The purpose of this interview was to understand a real problem faced by students at the University of Los Andes: the limited time between classes to purchase meals.  
+The purpose of this interview was to understand a real problem faced by students at the University of Los Andes in their daily routines. Specifically, the interview focused on the limited time students have between classes to purchase one of their three main meals during the day.
 
-The Pick & Go app was selected as a potential solution because it allows students to order food online, pay via app or at the cashier, and pick up their order. One assumption is that a significant portion of wasted time occurs at the cashier.
+The Pick & Go food app was selected as a potential solution because it aims to help students save and better manage their time. The core idea of the application is to allow users to order food online, pay through the app or at the cashier, and then simply pick up their order.
+
+One of the main assumptions behind this solution is that a significant portion of the waiting time is spent at the cashier, making it a key problem to be addressed.
 
 ### Planned Questions
-1. Can you describe your typical daily schedule on campus?  
-   *Why selected:* Establish context about class density and routines.  
-
-2. How much time do you usually have between classes to eat?  
-   *Why selected:* Measures time constraints for meals.  
-
-3. Where do you usually buy your meals on campus?  
-   *Why selected:* Identifies common food locations.  
-
-4. What factors influence your decision when choosing where to eat (time, price, distance, quality)?  
-   *Why selected:* Explores priorities and trade-offs.  
-
-5. Can you walk me through the process of buying food from start to finish?  
-   *Why selected:* Maps pain points and inefficiencies.  
-
-6. Which part of the process is most time-consuming?  
-   *Why selected:* Validates the cashier bottleneck assumption.  
-
-7. Have you ever skipped or rushed a meal due to time constraints?  
-   *Why selected:* Assesses impact on student behavior.  
-
-8. Have you used apps to order food in advance?  
-   *Why selected:* Evaluates familiarity with pre-ordering systems.  
-
-9. How comfortable are you paying via a mobile app?  
-   *Why selected:* Checks adoption barriers for digital payment.  
-
-10. What would motivate you to use a food pre-ordering app?  
-   *Why selected:* Identifies value drivers and expectations.
-
-### Emergent Follow-Up Questions
-11. You mentioned waiting at the cashier takes a long time—what usually causes that delay?  
-    *Why selected:* Explores underlying causes of delays.
-
-12. If food were ready when you arrived, how would that change your routine?  
-    *Why selected:* Examines the potential impact of the solution.
-
-### Interview Summary
-[Interview Summary Video](https://youtu.be/NgML1magAXY)
-
-### Situations
-#### Situation 1: Limited Time Between Classes
-**What:** Students have very limited time to buy meals.  
-**How:** Only 30 minutes or less between classes; must walk, wait, order, pay, eat.  
-**Why:** Dense class schedule and dispersed locations.
-
-#### Situation 2: Long Waiting Times at Food Locations
-**What:** Queues and delays are excessive.  
-**How:** Long lines at peak hours, cashier bottleneck.  
-**Why:** Traditional in-person ordering systems create congestion.
-
-#### Situation 3: Skipping or Rushing Meals
-**What:** Students skip or rush meals.  
-**How:** Avoid long lines or eat quickly; choose fast food.  
-**Why:** Time pressure outweighs meal quality or nutrition.
-
-#### Situation 4: Openness to Digital Pre-Ordering
-**What:** Students are interested in pre-order apps.  
-**How:** Comfortable using apps for ordering and payment.  
-**Why:** Familiar with digital services; value time optimization.
+#### 1. Can you describe your typical daily schedule on campus?
+**Why this question was selected:**  
+This question establishes context about class density, time availability, and daily routines on campus.
 
 ---
 
-## Interview 2: [Interview Name or Topic]
-*Duplicate the structure above for each additional interview, replacing the participant name, topic, context, questions, summary, and situations.*
+#### 2. How much time do you usually have between classes to eat?
+**Why this question was selected:**  
+It directly assesses the time constraints students face when trying to have meals during the day.
 
 ---
 
-## Interview 3: [Interview Name or Topic]
-*…and so on for all interviews.*
+#### 3. Where do you usually buy your meals on campus?
+**Why this question was selected:**  
+This helps identify common food locations and existing alternatives used by students.
+
+---
+
+#### 4. What factors influence your decision when choosing where to eat (e.g., time, price, distance, quality)?
+**Why this question was selected:**  
+It explores students’ priorities and trade-offs, particularly the importance of time compared to other factors.
+
+---
+
+#### 5. Can you walk me through the process of buying food on campus from start to finish?
+**Why this question was selected:**  
+This allows the identification of pain points, inefficiencies, and delays in the current food purchasing process.
+
+---
+
+#### 6. Which part of the food purchasing process do you find most time-consuming?
+**Why this question was selected:**  
+This question helps validate the assumption that waiting at the cashier is a major source of delay.
+
+---
+
+#### 7. Have you eve

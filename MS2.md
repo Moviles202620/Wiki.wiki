@@ -8,6 +8,9 @@
 # Interview Structure
 
 Below are the interviews conducted for Sprint 1. Each interview is separated clearly with its own subsections for overview, context, questions, follow-ups, summary, and situations.
+- [Interview 1: Pick & Go – Food App Problem](url)
+- [Interview 2: Reserve Spot and Know in Real Time the Location of University Buses](url)
+- [Interview 3: Pick & Go – Food App Problem](url)
 
 ---
 
@@ -316,7 +319,7 @@ Features such as fixed schedules, guaranteed seating, and live bus location trac
 Students are accustomed to digital services that optimize time and reduce uncertainty, and they value institutional solutions that improve daily routines.
 
 
-## Interview 3: Pick & Go – Food App for Restaurants near Universities
+## Interview 3: Pick & Go – Food App for Restaurants Problem
 ### Overview
 Interviewer: Isabella Lozano  
 Topic: Pick & Go – Food App for Restaurants near Universities

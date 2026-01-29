@@ -156,8 +156,93 @@ Students are already accustomed to digital services in other aspects of their li
 
 ---
 
-## Interview 2: [Insert Name / Topic]
-*Duplicate the structure above for the second interview, replacing participant info, context, questions, summary, and situations.*
+## Interview 2: Reserve Spot and Know in Real Time the Location of University Buses
+
+
+### Overview
+**Interviewee:** Mateo Rincón Zarrate 
+**Topic:** University Transportation & Shuttle System Problem  
+
+The interview was originally designed with **twelve planned questions**. During the conversation, **no additional follow-up questions** emerged, as the interviewee provided detailed responses that sufficiently addressed the research objectives.
+
+### Interview Context
+The purpose of this interview was to understand a real problem faced by students at the University of Los Andes in their daily commute to and from campus. Specifically, the interview focused on issues such as unpredictability of arrival times, overcrowding during peak hours, safety concerns, and transportation costs.
+
+The *Reserve Spot and Know in Real Time the Location of University Buses* application was selected as a potential solution because it aims to help students better manage their time and reduce stress associated with commuting. The core idea of the application is to allow users to join bus routes by zones, reserve a seat in advance, and track university buses in real time.
+
+One of the main assumptions behind this solution is that **lack of predictability and absence of guaranteed seating** are major contributors to students’ dissatisfaction with their daily commute.
+
+### Planned Questions
+#### 1. Can you tell me a bit about yourself and your daily routine related to going to campus?
+**Why this question was selected:**  
+This question establishes context about the student’s lifestyle, commuting distance, and reliance on transportation as part of their daily routine.
+
+---
+
+#### 2. How do you usually commute to university?
+**Why this question was selected:**  
+This helps identify current commuting methods and existing transportation alternatives used by students.
+
+---
+
+#### 3. What does a “good” commute day look like for you, and what does a “bad” one look like?
+**Why this question was selected:**  
+It explores the emotional and experiential aspects of commuting, highlighting what students value and what causes frustration.
+
+---
+
+#### 4. What are the main frustrations or difficulties you face when commuting to campus, especially during peak hours?
+**Why this question was selected:**  
+This allows the identification of recurring pain points such as overcrowding, delays, and lack of information.
+
+---
+
+#### 5. How predictable is your commute time? Do you often arrive earlier or later than expected? Why?
+**Why this question was selected:**  
+This directly evaluates uncertainty in commuting and validates predictability as a core problem to be addressed.
+
+---
+
+#### 6. How safe do you feel while commuting to and from campus, especially early in the morning or late at night?
+**Why this question was selected:**  
+Safety is a key factor influencing transportation decisions, particularly outside daytime hours.
+
+---
+
+#### 7. How much does transportation cost influence your daily decisions?
+**Why this question was selected:**  
+This assesses the financial impact of commuting and how cost affects student behavior and participation on campus.
+
+---
+
+#### 8. Do you currently use any apps or digital tools to plan or track your commute? Why or why not?
+**Why this question was selected:**  
+This evaluates current technology usage and highlights gaps in existing navigation or transportation tools.
+
+---
+
+#### 9. What information do you usually wish you had before leaving home for campus?
+**Why this question was selected:**  
+This identifies unmet information needs (e.g., delays, crowding, ETA) that a mobile app could address.
+
+---
+
+#### 10. If there were a university-organized shuttle system by zones with fixed schedules, what would be the most important thing for you to trust and use it?
+**Why this question was selected:**  
+This explores adoption factors such as reliability, transparency, and institutional trust.
+
+---
+
+#### 11. How important would it be for you to reserve a seat in advance instead of just showing up? Why?
+**Why this question was selected:**  
+This validates whether seat reservation and capacity management would reduce stress and improve predictability.
+
+---
+
+#### 12. If you could change one thing about your daily commute to campus, what would it be and why?
+**Why this question was selected:**  
+This closing question captures the user’s highest-priority need and helps define the core problem statement.
+
 
 ---
 

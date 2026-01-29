@@ -245,7 +245,7 @@ This closing question captures the user’s highest-priority need and helps defi
 ---
 
 ### Interview Summary
-[Interview Summary](https://youtu.be/NgML1magAXY)
+[Interview Summary](https://youtu.be/5sHkJ9oq4hQ?feature=shared)
 
 ---
 

@@ -24,7 +24,8 @@ Below are the interviews conducted for Sprint 1. Each interview is separated cle
 
 # Journey Maps
 - [Journey Map #1: Mobile app for occasional jobs]()
-file:///C:/Users/User/Downloads/Student%20Working%20in%20Occasional%20Jobs%20(Uniandes).pdf
+
+https://www.canva.com/design/DAG_22etXtU/NWufhy5zLJCObzB1ZZ_EyA/edit?utm_content=DAG_22etXtU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
 
 - [Jorney Map #2: Reserve Spot and Know in Real Time the Location of University Buses]()
 

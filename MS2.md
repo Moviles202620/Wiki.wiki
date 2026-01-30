@@ -529,14 +529,14 @@ The absence of a reliable and centralized tracking system shifts responsibility 
 
 ---
 
-[Interview #4](https://www.youtube.com/watch?v=PmVrqliOagg)
+
 
 
 ---
 
 ### Interview Summary by interviewer #2
 
-
+https://youtu.be/qgOBik-wBPk
 ---
 ## **Situations → Occasional Jobs Management Interview by interviewer #2**
 

@@ -417,7 +417,7 @@ This identifies user expectations and helps prioritize features for Pick & Go.
 Interview 4: Mobile App for Occasional Jobs
 Overview
 
-**Interviewer #1:** Guillermo Hernández
+Interviewer #1: Guillermo Hernández
 Interviewer #2: Andrés Cárdenas
 Interviewees: Uniandes Students (Occasional Jobs Worker)
 ---

@@ -16,6 +16,7 @@ Below are the interviews conducted for Sprint 1. Each interview is separated cle
 
 # Journey Maps
 [Jorney Map #1: Mobile app for occasional jobs]()
+
 [Jorney Map #2: Reserve Spot and Know in Real Time the Location of University Buses]()
 
 ---

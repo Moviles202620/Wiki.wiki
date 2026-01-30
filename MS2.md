@@ -462,3 +462,4 @@ Emergent Follow-Up Question
 7. If there had been a single mobile app to manage applications, hours, and payment status, how do you think your experience would have changed?
 Why this question was selected:
 This follow-up question emerged naturally to explore how a centralized digital solution could address the issues mentioned by the interviewee and to validate the relevance of a mobile app as a potential solution.
+---

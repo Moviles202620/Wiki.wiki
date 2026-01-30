@@ -4,6 +4,7 @@
 2. Reserve Spot and Know in Real Time the Ubication of Universities Buses
 3. Tutoring by and for students
 4. Reserve Occasional Jobs App
+---
 
 # Interview Structure
 
@@ -19,6 +20,12 @@ Below are the interviews conducted for Sprint 1. Each interview is separated cle
 - [Jorney Map #2: Reserve Spot and Know in Real Time the Location of University Buses]()
 
 ---
+
+# Brainstorming process and Solutions
+
+---
+
+# Solution Prototype
 
 ## Interview 1: Pick & Go – Food App Problem
 

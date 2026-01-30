@@ -27,6 +27,8 @@ Below are the interviews conducted for Sprint 1. Each interview is separated cle
 
 # Solution Prototype
 
+---
+
 ## Interview 1: Pick & Go – Food App Problem
 
 ### Overview

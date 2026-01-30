@@ -553,8 +553,7 @@ Once tasks are completed and hours are submitted, there is rarely any formal con
 The system is designed purely for administrative compliance rather than for closing the loop with feedback, confirmation, and acknowledgment of student work.
 
 ---
-## Interview 5: Tutoring by and for students
-
+# ## Interview 3: Pick & Go – Food App for Restaurants Problem
 ### Overview
 **Interviewer:** Nicolás Torres  
 **Topic:** Tutoring by and for students  

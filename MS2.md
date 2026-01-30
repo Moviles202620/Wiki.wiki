@@ -553,3 +553,123 @@ Once tasks are completed and hours are submitted, there is rarely any formal con
 The system is designed purely for administrative compliance rather than for closing the loop with feedback, confirmation, and acknowledgment of student work.
 
 ---
+## Interview 5: Tutoring by and for students
+
+### Overview
+**Interviewer:** Nicolás Torres  
+**Topic:** Tutoring by and for students  
+
+The interview was originally designed with **ten planned questions**. 
+
+### Interview Context
+The purpose of this interview was to understand student's experience with academic difficulties and how they feel about the support mechanisms they use to overcome them. Specifically, the interview focuses on peer tutoring, which serves as a resource for students who need academic help and as an activity for those students who act a tutors.
+
+The concept of tutoring by and for students is based on the idea that students can support each other academically, given their shared context and understanding of academic demands, which also represents a more accesible, relatable and flexible system to work.
+
+### **Planned Questions**
+**1. Can you describe your current academic workload this semester?**
+
+Why this question was selected:
+This question establishes context regarding course difficulty, credit load, and overall academic pressure faced by the student.
+
+**2. Have you experienced academic difficulties in any course during your studies?**
+
+Why this question was selected:
+It helps determine whether the student has faced situations where academic support might be needed.
+
+**3. When you struggle with a topic, what do you usually do first to try to understand it?**
+
+Why this question was selected:
+This explores the student’s natural problem-solving behavior and whether they seek help independently or from others.
+
+**4. Have you ever received academic help from another student (informal or formal tutoring)?**
+
+Why this question was selected:
+This directly assesses prior exposure to peer tutoring experiences.
+
+**5. Can you describe that tutoring experience and how it helped (or didn’t help) you?**
+
+Why this question was selected:
+This allows deeper insight into the effectiveness, strengths, and weaknesses of peer tutoring from the student’s perspective.
+
+**6. What challenges, if any, do you face when seeking academic help from professors or institutional services?**
+
+Why this question was selected:
+This helps validate the assumption that traditional academic support may have accessibility or comfort barriers.
+
+**7. Have you ever helped another student understand a topic or course content?**
+
+Why this question was selected:
+This explores the student’s experience as a potential tutor and their willingness to support peers.
+
+**8. What motivates or discourages you from acting as a tutor for other students?**
+
+Why this question was selected:
+This question identifies incentives and barriers for students to participate as tutors.
+
+**9. How do you think peer tutoring compares to other forms of academic support (e.g., professor office hours, monitors, online resources)?**
+
+Why this question was selected:
+It evaluates perceived value and relative effectiveness of peer tutoring.
+
+**10. What features or conditions would make you more likely to use or participate in a peer tutoring program?**
+
+Why this question was selected:
+This helps identify key requirements, expectations, and design considerations for a tutoring-by-students model.
+
+---
+
+### Interview Summary
+[Interview Summary](https://youtu.be/NgML1magAXY)
+
+---
+
+### Situations -> Pick & Go Food Problem Interview
+
+#### Situation 1: Limited Time Between Classes
+**What**  
+Students have very limited time between classes to buy and consume a complete meal on campus.
+
+**How**  
+Between consecutive classes, students often have 30 minutes or less, during which they must walk to a food location, wait in line, order, pay, and eat. This tight schedule forces them to prioritize speed over comfort or food quality.
+
+**Why**  
+The university class schedule is dense, and class locations are spread across campus. As a result, students cannot afford long waiting times without risking tardiness to their next class.
+
+---
+
+#### Situation 2: Long Waiting Times at Food Locations
+**What**  
+Waiting times at campus food locations are perceived as excessive by students.
+
+**How**  
+Students experience long queues, especially during peak hours. A significant portion of this delay occurs at the cashier, where ordering and payment are handled sequentially for each customer.
+
+**Why**  
+Most food vendors rely on traditional in-person ordering and payment systems, creating bottlenecks during high-demand periods when many students attempt to buy food simultaneously.
+
+---
+
+#### Situation 3: Skipping or Rushing Meals Due to Time Pressure
+**What**  
+Students frequently skip meals or rush through them due to time constraints.
+
+**How**  
+When students see long lines or realize they do not have enough time, they choose to skip eating altogether, eat very quickly, or buy less nutritious fast-food options.
+
+**Why**  
+The fear of being late to class outweighs the importance of having a proper meal, leading students to compromise their eating habits in favor of punctuality.
+
+---
+
+#### Situation 4: Openness to Digital Pre-Ordering Solutions
+**What**  
+Students show interest in solutions that reduce waiting time, such as food pre-ordering applications.
+
+**How**  
+Students are generally comfortable using mobile apps to place orders and make payments, especially if it guarantees that their food will be ready upon arrival.
+
+**Why**  
+Students are already accustomed to digital services in other aspects of their lives and value tools that help them optimize time and reduce uncertainty during their daily routines.
+
+---

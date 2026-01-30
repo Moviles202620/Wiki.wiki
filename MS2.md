@@ -666,8 +666,8 @@ Students do not always rely on professors or institutional academic support when
 Students experience conflict schedules whit their teachers and TAs, while they also feel intimidated because teachers might feel that they are there because they didn't pay enough attention during class. Sometimes students might also have questions outside of attention hours, leaving them with no one to answer their questions.
 
 **Why**
-
 Power dynamics, limited availability, and a lack of flexibility make traditional academic support less accessible for many students.
+
 ---
 
 #### Situation 3: Informal Peer Tutoring Happens Naturally but Is Unstructured
@@ -681,8 +681,8 @@ Students often help each other academically in class, through social media or fr
 Friends, classmates, or study groups explain topics before exams, share notes, or solve exercises together, usually through messaging apps or quick in-person meetings. Other students look for help or offer their services through social media such as Instagram.
 
 **Why**
-
 Peers share similar academic experiences, language, and perspectives, making explanations feel more relatable and easier to understand than formal instruction.
+
 ---
 
 #### Situation 4: Willingness to Participate in Peer Tutoring Given the Right Conditions

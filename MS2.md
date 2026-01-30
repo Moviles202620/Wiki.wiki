@@ -480,55 +480,55 @@ This follow-up question emerged naturally to explore how a centralized digital s
 ---
 ## **Situations → Occasional Jobs Management Interview by interviewer #1**
 
-### **Situation 1: Fragmented Discovery and Application Channels**
+### **Situation 1: Unclear Job Requirements and Expectations**
 
 **What**  
-Students rely on multiple informal and formal channels to discover and apply for occasional job opportunities.
+Students often start occasional jobs without having a clear understanding of their responsibilities, schedules, or expected workload.
 
 **How**  
-Job opportunities are communicated through WhatsApp groups, informal messages from supervisors, and occasional updates on university web pages. Students must actively monitor several platforms to stay informed and apply on time.
+Job details are usually communicated informally or verbally, sometimes after the student has already been selected. This leads to confusion about exact tasks, working hours, or duration of the job.
 
 **Why**  
-There is no centralized system for publishing and managing occasional job opportunities, forcing departments to use ad hoc communication tools that fragment information and create uncertainty for students.
+There is no standardized format or platform to clearly define and document job descriptions, responsibilities, and expectations before students begin working.
 
 ---
 
-### **Situation 2: Manual Attendance and Hour Registration Causes Inconsistencies**
+### **Situation 2: Delays and Bottlenecks in Approval Processes**
 
 **What**  
-Worked hours and attendance records are frequently inconsistent or incomplete.
+Approval of worked hours and administrative validations frequently take longer than expected.
 
 **How**  
-Attendance is confirmed through manual methods such as Google Forms or surveys, which depend on correct submission and later consolidation by administrative staff. Errors in this process often lead to missing or incorrect hour records.
+Students must wait for supervisors or administrative staff to manually review submissions, which can be delayed due to workload, miscommunication, or missing information.
 
 **Why**  
-The process relies on self-reporting and manual validation rather than an automated or system-tracked mechanism, increasing the likelihood of human error during data collection and consolidation.
+The approval workflow is fragmented across emails, forms, and internal systems, with no clear ownership or automated notifications to ensure timely validation.
 
 ---
 
-### **Situation 3: Lack of Transparency in Payment Generates Mistrust**
+### **Situation 3: High Dependence on Direct Communication with Supervisors**
 
 **What**  
-Students lack clear visibility into how their worked hours translate into approved payments.
+Students depend heavily on direct communication with supervisors to resolve doubts or issues related to their jobs.
 
 **How**  
-Payment approval occurs after students request it, and discrepancies are often discovered late in the process. When differences arise, students must provide proof of attendance or negotiate corrections with administrative staff.
+Questions about hours, approvals, or payments are handled through private messages or emails, requiring repeated follow-ups and increasing communication overhead.
 
 **Why**  
-There is no real-time, centralized view of approved hours and payment status, making the process dependent on trust and retrospective verification instead of transparent records.
+There is no shared, centralized source of truth where both students and supervisors can see the same updated information regarding job status and progress.
 
 ---
 
-### **Situation 4: Students Create Personal Workarounds to Protect Themselves**
+### **Situation 4: Limited Feedback and Recognition of Student Work**
 
 **What**  
-Students adopt personal strategies to compensate for gaps in the official process.
+Students receive little to no feedback on their performance or confirmation that their work has been properly acknowledged.
 
 **How**  
-They keep personal evidence such as photos of activities, saved form submissions, or mental records of worked hours to ensure they can defend their claims in case of discrepancies.
+Once tasks are completed and hours are submitted, there is rarely any formal confirmation beyond eventual payment, leaving students unsure if their contribution was valued or recorded correctly.
 
 **Why**  
-The absence of a reliable and centralized tracking system shifts responsibility to students, increasing cognitive load and forcing them to manage administrative risks individually.
+The system is designed purely for administrative compliance rather than for closing the loop with feedback, confirmation, and acknowledgment of student work.
 
 ---
 

@@ -14,7 +14,7 @@ Below are the interviews conducted for Sprint 1. Each interview is separated cle
 - [Interview 2: Reserve Spot and Know in Real Time the Location of University Buses](https://github.com/Moviles202620/Wiki/wiki/MS2#interview-2-reserve-spot-and-know-in-real-time-the-location-of-university-buses)
 - [Interview 3: Pick & Go – Food App Problem](https://github.com/Moviles202620/Wiki/wiki/MS2#interview-3-pick--go--food-app-for-restaurants-problem)
 - [Interview 4: Mobile app for occasional jobs](https://github.com/Moviles202620/Wiki/wiki/MS2#interview-4-mobile-app-for-occasional-jobs)
-- [Interview 5: Tutoring by and for students]()
+- [Interview 5: Tutoring by and for students](https://github.com/Moviles202620/Wiki/wiki/MS2#interview-5-tutoring-by-and-for-students)
 - [Interview 6: ]()
 
 [Interview Summary]()
@@ -554,6 +554,9 @@ The system is designed purely for administrative compliance rather than for clos
 
 ---
 ### Interview 5: Tutoring by and for students
+
+---
+
 ### Overview
 **Interviewer:** Nicolás Torres  
 **Topic:** Tutoring by and for students  
@@ -571,45 +574,63 @@ The concept of tutoring by and for students is based on the idea that students c
 Why this question was selected:
 This question establishes context regarding course difficulty, credit load, and overall academic pressure faced by the student.
 
+---
+
 **2. Have you experienced academic difficulties in any course during your studies?**
 
 Why this question was selected:
 It helps determine whether the student has faced situations where academic support might be needed.
+
+---
 
 **3. When you struggle with a topic, what do you usually do first to try to understand it?**
 
 Why this question was selected:
 This explores the student’s natural problem-solving behavior and whether they seek help independently or from others.
 
+---
+
 **4. Have you ever received academic help from another student (informal or formal tutoring)?**
 
 Why this question was selected:
 This directly assesses prior exposure to peer tutoring experiences.
+
+---
 
 **5. Can you describe that tutoring experience and how it helped (or didn’t help) you?**
 
 Why this question was selected:
 This allows deeper insight into the effectiveness, strengths, and weaknesses of peer tutoring from the student’s perspective.
 
+---
+
 **6. What challenges, if any, do you face when seeking academic help from professors or institutional services?**
 
 Why this question was selected:
 This helps validate the assumption that traditional academic support may have accessibility or comfort barriers.
+
+---
 
 **7. Have you ever helped another student understand a topic or course content?**
 
 Why this question was selected:
 This explores the student’s experience as a potential tutor and their willingness to support peers.
 
+---
+
 **8. What motivates or discourages you from acting as a tutor for other students?**
 
 Why this question was selected:
 This question identifies incentives and barriers for students to participate as tutors.
 
+---
+
 **9. How do you think peer tutoring compares to other forms of academic support (e.g., professor office hours, monitors, online resources)?**
 
 Why this question was selected:
 It evaluates perceived value and relative effectiveness of peer tutoring.
+
+---
 
 **10. What features or conditions would make you more likely to use or participate in a peer tutoring program?**
 
@@ -619,56 +640,53 @@ This helps identify key requirements, expectations, and design considerations fo
 ---
 
 ### Interview Summary
-[Interview Summary](https://youtu.be/NgML1magAXY)
+[Interview Summary](https://uniandes-my.sharepoint.com/:v:/g/personal/n_torresp2_uniandes_edu_co/IQDrC33Mk1wNTIEkD8vty0-xAfdPz9u75elg_jDOyD0znws?e=2ZMoXT&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
 ---
 
-### Situations -> Pick & Go Food Problem Interview
+### Situations -> Tutoring by and for students
 
-#### Situation 1: Limited Time Between Classes
+#### Situation 1: Academic Difficulties Are Common and Recurrent
 **What**  
-Students have very limited time between classes to buy and consume a complete meal on campus.
+Students frequently face difficulties understanding course content during the semester.
 
 **How**  
-Between consecutive classes, students often have 30 minutes or less, during which they must walk to a food location, wait in line, order, pay, and eat. This tight schedule forces them to prioritize speed over comfort or food quality.
+Complex topics, fast pace in class and lack of teaching ability from professors can make students fall behind, specially when they have a high academic load.
 
 **Why**  
-The university class schedule is dense, and class locations are spread across campus. As a result, students cannot afford long waiting times without risking tardiness to their next class.
+University courses demand high autonomy and move quickly, leaving little room to fully grasp every topic during class time alone.
 
 ---
 
-#### Situation 2: Long Waiting Times at Food Locations
+#### Situation 2: Barriers to Accessing Formal Academic Support
 **What**  
-Waiting times at campus food locations are perceived as excessive by students.
+Students do not always rely on professors or institutional academic support when they need help.
 
 **How**  
-Students experience long queues, especially during peak hours. A significant portion of this delay occurs at the cashier, where ordering and payment are handled sequentially for each customer.
+Students experience conflict schedules whit their teachers and TAs, while they also feel intimidated because teachers might feel that they are there because they didn't pay enough attention during class. Sometimes students might also have questions outside of attention hours, leaving them with no one to answer their questions.
 
 **Why**  
-Most food vendors rely on traditional in-person ordering and payment systems, creating bottlenecks during high-demand periods when many students attempt to buy food simultaneously.
-
+Power dynamics, limited availability, and a lack of flexibility make traditional academic support less accessible for many students.
 ---
 
-#### Situation 3: Skipping or Rushing Meals Due to Time Pressure
+#### Situation 3: Informal Peer Tutoring Happens Naturally but Is Unstructured
 **What**  
-Students frequently skip meals or rush through them due to time constraints.
+Students often help each other academically in class, through social media or friends.
 
 **How**  
-When students see long lines or realize they do not have enough time, they choose to skip eating altogether, eat very quickly, or buy less nutritious fast-food options.
-
+Friends, classmates, or study groups explain topics before exams, share notes, or solve exercises together, usually through messaging apps or quick in-person meetings. Other students look for help or offer their services through social media such as Instagram.
 **Why**  
-The fear of being late to class outweighs the importance of having a proper meal, leading students to compromise their eating habits in favor of punctuality.
-
+Peers share similar academic experiences, language, and perspectives, making explanations feel more relatable and easier to understand than formal instruction.
 ---
 
-#### Situation 4: Openness to Digital Pre-Ordering Solutions
+#### Situation 4: Willingness to Participate in Peer Tutoring Given the Right Conditions
 **What**  
-Students show interest in solutions that reduce waiting time, such as food pre-ordering applications.
+Students are open to both receiving and providing tutoring if the process is convenient and rewarding.
 
 **How**  
-Students are generally comfortable using mobile apps to place orders and make payments, especially if it guarantees that their food will be ready upon arrival.
+Students are more willing to engage in peer tutoring when it is easy to access, fits their schedule, and offers clear benefits such as academic improvement, recognition, or incentives.
 
 **Why**  
-Students are already accustomed to digital services in other aspects of their lives and value tools that help them optimize time and reduce uncertainty during their daily routines.
+Students value efficiency and fairness; without structure, visibility, or incentives, tutoring depends solely on goodwill and personal relationships, limiting its reach and sustainability.
 
 ---

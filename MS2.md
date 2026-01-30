@@ -14,6 +14,12 @@ Below are the interviews conducted for Sprint 1. Each interview is separated cle
 - [Interview 4: Mobile app for occasional jobs](https://github.com/Moviles202620/Wiki/wiki/MS2#interview-4-mobile-app-for-occasional-jobs)
 ---
 
+# Journey Maps
+[Jorney Map #1: Mobile app for occasional jobs]()
+[Jorney Map #2: Reserve Spot and Know in Real Time the Location of University Buses]()
+
+---
+
 ## Interview 1: Pick & Go – Food App Problem
 
 ### Overview

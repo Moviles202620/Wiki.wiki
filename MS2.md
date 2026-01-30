@@ -102,6 +102,8 @@ This follow-up explores the underlying causes of cashier delays to validate the 
 This question helps understand the potential impact of the proposed solution on time management and behavior.
 
 ---
+This were the planned questions but they were said differently with the flow of the interview but it maintained the same core. 
+---
 
 ### Interview Summary
 [Interview Summary](https://youtu.be/NgML1magAXY)

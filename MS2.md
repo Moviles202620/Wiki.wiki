@@ -473,6 +473,7 @@ This follow-up question emerged naturally to explore how a centralized digital s
 ---
 
 ### Interview Summary by interviewer #1
+[Interview summary](https://www.youtube.com/watch?v=PmVrqliOagg)
 
 ---
 ## **Situations → Occasional Jobs Management Interview by interviewer #1**

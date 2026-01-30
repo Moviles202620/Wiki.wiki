@@ -17,7 +17,7 @@ Below are the interviews conducted for Sprint 1. Each interview is separated cle
 - [Interview 5: ]()
 - [Interview 6: ]()
 
-- [Interview Summary]()
+[Interview Summary]()
 
 
 ---

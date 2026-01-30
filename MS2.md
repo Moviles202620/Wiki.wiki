@@ -414,45 +414,52 @@ This identifies user expectations and helps prioritize features for Pick & Go.
 
 ---
 
-Interview 4: Occasional Jobs – Mobile App Problem
-Overview
-Interviewees: Uniandes Students (Occasional Jobs Worker)
-Interviewer 1: Andrés Cárdenas Layton
-Interviewer 1: Guillermo Hernandez
+##Interview 4: Occasional Jobs – Mobile App Problem
 
-Topic: Occasional Jobs Management at Universidad de los Andes
+##Overview
+
+##Interviewees: Uniandes Students (Occasional Jobs Worker)
+
+##Interviewer 1: Andrés Cárdenas Layton
+
+##Interviewer 1: Guillermo Hernandez
+---
+##Topic: Occasional Jobs Management at Universidad de los Andes
+
 The interview was originally designed with six planned questions. During the conversation, one additional follow-up question emerged after a specific point raised by the interviewee regarding the lack of visibility in payment and hour tracking.
+---
+##Interview Context
 
-Interview Context
 The purpose of this interview was to understand the experience of a student who has worked in multiple occasional jobs at Universidad de los Andes, focusing on the process from discovering job opportunities to receiving payment. The interview aimed to identify pain points, inefficiencies, and gaps in transparency from the student’s perspective.
 Occasional jobs were selected as the focus of this interview because they represent a recurring administrative process involving multiple steps, stakeholders, and tools. A key assumption behind the proposed mobile application is that the lack of a centralized platform negatively impacts students’ ability to track applications, worked hours, approvals, and payment status, generating confusion and additional communication overhead.
+---
+##Planned Questions
 
-Planned Questions
-1. Can you tell me about your experience working in occasional jobs at Uniandes?
+##1. Can you tell me about your experience working in occasional jobs at Uniandes?
 Why this question was selected:
 This question establishes overall context and allows the interviewee to describe their experience broadly, helping identify recurring patterns and general perceptions of the process.
 
-2. How did you usually find out about the occasional job opportunities you applied for?
+##2. How did you usually find out about the occasional job opportunities you applied for?
 Why this question was selected:
 This question explores how students discover opportunities and helps identify whether current communication channels are effective or fragmented.
-
-3. Can you walk me through the process from applying to getting paid?
+---
+##3. Can you walk me through the process from applying to getting paid?
 Why this question was selected:
 This question provides a complete view of the end-to-end process, making it possible to identify pain points, delays, and moments of uncertainty throughout the journey.
-
-4. What parts of the process felt confusing or unclear to you?
+---
+##4. What parts of the process felt confusing or unclear to you?
 Why this question was selected:
 This question directly targets usability and transparency issues, allowing the interviewee to highlight specific stages where information was missing or unclear.
-
-5. How did you keep track of the hours you worked and whether they were approved?
+---
+##5. How did you keep track of the hours you worked and whether they were approved?
 Why this question was selected:
 This question investigates how students manage critical information such as worked hours and approvals, revealing whether they rely on personal tracking methods or institutional tools.
-
-6. Do you feel you had enough visibility into your worked hours and payment status? Why or why not?
+---
+##6. Do you feel you had enough visibility into your worked hours and payment status? Why or why not?
 Why this question was selected:
 This question evaluates the level of transparency in the process and helps validate the assumption that students lack real-time visibility into key information.
-
-Emergent Follow-Up Question
-7. If there had been a single mobile app to manage applications, hours, and payment status, how do you think your experience would have changed?
+---
+##Emergent Follow-Up Question
+##7. If there had been a single mobile app to manage applications, hours, and payment status, how do you think your experience would have changed?
 Why this question was selected:
 This follow-up question emerged naturally to explore how a centralized digital solution could address the issues mentioned by the interviewee and to validate the relevance of a mobile app as a potential solution.

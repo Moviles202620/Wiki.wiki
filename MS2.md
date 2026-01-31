@@ -48,6 +48,8 @@ As a result of this process, four main solutions emerged. The Pick & Go app addr
 
 # Solution Prototype
 
+[Video](https://youtu.be/I6rKBkuiWB8)
+
 ---
 
 ## Interview 1: Pick & Go – Food App Problem

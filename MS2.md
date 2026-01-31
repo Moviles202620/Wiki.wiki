@@ -17,8 +17,6 @@ Below are the interviews conducted for Sprint 1. Each interview is separated cle
 - [Interview 5: Tutoring by and for students](https://github.com/Moviles202620/Wiki/wiki/MS2#interview-5-tutoring-by-and-for-students)
 - [Interview 6: ]()
 
-[Interview Summary]()
-
 
 ---
 

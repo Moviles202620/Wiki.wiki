@@ -433,13 +433,70 @@ This identifies user expectations and helps prioritize features for Pick & Go.
 
 ---
 
+### Emergent Follow-Up Questions
+#### 11.On average, how much do you waste doing the lines to order food?
+**Why this question was selected:**  
+This follow-up quantifies the time lost in waiting lines to measure the severity of the problem and validate whether waiting time is significant enough to justify a pre-order and pickup solution like Pick & Go.
+
+#### 12.You mentioned that you have to change your plans. So do you usually change the restaurant or just completely discard your lunch plans?
+**Why this question was selected:**  
+This question explores how students adapt their behavior when facing long waiting times (switching restaurants vs. skipping lunch), helping assess the real impact of the problem on meal habits and decision-making under time pressure.
+
+---
 ### Interview Summary
-[Interview Summary]()
+[Complete Intview](https://youtu.be/hxVJlph0Q_0)
+[Interview Summary](https://youtu.be/__w1bc0v6tM)
 
 ---
 
 ### Situations -> Pick & Go Food Problem Interview
+#### Situation 1: Tight Meal Windows During the University Day
 
+**What**
+Students have very limited and inconsistent time windows to eat during the university day.
+
+**How**
+Mariana described that she typically has classes early and then only a short break for lunch, usually between 11:00 AM and 2:00 PM, with less than one hour available to buy and eat food before returning to class.
+
+**Why**
+The daily academic schedule is dense and structured around consecutive classes, leaving little flexibility for students to dedicate enough time to lunch without affecting their attendance.
+
+---
+
+#### Situation 2: Waiting Times at Nearby Restaurants Can Become Excessive
+
+**What**
+Students experience long waiting times when purchasing food, especially at peak lunch hours.
+
+**How**
+Mariana mentioned that her last experience buying food near the university was negative because the restaurant had a long line. She reported that on a good day she may spend less than 10 minutes, but during peak demand she can spend up to 45 minutes just ordering and receiving the food.
+
+**Why**
+Most restaurants follow a traditional in-person ordering process. When many students go to eat at the same time, queues grow quickly and the ordering process becomes a bottleneck.
+
+---
+
+Situation 3: Meal Habits Are Affected by Time Pressure
+
+**What**
+Long lines and limited time often force students to skip lunch or replace it with quick snacks.
+
+**How**
+Mariana explained that when waiting times are too long, she needs to change plans and buy only a snack so she can return to class on time. In some cases, she completely skips lunch because she does not have enough time to wait or go somewhere else.
+
+**Why**
+The fear of missing class or arriving late outweighs the priority of having a proper meal, which leads students to compromise their eating routines in favor of punctuality.
+
+Situation 4: Openness to Pre-Ordering Solutions to Skip Lines
+
+**What**
+Students show interest in solutions that help them reduce waiting time, such as food pre-ordering and pickup applications.
+
+**How**
+Although Mariana has not previously ordered food in advance using an app or website, she stated that ordering and paying through a mobile app would make the process easier because it would allow her to skip lines and pick up food faster.
+
+**Why**
+Students value tools that reduce friction in their daily routines and allow them to manage time efficiently, especially during busy hours when uncertainty and delays affect their ability to eat.
 ---
 
 ## **Interview 4: Mobile App for Occasional Jobs**

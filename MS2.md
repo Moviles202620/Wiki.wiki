@@ -637,15 +637,16 @@ It evaluates perceived value and relative effectiveness of peer tutoring.
 
 ---
 
-**10. What features or conditions would make you more likely to use or participate in a peer tutoring program?**
+**10. What features or conditions would make you more likely to use or participate in a peer tutoring app?**
 
 Why this question was selected:
-This helps identify key requirements, expectations, and design considerations for a tutoring-by-students model.
+This helps identify key requirements, expectations, and design considerations for a tutoring-by-students app.
 
 ---
 
-### Interview Summary
-[Interview Summary](https://uniandes-my.sharepoint.com/:v:/g/personal/n_torresp2_uniandes_edu_co/IQDrC33Mk1wNTIEkD8vty0-xAfdPz9u75elg_jDOyD0znws?e=2ZMoXT&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
+### Interview
+[Interview Summary](https://uniandes-my.sharepoint.com/:u:/g/personal/n_torresp2_uniandes_edu_co/IQAHVfSSkj3hQZUxdpps7FoEAQNA9QJCP6UnU_W1oS0vTAE?e=XAfyzv)
+[Full Interview](https://uniandes-my.sharepoint.com/:v:/g/personal/n_torresp2_uniandes_edu_co/IQDrC33Mk1wNTIEkD8vty0-xAfdPz9u75elg_jDOyD0znws?e=2ZMoXT&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
 ---
 

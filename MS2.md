@@ -29,6 +29,9 @@ Below are the interviews conducted for Sprint 1. Each interview is separated cle
 
 - [Jorney Map #2: Reserve Spot and Know in Real Time the Location of University Buses]()
 
+## CONTEXT: Daily commuting to university during peak hours, involving uncertainty, safety concerns, and reliance on public transportation
+USER: Uniandes undergraduate student commuting from the city to campus
+
 <img width="1346" height="693" alt="image" src="https://github.com/user-attachments/assets/3c449806-04e2-4aba-819f-ddef4c182810" />
 
 * https://www.canva.com/design/DAG_8ZFOaR8/wppZDLf622kfox6aj2mfdQ/edit?ui=eyJBIjp7fX0

@@ -40,6 +40,10 @@ USER: Uniandes undergraduate student commuting from the city to campus
 
 # Brainstorming process and Solutions
 
+To develop the proposed solutions, we carried out a brainstorming process based on the main pain points identified through interviews and the journey maps. First, we analyzed each journey map to detect moments of frustration, delays, or unmet needs experienced by students in their daily university life. Then, as a group, we used a simple “How might we…?” approach to turn those problems into opportunity questions. Each team member suggested ideas individually, and afterward we discussed them together, selecting the ones that were most feasible, student-centered, and aligned with the real situations observed during the interviews.
+
+As a result of this process, four main solutions emerged. The Pick & Go app addresses long waiting times and lack of food options near universities by allowing students to pre-order from nearby restaurants. The University Bus Tracking and Reservation app responds to uncertainty and overcrowding by showing real-time bus locations and allowing seat reservations. Tutoring by and for students was proposed to solve academic support gaps, connecting students who need help with peers who can tutor them. Finally, the Occasional Jobs Reservation app was designed to help students find short-term jobs that fit their schedules. All these solutions are directly based on insights from the journey maps and interviews, ensuring they respond to real student needs rather than assumptions.
+
 ---
 
 # Solution Prototype

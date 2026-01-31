@@ -28,7 +28,9 @@ Below are the interviews conducted for Sprint 1. Each interview is separated cle
 * https://www.canva.com/design/DAG_22etXtU/NWufhy5zLJCObzB1ZZ_EyA/edit?utm_content=DAG_22etXtU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
 
 - [Jorney Map #2: Reserve Spot and Know in Real Time the Location of University Buses]()
-
+<img width="1346" height="693" alt="image" src="https://github.com/user-attachments/assets/3c449806-04e2-4aba-819f-ddef4c182810" />
+* https://www.canva.com/design/DAG_8ZFOaR8/wppZDLf622kfox6aj2mfdQ/edit?ui=eyJBIjp7fX0
+utm_content=DAG_22etXtU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
 ---
 
 # Brainstorming process and Solutions

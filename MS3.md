@@ -32,5 +32,7 @@ In the ideation stage, we conducted an open brainstorming session where all idea
 
 This wide range of ideas allowed us to explore different problem areas such as mobility, academics, services, and social interaction.
 
+#Desicion Process
+
 
 

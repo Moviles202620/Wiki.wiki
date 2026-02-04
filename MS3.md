@@ -96,5 +96,13 @@ This decision demonstrates the application of both **divergent and convergent st
 
 # Empathy Maps
 
+## Emphaty Map Teacher
+<img width="496" height="622" alt="image" src="https://github.com/user-attachments/assets/fb339ab6-8e68-45e6-995e-ce434609869a" />
+
+
 # Identify Personas
+
+## Persona Teacher
+<img width="521" height="592" alt="image" src="https://github.com/user-attachments/assets/8b1b88ee-4a83-4caa-9c4a-654c1db547b4" />
+
 

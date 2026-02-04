@@ -12,8 +12,8 @@
 
 
 ## Sprint 1
-[MS2](https://github.com/Moviles202620/Wiki/wiki/MS2)
-[MS3](https://github.com/Moviles202620/Wiki/wiki/MS3)
+- [MS2](https://github.com/Moviles202620/Wiki/wiki/MS2)
+- [MS3](https://github.com/Moviles202620/Wiki/wiki/MS3)
 
 ## Sprint 2
 ## Sprint 3

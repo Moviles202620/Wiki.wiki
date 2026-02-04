@@ -99,6 +99,10 @@ This decision demonstrates the application of both **divergent and convergent st
 ## Emphaty Map Teacher
 <img width="496" height="622" alt="image" src="https://github.com/user-attachments/assets/fb339ab6-8e68-45e6-995e-ce434609869a" />
 
+## Emphaty Map Student 
+
+## Emphaty Map Administrative 
+
 
 # Identify Personas
 

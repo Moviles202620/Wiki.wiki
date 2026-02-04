@@ -94,3 +94,7 @@ Based on the structured PAS analysis, convergent evaluation, and informal user v
 
 This decision demonstrates the application of both **divergent and convergent strategies** and the use of a formal decision-making technique taught in class.
 
+# Empathy Maps
+
+# Identify Personas
+

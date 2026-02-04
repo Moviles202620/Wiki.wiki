@@ -38,5 +38,59 @@ This wide range of ideas allowed us to explore different problem areas such as m
 
 # Desicion Process
 
+After completing the ideation phase, where multiple solution ideas were generated through divergent thinking, we moved into a **convergent decision-making process** to select a single idea to develop throughout the semester. This phase focused on narrowing down options using structured evaluation techniques learned in class.
 
+## From Divergence to Convergence
+Initially, divergent thinking was applied to generate a wide range of ideas without restrictions. Once these ideas were created and supported by **persona hypotheses**, we shifted toward convergence by selecting the **top four ideas** based on relevance, feasibility, and alignment with user needs:
+
+- Pick & Go app for restaurants near the university  
+- App to reserve spots and view university bus locations in real time  
+- Tutoring platform by and for students  
+- App to reserve occasional jobs on campus  
+
+To evaluate these ideas objectively, we applied the **PAS technique (Problem – Alternatives – Solutions)**, a structured method taught in class to analyze and compare problem hypotheses.
+
+## PAS Technique Application
+
+### PAS Analysis: App to Reserve Occasional Jobs on Campus
+
+**Problem**  
+Many students need flexible, short-term job opportunities that fit their academic schedules. However, existing job search platforms are not tailored to the university context, making it difficult to find reliable, quick, and relevant opportunities on campus.
+
+**Alternatives**  
+- Searching for jobs through informal WhatsApp groups  
+- University emails or bulletin boards  
+- External job platforms not designed for short-term or student-specific work  
+
+**Solution**  
+A mobile app that centralizes occasional job opportunities within the university, allowing students to post and apply for short-term jobs easily. The app would include filters by availability, skill set, duration, and location, creating a safe and efficient ecosystem tailored specifically to students.
+
+---
+
+### PAS Analysis: App to Reserve Spots and View University Bus Locations in Real Time
+
+**Problem**  
+Students often experience uncertainty and delays when using university transportation services due to the lack of real-time information about bus locations and seat availability.
+
+**Alternatives**  
+- Waiting at bus stops without knowing arrival times  
+- Asking other students for information  
+- Checking static schedules that do not reflect real-time changes  
+
+**Solution**  
+A mobile app that allows students to view real-time bus locations, reserve seats, and receive notifications about delays or route changes, improving transportation efficiency and reducing waiting times.
+
+---
+
+## Final Decision Process
+After completing the PAS analysis for all four ideas, we compared them based on **impact, feasibility, scalability, and alignment with the identified personas**. Additionally, we conducted a small informal validation by discussing the ideas with fellow students. When asked which solution they found most beneficial, the majority expressed a preference for the **App to reserve occasional jobs on campus**.
+
+This external input, combined with the PAS evaluation, confirmed that this idea addressed a **clear, recurring problem**, offered a **high-impact solution**, and could realistically be developed within the scope of the semester.
+
+## Selected Idea
+Based on the structured PAS analysis, convergent evaluation, and informal user validation, the idea selected for further development throughout the semester is:
+
+**App to reserve occasional jobs on campus**
+
+This decision demonstrates the application of both **divergent and convergent strategies** and the use of a formal decision-making technique taught in class.
 

@@ -1,6 +1,6 @@
 # Brainstroming Process
 
-The brainstorming process was based on the **Design Thinking methodology**, following its five stages: **Empathize, Define, Ideate, Prototype, and Test**. This framework allowed our group to systematically identify user needs, explore multiple solutions, and evaluate their feasibility.
+The brainstorming process was based on the **Design Thinking methodology**, following its five stages: **Empathize, Define, Ideate, Prototype, and Test**. This framework allowed our group to systematically identify user needs, explore multiple solutions, and evaluate their feasibility
 
 <img width="1019" height="414" alt="image" src="https://github.com/user-attachments/assets/f3dc6d1b-4308-416e-887c-f71b096590ba" />
 

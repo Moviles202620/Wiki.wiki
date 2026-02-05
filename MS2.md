@@ -693,7 +693,7 @@ https://www.youtube.com/watch?v=PmVrqliOagg
 
 
 ---
-## **Situations → Occasional Jobs Management Interview **
+## **Situations → Occasional Jobs Management Interview**
 
 ### **Situation 1: Inconsistent or Late Payment Information**
 

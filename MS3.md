@@ -49,7 +49,7 @@ Initially, divergent thinking was applied to generate a wide range of ideas with
 - Pick & Go app for restaurants near the university  
 - App to reserve spots and view university bus locations in real time  
 - Tutoring platform by and for students  
-- App to reserve occasional jobs on campus  
+- App to reserve occasional jobs on campus.
 
 To evaluate these ideas objectively, we applied the **PAS technique (Problem – Alternatives – Solutions)**, a structured method taught in class to analyze and compare problem hypotheses.
 

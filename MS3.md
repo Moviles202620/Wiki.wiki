@@ -103,6 +103,8 @@ This decision demonstrates the application of both **divergent and convergent st
 
 ## Emphaty Map Administrative 
 
+## Emphaty Map Department Supervisor
+<img width="1429" height="766" alt="image" src="https://github.com/user-attachments/assets/ff4fc40b-1dc5-42bc-a4c6-e095e6f736a6" />
 
 # Identify Personas
 

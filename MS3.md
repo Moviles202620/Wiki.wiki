@@ -5,7 +5,7 @@ The brainstorming process was based on the **Design Thinking methodology**, foll
 <img width="1019" height="414" alt="image" src="https://github.com/user-attachments/assets/f3dc6d1b-4308-416e-887c-f71b096590ba" />
 
 ## Empathize
-During the empathize stage, each group member individually reflected on common problems experienced as students at **Universidad de los Andes** that could potentially be solved or improved through a digital application. Since we are students ourselves, we are the **primary users** of the proposed solutions. This made it easier to understand the context, daily routines, frustrations, and needs of the users.
+During the empathize stage, each group member individually reflected on common problems experienced as students at **Universidad de los Andes** that could potentially be solved or improved through a digital application. Since we are students ourselves, we are the **primary users** of the proposed solutions. This made it easier to understand the context, daily routines, frustrations, and needs of the users
 
 To deepen this understanding, each member created their own **persona hypothesis**, representing themselves as a user. These personas included information such as academic responsibilities, daily routines, motivations, goals, frustrations, and pain points. By externalizing our experiences into personas, we were able to step back and objectively analyze our behaviors and challenges as students.
 

@@ -73,7 +73,7 @@ A mobile app that centralizes occasional job opportunities within the university
 ### PAS Analysis: App to Reserve Spots and View University Bus Locations in Real Time
 
 **Problem**  
-Students often experience uncertainty and delays when using university transportation services due to the lack of real-time information about bus locations and seat availability.
+Students often experience uncertainty and delays when using university transportation services due to the lack of real-time information about bus locations and seat availability
 
 **Alternatives**  
 - Waiting at bus stops without knowing arrival times  

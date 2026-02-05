@@ -13,8 +13,6 @@ Key issues identified included time constraints, inefficient campus services, tr
 
 <img width="399" height="369" alt="image" src="https://github.com/user-attachments/assets/bf87db99-d685-472e-b54a-e796dc8f16d4" />
 
-<img width="410" height="243" alt="image" src="https://github.com/user-attachments/assets/6d5370a2-3de7-4a28-b61a-cfb941154a29" />
-
 
 ## Define
 Based on the insights gathered from the persona hypotheses and empathy reflections, we defined several core problems faced by students. These included:
@@ -120,3 +118,26 @@ This decision demonstrates the application of both **divergent and convergent st
 
 ## Persona Student
 <img width="661" height="706" alt="image" src="https://github.com/user-attachments/assets/184bdf4e-d84a-4523-9d33-fbebbbdebda0" />
+
+# General Solution - Occasional Jobs App
+
+
+
+The selected problem to address is the difficulty students face when finding **occasional, short-term job opportunities** that fit their academic schedules and are relevant to the university context. To solve this problem, we propose a **mobile application** designed specifically for students and campus-related job providers.
+
+## General Solution Overview
+The proposed solution is a mobile app that functions similarly to a **professional networking and job-posting platform**, such as LinkedIn, but adapted to the needs of university students and short-term employment. The app serves as a centralized space where occasional jobs can be published, discovered, and applied for in a structured and efficient way.
+
+## How the Solution Works
+Within the app, individuals or organizations (such as students, professors, university departments, or campus services) can **post occasional job opportunities**. Each job post includes key information such as job description, required skills, duration, schedule, and compensation.
+
+Students looking for work can:
+- Browse available job postings  
+- Filter opportunities based on availability, skills, duration, or location  
+- View detailed job descriptions  
+- Apply directly through the app  
+
+The application process is fully integrated into the platform. Applicants can **upload required documents**, such as resumes or portfolios, and submit their application directly through the app. This allows job posters to review applications in an organized manner.
+
+## Communication and Follow-Up
+Once an application is reviewed, job posters can **contact selected candidates outside the app** (e.g., via email or phone) to continue the hiring process. This keeps the app focused on facilitating discovery, application, and initial evaluation, while allowing flexibility in final communication and coordination.

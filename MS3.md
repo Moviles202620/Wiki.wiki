@@ -11,6 +11,11 @@ To deepen this understanding, each member created their own **persona hypothesis
 
 Key issues identified included time constraints, inefficient campus services, transportation uncertainty, and difficulties related to academic and social integration.
 
+<img width="399" height="369" alt="image" src="https://github.com/user-attachments/assets/bf87db99-d685-472e-b54a-e796dc8f16d4" />
+
+<img width="410" height="243" alt="image" src="https://github.com/user-attachments/assets/6d5370a2-3de7-4a28-b61a-cfb941154a29" />
+
+
 ## Define
 Based on the insights gathered from the persona hypotheses and empathy reflections, we defined several core problems faced by students. These included:
 

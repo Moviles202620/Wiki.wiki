@@ -29,7 +29,7 @@ In the ideation stage, we conducted an open brainstorming session where all idea
 
 Some ideas were realistic, while others were more ambitious or experimental. The main ideas generated were:
 
-- Pick & Go app for restaurants near the university  
+- Pick & Go app for restaurants near the university. 
 - App to reserve spots and view university bus locations in real time  
 - Tutoring platform by and for students  
 - App to reserve occasional jobs on campus  

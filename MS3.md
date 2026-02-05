@@ -55,7 +55,7 @@ To evaluate these ideas objectively, we applied the **PAS technique (Problem –
 
 ## PAS Technique Application
 
-### PAS Analysis: App to Reserve Occasional Jobs on Campus
+### PAS Analysis: App to Reserve Occasional Jobs on Campus.
 
 **Problem**  
 Many students need flexible, short-term job opportunities that fit their academic schedules. However, existing job search platforms are not tailored to the university context, making it difficult to find reliable, quick, and relevant opportunities on campus.

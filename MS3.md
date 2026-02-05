@@ -100,8 +100,10 @@ This decision demonstrates the application of both **divergent and convergent st
 <img width="496" height="622" alt="image" src="https://github.com/user-attachments/assets/fb339ab6-8e68-45e6-995e-ce434609869a" />
 
 ## Emphaty Map Student 
+<img width="1439" height="780" alt="image" src="https://github.com/user-attachments/assets/0ca17c3b-2794-4836-a43a-f16a87543fd1" />
 
 ## Emphaty Map Administrative 
+<img width="1467" height="774" alt="image" src="https://github.com/user-attachments/assets/c754eb63-d2bb-40d8-b208-4cdd61be4887" />
 
 ## Emphaty Map Department Supervisor
 <img width="1429" height="766" alt="image" src="https://github.com/user-attachments/assets/ff4fc40b-1dc5-42bc-a4c6-e095e6f736a6" />
@@ -111,4 +113,5 @@ This decision demonstrates the application of both **divergent and convergent st
 ## Persona Teacher
 <img width="521" height="592" alt="image" src="https://github.com/user-attachments/assets/8b1b88ee-4a83-4caa-9c4a-654c1db547b4" />
 
-
+## Persona Student
+<img width="661" height="706" alt="image" src="https://github.com/user-attachments/assets/184bdf4e-d84a-4523-9d33-fbebbbdebda0" />

@@ -119,6 +119,10 @@ This decision demonstrates the application of both **divergent and convergent st
 ## Persona Student
 <img width="661" height="706" alt="image" src="https://github.com/user-attachments/assets/184bdf4e-d84a-4523-9d33-fbebbbdebda0" />
 
+## Persona Administrative
+<img width="499" height="541" alt="image" src="https://github.com/user-attachments/assets/fd1ec918-647a-4f77-b838-59d4aa6997b4" />
+
+
 # General Solution - Occasional Jobs App
 
 

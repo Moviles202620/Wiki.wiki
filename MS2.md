@@ -688,58 +688,67 @@ This follow-up question emerged naturally to explore how a centralized digital s
 ### Interview Summary by Guillermo 
 https://www.youtube.com/watch?v=PmVrqliOagg
 
----
-## **Situations → Occasional Jobs Management Interview by interviewer #1**
 
-### **Situation 1: Unclear Job Requirements and Expectations**
 
-**What**  
-Students often start occasional jobs without having a clear understanding of their responsibilities, schedules, or expected workload.
 
-**How**  
-Job details are usually communicated informally or verbally, sometimes after the student has already been selected. This leads to confusion about exact tasks, working hours, or duration of the job.
-
-**Why**  
-There is no standardized format or platform to clearly define and document job descriptions, responsibilities, and expectations before students begin working.
 
 ---
+## **Situations → Occasional Jobs Management Interview **
 
-### **Situation 2: Delays and Bottlenecks in Approval Processes**
+### **Situation 1: Inconsistent or Late Payment Information**
 
 **What**  
-Approval of worked hours and administrative validations frequently take longer than expected.
+Students often don’t know exactly when they will be paid, how much they will receive, or if there were any deductions.
 
 **How**  
-Students must wait for supervisors or administrative staff to manually review submissions, which can be delayed due to workload, miscommunication, or missing information.
+Payment updates are communicated late (or only after the payment is done), and students must ask repeatedly to confirm dates, amounts, or issues.
 
 **Why**  
-The approval workflow is fragmented across emails, forms, and internal systems, with no clear ownership or automated notifications to ensure timely validation.
+There is no transparent, trackable payment status system that shows the full timeline (approval → payroll processing → payment date) and any changes in one place.
 
 ---
 
-### **Situation 3: High Dependence on Direct Communication with Supervisors**
+### **Situation 2: Inconsistent Time Tracking and Evidence of Work**
 
 **What**  
-Students depend heavily on direct communication with supervisors to resolve doubts or issues related to their jobs.
+Students struggle to log hours correctly and prove what they worked on.
 
 **How**  
-Questions about hours, approvals, or payments are handled through private messages or emails, requiring repeated follow-ups and increasing communication overhead.
+They use different methods (notes, spreadsheets, messages), and supervisors may request extra proof later, causing rework and confusion.
 
 **Why**  
-There is no shared, centralized source of truth where both students and supervisors can see the same updated information regarding job status and progress.
+There isn’t a standardized time-tracking format with built-in task descriptions, attachments, and supervisor validation.
 
 ---
 
-### **Situation 4: Limited Feedback and Recognition of Student Work**
+### **Situation 3: Lack of communication with supervisors**
 
 **What**  
-Students receive little to no feedback on their performance or confirmation that their work has been properly acknowledged.
+Students rely a lot on contacting their supervisors directly to clear up questions or solve problems related to their work.
 
 **How**  
-Once tasks are completed and hours are submitted, there is rarely any formal confirmation beyond eventual payment, leaving students unsure if their contribution was valued or recorded correctly.
+Doubts about hours, approvals, or payments are usually managed through private chats or emails, which forces students to follow up multiple times and creates extra back-and-forth.
 
 **Why**  
-The system is designed purely for administrative compliance rather than for closing the loop with feedback, confirmation, and acknowledgment of student work.
+There isn’t a single shared place where both students and supervisors can view the same up-to-date information about job status and progress.
+
+---
+
+### **Situation 4: Difficulty Accessing Tools, Accounts, or Training**
+
+**What**  
+Students start working without having the right access (platforms, credentials, permissions) or basic training.
+
+**How**  
+They spend the first days waiting for access approvals or asking classmates/supervisors how to do tasks, wasting time.
+
+**Why**  
+Onboarding is informal and not automated, with no checklist that ensures access, guidance, and materials are ready before the first day.
+
+
+
+
+
 
 
 

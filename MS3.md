@@ -66,7 +66,7 @@ Many students need flexible, short-term job opportunities that fit their academi
 - External job platforms not designed for short-term or student-specific work  
 
 **Solution**  
-A mobile app that centralizes occasional job opportunities within the university, allowing students to post and apply for short-term jobs easily. The app would include filters by availability, skill set, duration, and location, creating a safe and efficient ecosystem tailored specifically to students.
+A mobile app that centralizes occasional job opportunities within the university, allowing students to post and apply for short-term jobs easily. The app would include filters by availability, skill set, duration, and location, creating a safe and efficient ecosystem tailored specifically to students
 
 ---
 

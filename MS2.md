@@ -516,8 +516,7 @@ Students value tools that reduce friction in their daily routines and allow them
 
 ### **Overview**
 
-**Interviewer #1:** Guillermo Hernández  
-**Interviewer #2:** Andrés Cárdenas  
+**Interviewer:** Andrés Cárdenas  
 **Interviewees:** Uniandes Students (Occasional Jobs Worker)  
 
 **Topic:** Occasional Jobs Management at Universidad de los Andes  
@@ -627,8 +626,125 @@ Once tasks are completed and hours are submitted, there is rarely any formal con
 **Why**  
 The system is designed purely for administrative compliance rather than for closing the loop with feedback, confirmation, and acknowledgment of student work.
 
+
+## **Interview 4: Mobile App for Occasional Jobs**
+
+### **Overview**
+
+**Interviewer:** Andrés Cárdenas  
+**Interviewees:** Uniandes Students (Occasional Jobs Worker)  
+
+**Topic:** Occasional Jobs Management at Universidad de los Andes  
+
+The interview was originally designed with six planned questions. During the conversation, one additional follow-up question emerged after a specific point raised by the interviewee regarding the lack of visibility in payment and hour tracking.
+
 ---
-### Interview 5: Tutoring by and for students
+
+### **Interview Context**
+
+The purpose of this interview was to understand the experience of a student who has worked in multiple occasional jobs at Universidad de los Andes, focusing on the process from discovering job opportunities to receiving payment. The interview aimed to identify pain points, inefficiencies, and gaps in transparency from the student’s perspective.
+
+Occasional jobs were selected as the focus of this interview because they represent a recurring administrative process involving multiple steps, stakeholders, and tools. A key assumption behind the proposed mobile application is that the lack of a centralized platform negatively impacts students’ ability to track applications, worked hours, approvals, and payment status, generating confusion and additional communication overhead.
+
+---
+
+### **Planned Questions**
+
+**1. Can you tell me about your experience working in occasional jobs at Uniandes?**  
+**Why this question was selected:**  
+This question establishes overall context and allows the interviewee to describe their experience broadly, helping identify recurring patterns and general perceptions of the process.
+
+**2. How did you usually find out about the occasional job opportunities you applied for?**  
+**Why this question was selected:**  
+This question explores how students discover opportunities and helps identify whether current communication channels are effective or fragmented.
+
+**3. Can you walk me through the process from applying to getting paid?**  
+**Why this question was selected:**  
+This question provides a complete view of the end-to-end process, making it possible to identify pain points, delays, and moments of uncertainty throughout the journey.
+
+**4. What parts of the process felt confusing or unclear to you?**  
+**Why this question was selected:**  
+This question directly targets usability and transparency issues, allowing the interviewee to highlight specific stages where information was missing or unclear.
+
+**5. How did you keep track of the hours you worked and whether they were approved?**  
+**Why this question was selected:**  
+This question investigates how students manage critical information such as worked hours and approvals, revealing whether they rely on personal tracking methods or institutional tools.
+
+**6. Do you feel you had enough visibility into your worked hours and payment status? Why or why not?**  
+**Why this question was selected:**  
+This question evaluates the level of transparency in the process and helps validate the assumption that students lack real-time visibility into key information.
+
+---
+
+### **Emergent Follow-Up Question**
+
+**7. If there had been a single mobile app to manage applications, hours, and payment status, how do you think your experience would have changed?**  
+**Why this question was selected:**  
+This follow-up question emerged naturally to explore how a centralized digital solution could address the issues mentioned by the interviewee and to validate the relevance of a mobile app as a potential solution.
+
+
+---
+
+### Interview Summary by interviewer #1
+https://youtu.be/qgOBik-wBPk
+
+---
+## **Situations → Occasional Jobs Management Interview by interviewer #1**
+
+### **Situation 1: Unclear Job Requirements and Expectations**
+
+**What**  
+Students often start occasional jobs without having a clear understanding of their responsibilities, schedules, or expected workload.
+
+**How**  
+Job details are usually communicated informally or verbally, sometimes after the student has already been selected. This leads to confusion about exact tasks, working hours, or duration of the job.
+
+**Why**  
+There is no standardized format or platform to clearly define and document job descriptions, responsibilities, and expectations before students begin working.
+
+---
+
+### **Situation 2: Delays and Bottlenecks in Approval Processes**
+
+**What**  
+Approval of worked hours and administrative validations frequently take longer than expected.
+
+**How**  
+Students must wait for supervisors or administrative staff to manually review submissions, which can be delayed due to workload, miscommunication, or missing information.
+
+**Why**  
+The approval workflow is fragmented across emails, forms, and internal systems, with no clear ownership or automated notifications to ensure timely validation.
+
+---
+
+### **Situation 3: High Dependence on Direct Communication with Supervisors**
+
+**What**  
+Students depend heavily on direct communication with supervisors to resolve doubts or issues related to their jobs.
+
+**How**  
+Questions about hours, approvals, or payments are handled through private messages or emails, requiring repeated follow-ups and increasing communication overhead.
+
+**Why**  
+There is no shared, centralized source of truth where both students and supervisors can see the same updated information regarding job status and progress.
+
+---
+
+### **Situation 4: Limited Feedback and Recognition of Student Work**
+
+**What**  
+Students receive little to no feedback on their performance or confirmation that their work has been properly acknowledged.
+
+**How**  
+Once tasks are completed and hours are submitted, there is rarely any formal confirmation beyond eventual payment, leaving students unsure if their contribution was valued or recorded correctly.
+
+**Why**  
+The system is designed purely for administrative compliance rather than for closing the loop with feedback, confirmation, and acknowledgment of student work.
+
+
+
+---
+### Interview 6: Tutoring by and for students
 
 ---
 

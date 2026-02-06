@@ -125,7 +125,8 @@ This decision demonstrates the application of both **divergent and convergent st
 <img width="661" height="706" alt="image" src="https://github.com/user-attachments/assets/184bdf4e-d84a-4523-9d33-fbebbbdebda0" />
 
 ## Persona Administrative
-<img width="498" height="558" alt="image" src="https://github.com/user-attachments/assets/2d8be54a-cdc3-4cab-9ca6-bcd028c3337d" />
+
+<img width="1521" height="1636" alt="Diagrama sin título drawio" src="https://github.com/user-attachments/assets/33e39cb7-8360-4c40-8361-adf0fa251639" />
 
 
 # General Solution - Occasional Jobs App

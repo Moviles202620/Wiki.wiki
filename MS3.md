@@ -100,7 +100,7 @@ This decision demonstrates the application of both **divergent and convergent st
 # Empathy Maps
 
 ## Emphaty Map Teacher
-<img width="496" height="622" alt="image" src="https://github.com/user-attachments/assets/fb339ab6-8e68-45e6-995e-ce434609869a" />
+<img width="1077" height="673" alt="image" src="https://github.com/user-attachments/assets/9e863deb-6130-417b-8b07-e3b6202e2b49" />
 
 ## Emphaty Map Student 
 <img width="1439" height="780" alt="image" src="https://github.com/user-attachments/assets/0ca17c3b-2794-4836-a43a-f16a87543fd1" />

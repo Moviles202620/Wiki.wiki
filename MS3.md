@@ -119,7 +119,7 @@ This decision demonstrates the application of both **divergent and convergent st
 # Identify Personas
 
 ## Persona Teacher
-<img width="647" height="711" alt="image" src="https://github.com/user-attachments/assets/e24d67dd-6423-475b-976b-df749d7efc78" />
+<img width="1522" height="1636" alt="persona1teacher drawio" src="https://github.com/user-attachments/assets/daac053d-bf49-45f6-87e8-8be35c72b808" />
 
 ## Persona Student
 <img width="1521" height="1636" alt="Diagrama sin título drawio" src="https://github.com/user-attachments/assets/33e39cb7-8360-4c40-8361-adf0fa251639" />

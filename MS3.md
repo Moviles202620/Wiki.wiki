@@ -122,11 +122,11 @@ This decision demonstrates the application of both **divergent and convergent st
 <img width="521" height="592" alt="image" src="https://github.com/user-attachments/assets/8b1b88ee-4a83-4caa-9c4a-654c1db547b4" />
 
 ## Persona Student
-<img width="661" height="706" alt="image" src="https://github.com/user-attachments/assets/184bdf4e-d84a-4523-9d33-fbebbbdebda0" />
+<img width="1521" height="1636" alt="Diagrama sin título drawio" src="https://github.com/user-attachments/assets/33e39cb7-8360-4c40-8361-adf0fa251639" />
 
 ## Persona Administrative
 
-<img width="1521" height="1636" alt="Diagrama sin título drawio" src="https://github.com/user-attachments/assets/33e39cb7-8360-4c40-8361-adf0fa251639" />
+![Untitled Diagram](https://github.com/user-attachments/assets/6db1d007-e55e-4df7-a392-40e85be0ec80)
 
 
 # General Solution - Occasional Jobs App

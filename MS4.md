@@ -7,3 +7,158 @@ The proposed solution is a mobile application that functions similarly to Linked
 # Analytics Persona
 
 <img width="1522" height="1636" alt="Analytic Persona drawio" src="https://github.com/user-attachments/assets/621e0d53-89d9-4b32-9594-1839d0c0bb8f" />
+
+# Problem-Alternative-Solutions Diagram
+## 1. Centralized Job Visibility
+
+**Problem:**  
+Occasional job opportunities are scattered across emails and a little-known website, reducing visibility and accessibility.
+
+**Alternative Solution:**  
+Develop a centralized mobile job board where all occasional jobs are published in one place.
+
+**Express Need Addressed:** Easy access to job opportunities.  
+**Latent Need Addressed:** Transparency and equal opportunity.
+
+---
+
+## 2. Repetitive Application Process
+
+**Problem:**  
+Students must repeatedly upload the same documents for every job application.
+
+**Alternative Solution:**  
+Create a standardized digital profile that allows one-click applications.
+
+**Express Need Addressed:** Faster and simpler application process.  
+**Latent Need Addressed:** Reduced stress and cognitive overload.
+
+---
+
+## 3. Lack of Application Status Information
+
+**Problem:**  
+Students do not know what happens after submitting their applications.
+
+**Alternative Solution:**  
+Implement a real-time application status tracker.
+
+**Express Need Addressed:** Clear information about application progress.  
+**Latent Need Addressed:** Reduced uncertainty and anxiety.
+
+---
+
+## 4. Disorganized Candidate Management
+
+**Problem:**  
+Professors receive applications through multiple channels, making evaluation inefficient.
+
+**Alternative Solution:**  
+Design an employer dashboard that centralizes and organizes all applications.
+
+**Express Need Addressed:** Efficient candidate review.  
+**Latent Need Addressed:** Reduced administrative workload.
+
+---
+
+## 5. Overload of Mass Emails
+
+**Problem:**  
+Students miss job opportunities because mass emails are ignored or lost.
+
+**Alternative Solution:**  
+Send personalized push notifications based on student profiles.
+
+**Express Need Addressed:** Timely awareness of opportunities.  
+**Latent Need Addressed:** Feeling prioritized instead of overwhelmed.
+
+---
+
+## 6. Irrelevant Job Matches
+
+**Problem:**  
+Students struggle to find jobs aligned with their academic profile and skills.
+
+**Alternative Solution:**  
+Integrate a smart job-matching system based on major, skills, and availability.
+
+**Express Need Addressed:** Relevant job suggestions.  
+**Latent Need Addressed:** Feeling understood and valued.
+
+---
+
+## 7. Inefficient Communication
+
+**Problem:**  
+Communication between employers and applicants is slow and fragmented.
+
+**Alternative Solution:**  
+Include an in-app messaging system.
+
+**Express Need Addressed:** Faster communication.  
+**Latent Need Addressed:** Professional connection and recognition.
+
+---
+
+## 8. Lack of Professional Credibility
+
+**Problem:**  
+Students have difficulty demonstrating previous occasional job experience.
+
+**Alternative Solution:**  
+Add a rating and feedback system after job completion.
+
+**Express Need Addressed:** Proof of experience.  
+**Latent Need Addressed:** Recognition and reputation building.
+
+---
+
+## 9. No Earnings Tracking
+
+**Problem:**  
+Students cannot easily track their income from occasional jobs.
+
+**Alternative Solution:**  
+Create a financial dashboard that records completed jobs and payments.
+
+**Express Need Addressed:** Financial tracking.  
+**Latent Need Addressed:** Financial control and independence.
+
+---
+
+## 10. Time-Consuming Candidate Filtering
+
+**Problem:**  
+Professors spend excessive time manually reviewing applications.
+
+**Alternative Solution:**  
+Add filtering tools by GPA, skills, semester, or availability.
+
+**Express Need Addressed:** Faster selection process.  
+**Latent Need Addressed:** Confidence in decision-making.
+
+---
+
+## 11. Schedule Conflicts
+
+**Problem:**  
+Students apply to jobs that conflict with their academic schedule.
+
+**Alternative Solution:**  
+Integrate a calendar synchronization feature.
+
+**Express Need Addressed:** Avoid scheduling conflicts.  
+**Latent Need Addressed:** Academic-work balance.
+
+---
+
+## 12. Perceived Lack of Transparency
+
+**Problem:**  
+Students feel the selection process lacks fairness and visibility.
+
+**Alternative Solution:**  
+Display number of applicants and selection criteria within each job post.
+
+**Express Need Addressed:** Clear process information.  
+**Latent Need Addressed:** Increased institutional trust.

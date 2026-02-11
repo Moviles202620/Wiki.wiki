@@ -6,4 +6,4 @@ The proposed solution is a mobile application that functions similarly to Linked
 
 # Analytics Persona
 
-![alt]("C:\Users\Santi\Downloads\Analytic Persona.drawio.png") 
+<img width="1522" height="1636" alt="Analytic Persona drawio" src="https://github.com/user-attachments/assets/621e0d53-89d9-4b32-9594-1839d0c0bb8f" />

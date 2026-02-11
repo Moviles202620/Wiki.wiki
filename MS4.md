@@ -167,4 +167,21 @@ Display number of applicants and selection criteria within each job post.
 
 # Business Questions 
 
+## Type 1 Question
+ - Is the average time of loading the app greater than our goal (2ms)?
+ - What is the source code where the app constantly crashes?
+
+## Type 2 Questions
+ - 
+
+## Type 3 Questions
+
+ - 
+
+## Type 4 Question
+ - We are a business that collects personal information about job preferences and active working class on students of Universidad de Los Andes. What kind of jobs are the most common students apply for?
+
+## Type 5 (*) Question
+ -
+
 # VD Map 

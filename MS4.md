@@ -172,7 +172,8 @@ Display number of applicants and selection criteria within each job post.
  - What is the source code where the app constantly crashes?
 
 ## Type 2 Questions
- - 
+ - What is the average time students take to complete a job application, and at which step do most users abandon the process?
+ - Which filters (availability, skills, duration, or location) are most frequently used by students when searching for occasional jobs?
 
 ## Type 3 Questions
 

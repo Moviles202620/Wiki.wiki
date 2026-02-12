@@ -173,7 +173,7 @@ Display number of applicants and selection criteria within each job post.
 
 ## Type 2 Questions
  - What is the average time students take to complete a job application, and at which step do most users abandon the process?
- - Which filters (availability, skills, duration, or location) are most frequently used by students when searching for occasional jobs?
+ - Which sections of a job post (description, schedule, compensation, required skills) do students spend the most time reviewing before applying?
 
 ## Type 3 Questions
 

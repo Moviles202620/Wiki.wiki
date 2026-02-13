@@ -18,7 +18,7 @@ Occasional job opportunities are scattered across emails and a little-known webs
 Develop a centralized mobile job board where all occasional jobs are published in one place.
 
 **Express Need Addressed:** Easy access to job opportunities.  
-**Latent Need Addressed:** Transparency and equal opportunity.
+**Latent Need Addressed:** Transparency and equal opportunity
 
 ---
 

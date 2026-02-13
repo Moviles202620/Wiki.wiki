@@ -184,8 +184,11 @@ https://www.canva.com/design/DAHBJQEMoCk/Wl91GppCRFbzxKDc5_vkfQ/edit?utm_content
 
 ## Type 4 Question
  - We are a business that collects personal information about job preferences and active working class on students of Universidad de Los Andes. What kind of jobs are the most common students apply for?
+ - What patterns can we identify between students’ academic majors, semesters, and previous job experience, and the types of occasional jobs they are most likely to apply for?
 
 ## Type 5 (*) Question
- -
+ - How would the volume of applications per job category change if the university increases the number of occasional job postings in high-demand areas such as research assistantships or administrative support?
+
+ - What would be the projected impact on student engagement and application completion rates if we implement personalized push notifications based on academic profile, skills, and availability?
 
 # VD Map 

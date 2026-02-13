@@ -180,6 +180,7 @@ https://www.canva.com/design/DAHBJQEMoCk/Wl91GppCRFbzxKDc5_vkfQ/edit?utm_content
 ## Type 3 Questions
 
  - What percentage of total job applications are generated through the smart job-matching feature, and how does its conversion rate (applications per job view) compare to manual job search?
+ - How much time (in minutes) do professors spend reviewing applications before and after using the filtering tools (GPA, skills, semester, availability)? 
 
 ## Type 4 Question
  - We are a business that collects personal information about job preferences and active working class on students of Universidad de Los Andes. What kind of jobs are the most common students apply for?

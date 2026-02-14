@@ -174,8 +174,8 @@ https://www.canva.com/design/DAHBJQEMoCk/Wl91GppCRFbzxKDc5_vkfQ/edit?utm_content
  - What is the source code where the app constantly crashes?
 
 ## Type 2 Questions
- - What is the average time students take to complete a job application, and at which step do most users abandon the process?
- - Which sections of a job post (description, schedule, compensation, required skills) do students spend the most time reviewing before applying?
+ - What is the average time students take to complete a job application?
+ - At which step do most users abandon the process?
  - What is the average number of job posts students view before submitting an application?
  - Which job categories (e.g., research, administrative) have the highest view-to-application ratio?
 

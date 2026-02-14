@@ -164,12 +164,14 @@ Display number of applicants and selection criteria within each job post.
 **Latent Need Addressed:** Increased institutional trust.
 
 # Context Canvas
+<img width="1920" height="1080" alt="Alternativas existentes" src="https://github.com/user-attachments/assets/2bed96ff-8041-44e4-ba8c-3b80cbfba740" />
 
 https://www.canva.com/design/DAHBJQEMoCk/Wl91GppCRFbzxKDc5_vkfQ/edit?utm_content=DAHBJQEMoCk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
 
 # Business Questions 
 
 ## Type 1 Question
+
  - Is the average time of loading the app greater than our goal (2ms)?
  - What is the source code where the app constantly crashes?
 

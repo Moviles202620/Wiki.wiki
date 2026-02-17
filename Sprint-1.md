@@ -183,3 +183,7 @@ The platform:
 
  - What would be the projected impact on student engagement and application completion rates if we implement personalized push notifications based on academic profile, skills, and availability?
 
+---
+# VD Map 
+
+<img width="1518" height="778" alt="image" src="https://github.com/user-attachments/assets/8ce86efb-ca69-4650-9892-2bf9580d4941" />

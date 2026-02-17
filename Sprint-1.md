@@ -140,3 +140,7 @@ The platform:
 | Students feel the selection process lacks fairness and visibility. | Display number of applicants and selection criteria within each job post. | Clear process information. | Increased institutional trust. |
 
 ---
+
+# Context Canvas 
+<img width="1920" height="1080" alt="Alternativas existentes" src="https://github.com/user-attachments/assets/621e48e1-7b4a-4055-97fc-ecfabdc7f629" />
+[context canvas](https://www.canva.com/design/DAHBJQEMoCk/Wl91GppCRFbzxKDc5_vkfQ/edit?utm_content=DAHBJQEMoCk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)

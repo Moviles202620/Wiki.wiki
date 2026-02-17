@@ -39,35 +39,28 @@ The platform:
 
 # Revenue Model
 
-- Institutional funding by Universidad de los Andes.
-- SaaS licensing for other universities.
-- Premium analytics dashboards for faculties.
-- Integration with university HR systems.
+## 1. Institutional Licensing (Primary)
+
+- The university pays an annual institutional license to operate UniJobs as the official occasional jobs platform.
+- Pricing model based on number of active students and faculties.
+- Covers infrastructure, maintenance, analytics dashboard, and continuous improvements.
+
+## 2. Premium Analytics Module
+
+- Faculties can subscribe to an advanced analytics dashboard.
+- Provides predictive hiring trends, student engagement metrics, and performance reports.
+- Supports data-driven academic and administrative decisions.
+
+## 3. Expansion to Other Universities (Secondary)
+
+- Offer UniJobs as a SaaS solution to other universities in Colombia.
+- Tiered pricing depending on university size.
+- Optional customization and integration services.
 
 ---
 
-# Value Proposition
+# Value Proposal
 
-## For Students
-
-- Centralized job visibility.
-- Faster application process.
-- Real-time tracking.
-- Reduced uncertainty.
-- Cross-faculty opportunity access.
-
-## For Professors
-
-- Standardized application formats.
-- Structured candidate filtering.
-- Reduced administrative workload.
-- Faster hiring process.
-
-## For the University
-
-- Transparency in hiring.
-- Data-driven decision-making.
-- Reduced email overload.
-- Centralized hiring analytics.
+"We centralize and simplify the occasional job hiring process within the university ecosystem. UniJobs connects students, professors, and administrators through a transparent, structured, and data-driven platform. Unlike fragmented email-based systems, UniJobs ensures equal access to opportunities, reduces administrative burden, and provides real-time insights that improve decision-making. Students gain fair visibility and faster applications, professors streamline candidate selection, and the university benefits from measurable transparency and efficiency."
 
 ---

@@ -187,3 +187,275 @@ The platform:
 # VD Map 
 
 <img width="1518" height="778" alt="image" src="https://github.com/user-attachments/assets/8ce86efb-ca69-4650-9892-2bf9580d4941" />
+
+---
+# Functional Scenarios
+
+---
+
+## 1. Student Discovers Job via Smart Matching
+
+| Scenario Name | Smart job recommendation |
+|---------------|---------------------------|
+| Persona | Student (Laura, 20, Economics) |
+| What the persona is doing | Opens the app and views personalized recommended jobs. |
+| System reaction | Analyzes profile (major, semester, skills, availability) and displays ranked job matches. |
+| Execution context | Mobile device, logged-in user, stable internet. |
+
+---
+
+## 2. Student Applies with One Click
+
+| Scenario Name | One-click job application |
+|---------------|----------------------------|
+| Persona | Student (Carlos, 22, Systems Engineering) |
+| What the persona is doing | Clicks “Apply” on a job post. |
+| System reaction | Automatically attaches stored documents and submits application. |
+| Execution context | Mobile app, profile previously completed. |
+
+---
+
+## 3. Student Tracks Application Status
+
+| Scenario Name | Real-time status tracking |
+|---------------|---------------------------|
+| Persona | Student (Valentina, 21, Law) |
+| What the persona is doing | Checks application progress. |
+| System reaction | Displays status: Submitted → In Review → Shortlisted → Accepted/Rejected. |
+| Execution context | Mobile app with push notifications enabled. |
+
+---
+
+## 4. Professor Publishes a Job
+
+| Scenario Name | Job posting creation |
+|---------------|----------------------|
+| Persona | Professor (Dr. Ruiz, 50) |
+| What the persona is doing | Creates new job post with requirements and deadline. |
+| System reaction | Validates fields and publishes post to centralized board. |
+| Execution context | Web dashboard on desktop. |
+
+---
+
+## 5. Professor Filters Applicants
+
+| Scenario Name | Filter applicants |
+|---------------|-------------------|
+| Persona | Professor (Dr. Martínez, 44) |
+| What the persona is doing | Applies filters (GPA > 4.0, semester ≥ 6). |
+| System reaction | Queries database and updates applicant list instantly. |
+| Execution context | Web dashboard during peak hours. |
+
+---
+
+## 6. In-App Messaging
+
+| Scenario Name | Direct communication |
+|---------------|----------------------|
+| Persona | Student & Professor |
+| What the persona is doing | Sends message to clarify job requirements. |
+| System reaction | Delivers message in real time and stores conversation. |
+| Execution context | Mobile app with internet access. |
+
+---
+
+## 7. Push Notification Alert
+
+| Scenario Name | Personalized notification |
+|---------------|----------------------------|
+| Persona | Student (Ana, 19, Psychology) |
+| What the persona is doing | Receives push notification about relevant job. |
+| System reaction | Matches profile and triggers push notification. |
+| Execution context | App in background, notifications enabled. |
+
+---
+
+## 8. Rating After Job Completion
+
+| Scenario Name | Feedback submission |
+|---------------|----------------------|
+| Persona | Professor |
+| What the persona is doing | Rates student performance. |
+| System reaction | Updates student profile with rating and feedback. |
+| Execution context | Web dashboard after job completion. |
+
+---
+
+## 9. Financial Dashboard Review
+
+| Scenario Name | Income tracking |
+|---------------|------------------|
+| Persona | Student |
+| What the persona is doing | Opens earnings dashboard. |
+| System reaction | Displays completed jobs and total earnings. |
+| Execution context | Mobile app, secure login. |
+
+---
+
+## 10. Calendar Synchronization
+
+| Scenario Name | Schedule sync |
+|---------------|---------------|
+| Persona | Student |
+| What the persona is doing | Accepts job offer. |
+| System reaction | Syncs job schedule with academic calendar. |
+| Execution context | Calendar permissions granted. |
+
+---
+
+## 11. View Transparency Indicators
+
+| Scenario Name | Transparency view |
+|---------------|-------------------|
+| Persona | Student |
+| What the persona is doing | Views number of applicants and criteria. |
+| System reaction | Displays real-time applicant count and selection requirements. |
+| Execution context | Mobile app, job detail screen. |
+
+---
+
+## 12. Admin Views Analytics Dashboard
+
+| Scenario Name | Analytics review |
+|---------------|------------------|
+| Persona | University Administrator |
+| What the persona is doing | Reviews metrics dashboard. |
+| System reaction | Displays application trends, category demand, and conversion rates. |
+| Execution context | Secure web admin panel. |
+
+---
+
+# Quality Scenarios
+
+---
+
+## 1. Fast App Loading
+
+| Scenario Name | App loads under 2 seconds |
+|---------------|---------------------------|
+| Quality attributes | Performance, responsiveness |
+| App status and context | User opens app during peak hours. |
+| Changes in context | 10,000 concurrent users. |
+| Systemic reaction | App loads home screen in <2 seconds using caching and load balancing. |
+
+---
+
+## 2. Crash Recovery
+
+| Scenario Name | Automatic crash recovery |
+|---------------|--------------------------|
+| Quality attributes | Reliability |
+| App status and context | Unexpected runtime error occurs. |
+| Changes in context | App crashes during application submission. |
+| Systemic reaction | Saves draft automatically and restores state on restart. |
+
+---
+
+## 3. Secure Authentication
+
+| Scenario Name | Secure login |
+|---------------|-------------|
+| Quality attributes | Security |
+| App status and context | User logs in from new device. |
+| Changes in context | Suspicious login detected. |
+| Systemic reaction | Requests multi-factor authentication and logs event. |
+
+---
+
+## 4. Data Encryption
+
+| Scenario Name | Data protection |
+|---------------|----------------|
+| Quality attributes | Privacy |
+| App status and context | Personal and academic data stored. |
+| Changes in context | Database access attempt. |
+| Systemic reaction | Encrypts data at rest and in transit. |
+
+---
+
+## 5. High Availability
+
+| Scenario Name | 99.9% uptime |
+|---------------|-------------|
+| Quality attributes | Availability |
+| App status and context | Semester start peak demand. |
+| Changes in context | Server node failure. |
+| Systemic reaction | Automatic failover to backup instance. |
+
+---
+
+## 6. Scalability Under Demand
+
+| Scenario Name | Horizontal scaling |
+|---------------|-------------------|
+| Quality attributes | Scalability |
+| App status and context | Job deadline approaching. |
+| Changes in context | Traffic doubles unexpectedly. |
+| Systemic reaction | Auto-scales servers to handle increased load. |
+
+---
+
+## 7. Fast Search Results
+
+| Scenario Name | Filtered search <1 second |
+|---------------|--------------------------|
+| Quality attributes | Performance |
+| App status and context | Student applies filters. |
+| Changes in context | Large database query. |
+| Systemic reaction | Returns results in <1 second via indexed queries. |
+
+---
+
+## 8. Messaging Latency
+
+| Scenario Name | Real-time chat |
+|---------------|---------------|
+| Quality attributes | Responsiveness |
+| App status and context | Two users messaging simultaneously. |
+| Changes in context | Network latency spikes. |
+| Systemic reaction | Messages delivered in <500ms using WebSocket fallback. |
+
+---
+
+## 9. Backup and Recovery
+
+| Scenario Name | Data recovery |
+|---------------|--------------|
+| Quality attributes | Reliability |
+| App status and context | Database corruption event. |
+| Changes in context | System failure detected. |
+| Systemic reaction | Restores system from automated daily backup within 1 hour. |
+
+---
+
+## 10. Maintainability
+
+| Scenario Name | Modular updates |
+|---------------|----------------|
+| Quality attributes | Maintainability |
+| App status and context | New feature deployment. |
+| Changes in context | Update to matching algorithm. |
+| Systemic reaction | Deploys new module without downtime. |
+
+---
+
+## 11. Usability for First-Time Users
+
+| Scenario Name | Easy onboarding |
+|---------------|----------------|
+| Quality attributes | Usability |
+| App status and context | New student registers. |
+| Changes in context | First login experience. |
+| Systemic reaction | Provides guided onboarding in <3 minutes. |
+
+---
+
+## 12. Audit Logging
+
+| Scenario Name | Action traceability |
+|---------------|--------------------|
+| Quality attributes | Accountability, security |
+| App status and context | Application rejected. |
+| Changes in context | Student requests review of decision. |
+| Systemic reaction | System logs all actions and provides traceable audit record. |
+

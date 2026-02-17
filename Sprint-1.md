@@ -145,7 +145,41 @@ The platform:
 <img width="1920" height="1080" alt="Alternativas existentes" src="https://github.com/user-attachments/assets/621e48e1-7b4a-4055-97fc-ecfabdc7f629" />
 
 [context canvas](https://www.canva.com/design/DAHBJQEMoCk/Wl91GppCRFbzxKDc5_vkfQ/edit?utm_content=DAHBJQEMoCk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
-
+ 
+---
 # Personas
 
+---
+
+# Empathy Maps
+
+---
+
+# Business Questions 
+
+## Type 1 Question
+
+ - Is the average time of loading the app greater than our goal (2ms)?
+ - What is the source code where the app constantly crashes?
+
+## Type 2 Questions
+ - What is the average time students take to complete a job application?
+ - At which step do most users abandon the process?
+ - What is the average number of job posts students view before submitting an application?
+ - Which job categories (e.g., research, administrative) have the highest view-to-application ratio?
+
+## Type 3 Questions
+
+ - What percentage of total job applications are generated through the smart job-matching feature, and how does its conversion rate (applications per job view) compare to manual job search?
+ - How much time (in minutes) do professors spend reviewing applications before and after using the filtering tools (GPA, skills, semester, availability)? 
+ - How does the conversion rate (applications per job view) change before and after introducing the smart job-matching feature (vs. manual job search), and which student segments benefit the most from this update (major, semester, availability)?
+
+## Type 4 Question
+ - We are a business that collects personal information about job preferences and active working class on students of Universidad de Los Andes. What kind of jobs are the most common students apply for?
+ - What patterns can we identify between students’ academic majors, semesters, and previous job experience, and the types of occasional jobs they are most likely to apply for?
+
+## Type 5 (*) Question
+ - How would the volume of applications per job category change if the university increases the number of occasional job postings in high-demand areas such as research assistantships or administrative support?
+
+ - What would be the projected impact on student engagement and application completion rates if we implement personalized push notifications based on academic profile, skills, and availability?
 

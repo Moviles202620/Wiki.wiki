@@ -11,7 +11,7 @@
 - Santiago Reyes (s.reyesc2)
 
 
-## Sprint 1
+## [Sprint 1](https://github.com/Moviles202620/Wiki/wiki/Sprint-1)
 - [MS2](https://github.com/Moviles202620/Wiki/wiki/MS2)
 - [MS3](https://github.com/Moviles202620/Wiki/wiki/MS3)
 - [MS4](https://github.com/Moviles202620/Wiki/wiki/MS4)

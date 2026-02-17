@@ -64,3 +64,79 @@ The platform:
 "We centralize and simplify the occasional job hiring process within the university ecosystem. UniJobs connects students, professors, and administrators through a transparent, structured, and data-driven platform. Unlike fragmented email-based systems, UniJobs ensures equal access to opportunities, reduces administrative burden, and provides real-time insights that improve decision-making. Students gain fair visibility and faster applications, professors streamline candidate selection, and the university benefits from measurable transparency and efficiency."
 
 ---
+
+# Problem-Alternative-Solutions Diagram
+
+## 1. Centralized Job Visibility
+
+| Problem | Alternative Solution | Express Need Addressed | Latent Need Addressed |
+|----------|----------------------|------------------------|------------------------|
+| Occasional job opportunities are scattered across emails and a little-known website, reducing visibility and accessibility. | Develop a centralized mobile job board where all occasional jobs are published in one place. | Easy access to job opportunities. | Transparency and equal opportunity. |
+
+## 2. Repetitive Application Process
+
+| Problem | Alternative Solution | Express Need Addressed | Latent Need Addressed |
+|----------|----------------------|------------------------|------------------------|
+| Students must repeatedly upload the same documents for every job application. | Create a standardized digital profile that allows one-click applications. | Faster and simpler application process. | Reduced stress and cognitive overload. |
+
+## 3. Lack of Application Status Information
+
+| Problem | Alternative Solution | Express Need Addressed | Latent Need Addressed |
+|----------|----------------------|------------------------|------------------------|
+| Students do not know what happens after submitting their applications. | Implement a real-time application status tracker. | Clear information about application progress. | Reduced uncertainty and anxiety. |
+
+## 4. Disorganized Candidate Management
+
+| Problem | Alternative Solution | Express Need Addressed | Latent Need Addressed |
+|----------|----------------------|------------------------|------------------------|
+| Professors receive applications through multiple channels, making evaluation inefficient. | Design an employer dashboard that centralizes and organizes all applications. | Efficient candidate review. | Reduced administrative workload. |
+
+## 5. Overload of Mass Emails
+
+| Problem | Alternative Solution | Express Need Addressed | Latent Need Addressed |
+|----------|----------------------|------------------------|------------------------|
+| Students miss job opportunities because mass emails are ignored or lost. | Send personalized push notifications based on student profiles. | Timely awareness of opportunities. | Feeling prioritized instead of overwhelmed. |
+
+## 6. Irrelevant Job Matches
+
+| Problem | Alternative Solution | Express Need Addressed | Latent Need Addressed |
+|----------|----------------------|------------------------|------------------------|
+| Students struggle to find jobs aligned with their academic profile and skills. | Integrate a smart job-matching system based on major, skills, and availability. | Relevant job suggestions. | Feeling understood and valued. |
+
+## 7. Inefficient Communication
+
+| Problem | Alternative Solution | Express Need Addressed | Latent Need Addressed |
+|----------|----------------------|------------------------|------------------------|
+| Communication between employers and applicants is slow and fragmented. | Include an in-app messaging system. | Faster communication. | Professional connection and recognition. |
+
+## 8. Lack of Professional Credibility
+
+| Problem | Alternative Solution | Express Need Addressed | Latent Need Addressed |
+|----------|----------------------|------------------------|------------------------|
+| Students have difficulty demonstrating previous occasional job experience. | Add a rating and feedback system after job completion. | Proof of experience. | Recognition and reputation building. |
+
+## 9. No Earnings Tracking
+
+| Problem | Alternative Solution | Express Need Addressed | Latent Need Addressed |
+|----------|----------------------|------------------------|------------------------|
+| Students cannot easily track their income from occasional jobs. | Create a financial dashboard that records completed jobs and payments. | Financial tracking. | Financial control and independence. |
+
+## 10. Time-Consuming Candidate Filtering
+
+| Problem | Alternative Solution | Express Need Addressed | Latent Need Addressed |
+|----------|----------------------|------------------------|------------------------|
+| Professors spend excessive time manually reviewing applications. | Add filtering tools by GPA, skills, semester, or availability. | Faster selection process. | Confidence in decision-making. |
+
+## 11. Schedule Conflicts
+
+| Problem | Alternative Solution | Express Need Addressed | Latent Need Addressed |
+|----------|----------------------|------------------------|------------------------|
+| Students apply to jobs that conflict with their academic schedule. | Integrate a calendar synchronization feature. | Avoid scheduling conflicts. | Academic-work balance. |
+
+## 12. Perceived Lack of Transparency
+
+| Problem | Alternative Solution | Express Need Addressed | Latent Need Addressed |
+|----------|----------------------|------------------------|------------------------|
+| Students feel the selection process lacks fairness and visibility. | Display number of applicants and selection criteria within each job post. | Clear process information. | Increased institutional trust. |
+
+---

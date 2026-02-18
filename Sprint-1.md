@@ -142,7 +142,7 @@ The platform:
 ---
 
 # Context Canvas 
-<img width="auto" height="1080" alt="Alternativas existentes" src="https://github.com/user-attachments/assets/621e48e1-7b4a-4055-97fc-ecfabdc7f629" />
+<img width="auto" height="auto" alt="Alternativas existentes" src="https://github.com/user-attachments/assets/621e48e1-7b4a-4055-97fc-ecfabdc7f629" />
 
 [context canvas](https://www.canva.com/design/DAHBJQEMoCk/Wl91GppCRFbzxKDc5_vkfQ/edit?utm_content=DAHBJQEMoCk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
  
@@ -169,16 +169,16 @@ The platform:
 # Empathy Maps
 
 ## Emphaty Map Teacher
-<img width="1077" height="auto" alt="image" src="https://github.com/user-attachments/assets/9e863deb-6130-417b-8b07-e3b6202e2b49" />
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/9e863deb-6130-417b-8b07-e3b6202e2b49" />
 
 ## Emphaty Map Student 
-<img width="1439" height="auto" alt="image" src="https://github.com/user-attachments/assets/0ca17c3b-2794-4836-a43a-f16a87543fd1" />
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/0ca17c3b-2794-4836-a43a-f16a87543fd1" />
 
 ## Emphaty Map Administrative 
-<img width="1467" height="auto" alt="image" src="https://github.com/user-attachments/assets/c754eb63-d2bb-40d8-b208-4cdd61be4887" />
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/c754eb63-d2bb-40d8-b208-4cdd61be4887" />
 
 ## Emphaty Map Department Supervisor
-<img width="1429" height="auto" alt="image" src="https://github.com/user-attachments/assets/ff4fc40b-1dc5-42bc-a4c6-e095e6f736a6" />
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/ff4fc40b-1dc5-42bc-a4c6-e095e6f736a6" />
 
 ## Emphaty Map Project Leader
 <img width="1052" height="auto" alt="image" src="https://github.com/user-attachments/assets/ff8ac8ad-bda3-4600-b464-bb962ac1b777" />

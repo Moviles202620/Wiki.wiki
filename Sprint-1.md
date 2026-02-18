@@ -22,9 +22,9 @@ This situation generates:
 
 ---
 
-# Proposed Solution – UniJobs
+# Proposed Solution – Goatly
 
-UniJobs is a centralized mobile application designed to streamline the occasional job hiring process within the university.
+Goatly is a centralized mobile application designed to streamline the occasional job hiring process within the university.
 
 The platform:
 
@@ -53,7 +53,7 @@ The platform:
 
 ## 3. Expansion to Other Universities (Secondary)
 
-- Offer UniJobs as a SaaS solution to other universities in Colombia.
+- Offer Goatly as a SaaS solution to other universities in Colombia.
 - Tiered pricing depending on university size.
 - Optional customization and integration services.
 

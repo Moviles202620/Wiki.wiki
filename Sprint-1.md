@@ -359,134 +359,134 @@ The platform:
 
 ---
 
-## 1. Fast App Loading
+## 1. Fast App Launch Time
 
-| Scenario Name | App loads under 2 seconds |
-|---------------|---------------------------|
+| Scenario Name | Fast cold start |
+|---------------|-----------------|
 | Quality attributes | Performance, responsiveness |
-| App status and context | User opens app during peak hours. |
-| Changes in context | 10,000 concurrent users. |
-| Systemic reaction | App loads home screen in <2 seconds using caching and load balancing. |
+| App status and context | Student opens the app after it has been fully closed. |
+| Changes in context | App not running in background (cold start). |
+| Systemic reaction | Home screen loads in ≤ 2 seconds on a mid-range Android device. |
 
 ---
 
-## 2. Crash Recovery
+## 2. Smooth Scrolling Through Job Listings
 
-| Scenario Name | Automatic crash recovery |
-|---------------|--------------------------|
-| Quality attributes | Reliability |
-| App status and context | Unexpected runtime error occurs. |
-| Changes in context | App crashes during application submission. |
-| Systemic reaction | Saves draft automatically and restores state on restart. |
-
----
-
-## 3. Secure Authentication
-
-| Scenario Name | Secure login |
-|---------------|-------------|
-| Quality attributes | Security |
-| App status and context | User logs in from new device. |
-| Changes in context | Suspicious login detected. |
-| Systemic reaction | Requests multi-factor authentication and logs event. |
+| Scenario Name | Smooth job feed scrolling |
+|---------------|---------------------------|
+| Quality attributes | Performance, usability |
+| App status and context | Student scrolls through 100+ job posts. |
+| Changes in context | Large number of images and cards loaded. |
+| Systemic reaction | Maintains 60 FPS scrolling without freezing or lag. |
 
 ---
 
-## 4. Data Encryption
+## 3. Offline Mode for Draft Applications
 
-| Scenario Name | Data protection |
-|---------------|----------------|
-| Quality attributes | Privacy |
-| App status and context | Personal and academic data stored. |
-| Changes in context | Database access attempt. |
-| Systemic reaction | Encrypts data at rest and in transit. |
-
----
-
-## 5. High Availability
-
-| Scenario Name | 99.9% uptime |
-|---------------|-------------|
-| Quality attributes | Availability |
-| App status and context | Semester start peak demand. |
-| Changes in context | Server node failure. |
-| Systemic reaction | Automatic failover to backup instance. |
+| Scenario Name | Offline draft saving |
+|---------------|----------------------|
+| Quality attributes | Reliability, usability |
+| App status and context | Student is filling out an application. |
+| Changes in context | Internet connection is lost. |
+| Systemic reaction | Automatically saves draft locally and syncs when connection is restored. |
 
 ---
 
-## 6. Scalability Under Demand
+## 4. Low Battery Optimization
 
-| Scenario Name | Horizontal scaling |
-|---------------|-------------------|
-| Quality attributes | Scalability |
-| App status and context | Job deadline approaching. |
-| Changes in context | Traffic doubles unexpectedly. |
-| Systemic reaction | Auto-scales servers to handle increased load. |
-
----
-
-## 7. Fast Search Results
-
-| Scenario Name | Filtered search <1 second |
-|---------------|--------------------------|
-| Quality attributes | Performance |
-| App status and context | Student applies filters. |
-| Changes in context | Large database query. |
-| Systemic reaction | Returns results in <1 second via indexed queries. |
+| Scenario Name | Energy-efficient background processes |
+|---------------|----------------------------------------|
+| Quality attributes | Efficiency |
+| App status and context | App running in background with notifications enabled. |
+| Changes in context | Device battery below 15%. |
+| Systemic reaction | Reduces background refresh frequency and preserves essential push notifications only. |
 
 ---
 
-## 8. Messaging Latency
+## 5. Push Notification Delivery Time
 
-| Scenario Name | Real-time chat |
-|---------------|---------------|
+| Scenario Name | Instant personalized notification |
+|---------------|-----------------------------------|
 | Quality attributes | Responsiveness |
-| App status and context | Two users messaging simultaneously. |
-| Changes in context | Network latency spikes. |
-| Systemic reaction | Messages delivered in <500ms using WebSocket fallback. |
+| App status and context | New job matches student profile. |
+| Changes in context | App running in background. |
+| Systemic reaction | Push notification delivered within ≤ 3 seconds. |
 
 ---
 
-## 9. Backup and Recovery
+## 6. Secure Biometric Authentication
 
-| Scenario Name | Data recovery |
-|---------------|--------------|
+| Scenario Name | Biometric login |
+|---------------|----------------|
+| Quality attributes | Security, usability |
+| App status and context | Student opens app after previous login. |
+| Changes in context | User enables fingerprint or Face ID. |
+| Systemic reaction | Authenticates user via biometric verification in ≤ 1 second without exposing credentials. |
+
+---
+
+## 7. Crash-Free Session During Application
+
+| Scenario Name | Stable application submission |
+|---------------|-------------------------------|
 | Quality attributes | Reliability |
-| App status and context | Database corruption event. |
-| Changes in context | System failure detected. |
-| Systemic reaction | Restores system from automated daily backup within 1 hour. |
+| App status and context | Student submits job application with attachments. |
+| Changes in context | Device memory usage spikes due to multitasking. |
+| Systemic reaction | App maintains stability and ensures submission success rate ≥ 99.5%. |
 
 ---
 
-## 10. Maintainability
+## 8. Adaptive UI Across Screen Sizes
 
-| Scenario Name | Modular updates |
-|---------------|----------------|
-| Quality attributes | Maintainability |
-| App status and context | New feature deployment. |
-| Changes in context | Update to matching algorithm. |
-| Systemic reaction | Deploys new module without downtime. |
-
----
-
-## 11. Usability for First-Time Users
-
-| Scenario Name | Easy onboarding |
-|---------------|----------------|
-| Quality attributes | Usability |
-| App status and context | New student registers. |
-| Changes in context | First login experience. |
-| Systemic reaction | Provides guided onboarding in <3 minutes. |
+| Scenario Name | Responsive layout adaptation |
+|---------------|------------------------------|
+| Quality attributes | Usability, compatibility |
+| App status and context | App runs on different Android/iOS screen sizes. |
+| Changes in context | Device with small screen (5”) and large screen (6.8”). |
+| Systemic reaction | UI elements automatically adjust without overlap or distortion. |
 
 ---
 
-## 12. Audit Logging
+## 9. Accessibility Support
 
-| Scenario Name | Action traceability |
-|---------------|--------------------|
-| Quality attributes | Accountability, security |
-| App status and context | Application rejected. |
-| Changes in context | Student requests review of decision. |
-| Systemic reaction | System logs all actions and provides traceable audit record. |
+| Scenario Name | Screen reader compatibility |
+|---------------|-----------------------------|
+| Quality attributes | Accessibility, usability |
+| App status and context | Visually impaired student uses screen reader. |
+| Changes in context | Accessibility mode enabled in device settings. |
+| Systemic reaction | All buttons and job cards include proper labels and navigation order. |
+
+---
+
+## 10. Secure Local Data Storage
+
+| Scenario Name | Encrypted local storage |
+|---------------|-------------------------|
+| Quality attributes | Security |
+| App status and context | App stores cached job data and user session locally. |
+| Changes in context | Device is lost or stolen. |
+| Systemic reaction | Sensitive data stored in encrypted format and session expires automatically after inactivity. |
+
+---
+
+## 11. Fast Filter Application
+
+| Scenario Name | Instant filter response |
+|---------------|------------------------|
+| Quality attributes | Performance |
+| App status and context | Student applies filters (GPA, category, availability). |
+| Changes in context | Multiple filters selected simultaneously. |
+| Systemic reaction | Updated results displayed in ≤ 1 second without UI blocking. |
+
+---
+
+## 12. Seamless App Update Experience
+
+| Scenario Name | Backward-compatible update |
+|---------------|---------------------------|
+| Quality attributes | Maintainability, usability |
+| App status and context | User updates app from app store. |
+| Changes in context | New version includes UI improvements and bug fixes. |
+| Systemic reaction | User data preserved and no forced reconfiguration required after update. |
 
 # Ethics Video

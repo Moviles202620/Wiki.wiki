@@ -10,7 +10,7 @@ Currently:
 - Students repeatedly upload the same documents.
 - There is no centralized tracking system.
 - Professors receive applications in inconsistent formats.
-- The university lacks centralized hiring analytics.
+- The university lacks centralized hiring analytics
 
 This situation generates:
 

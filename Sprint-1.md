@@ -494,4 +494,4 @@ The platform:
 
 # Ethics Video
 
-Link -->
+Link: https://www.youtube.com/watch?v=zlTfuCuYLVQ

@@ -4,7 +4,7 @@ At Universidad de los Andes, the process to apply for occasional (temporary) job
 
 Currently:
 
-- Job offers are sent via mass emails.
+- Job offers are sent via mass emails
 - Some offers are posted on little-known internal websites.
 - Requirements and deadlines are often unclear.
 - Students repeatedly upload the same documents.

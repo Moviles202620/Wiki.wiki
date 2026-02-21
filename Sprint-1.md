@@ -6,7 +6,7 @@ Currently:
 
 - Job offers are sent via mass emails
 - Some offers are posted on little-known internal websites.
-- Requirements and deadlines are often unclear.
+- Requirements and deadlines are often unclear
 - Students repeatedly upload the same documents.
 - There is no centralized tracking system.
 - Professors receive applications in inconsistent formats.

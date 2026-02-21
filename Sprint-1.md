@@ -4,9 +4,9 @@ At Universidad de los Andes, the process to apply for occasional (temporary) job
 
 Currently:
 
-- Job offers are sent via mass emails
+- Job offers are sent via mass emails.
 - Some offers are posted on little-known internal websites.
-- Requirements and deadlines are often unclear
+- Requirements and deadlines are often unclear.
 - Students repeatedly upload the same documents.
 - There is no centralized tracking system.
 - Professors receive applications in inconsistent formats.
@@ -47,7 +47,7 @@ The platform:
 
 ## 2. Premium Analytics Module
 
-- Faculties can subscribe to an advanced analytics dashboard.
+- Faculties can subscribe to an advanced analytics dashboard
 - Provides predictive hiring trends, student engagement metrics, and performance reports.
 - Supports data-driven academic and administrative decisions.
 

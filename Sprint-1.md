@@ -142,7 +142,7 @@ The platform:
 ---
 
 # Context Canvas 
-<img width="1509" height="851" alt="image" src="https://github.com/user-attachments/assets/041ffa2a-c3be-4a57-9cfe-14e4f122db8b" />
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/07eaac6e-f615-45d8-a818-1f6733cbffe1" />
 
 [context canvas](https://www.canva.com/design/DAHBJQEMoCk/Wl91GppCRFbzxKDc5_vkfQ/edit?utm_content=DAHBJQEMoCk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
  

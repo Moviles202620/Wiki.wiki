@@ -8,7 +8,7 @@ Goatly centraliza y estructura el proceso de trabajos ocasionales en Uniandes en
 * Matching inteligente entre perfiles y ofertas.
 * Visibilidad institucional basada en datos.
 
-> Diferenciador
+**Diferenciador:**
 
 * Centralización (una sola fuente de verdad)
 * Tracking en tiempo real

@@ -17,5 +17,7 @@
 - [MS4](https://github.com/Moviles202620/Wiki/wiki/MS4)
 
 ## Sprint 2
+- [MS6](https://github.com/Moviles202620/Wiki/wiki/MS6)
+
 ## Sprint 3
 ## Sprint 4

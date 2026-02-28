@@ -24,13 +24,34 @@ Elegimos un amarillo institucional como color primario porque transmite energía
 <img width="718" height="412" alt="image" src="https://github.com/user-attachments/assets/74d1b370-6d18-420c-89ab-caa324625cc7" />
 
 
-
   2. **Fonts**
 
+Elegimos utilizar la fuente *Sans-serif* para lograr un aspecto en las letras enfocado en:
+
+* Alta legibilidad.
+* Neutralidad profesional.
+* Compatible con interfaces móviles.
+* Buena jerarquía visual.
+
+> 
   3. **Icons and images**
+
+Optamos por iconografía simple y consistente para reducir carga cognitiva. 
+> Los avatares con iniciales permiten identidad visual sin depender de imágenes personales, respetando privacidad.
+
+<img width="548" height="562" alt="image" src="https://github.com/user-attachments/assets/96257651-92b3-4e3a-b08a-50a65b11cc05" />
+
 
   4. **UI prototype**
 
+
+
   5. **Navigational patterns**
+
+Elegimos bottom navigation porque las tres secciones principales son acciones frecuentes y deben estar accesibles con una sola mano. 
+> De esta forma, Evitamos menús ocultos para reducir complejidad.
+
+<img width="617" height="58" alt="image" src="https://github.com/user-attachments/assets/a3725d03-2b9a-4f15-a3be-2f9013a7d9d1" />
+
 
 

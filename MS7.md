@@ -1,4 +1,3 @@
-# MS7
 ## Value proposition
 
 Goatly centralizes and structures the occasional jobs process at Uniandes into a single digital platform that offers:

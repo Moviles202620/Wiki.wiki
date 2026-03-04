@@ -74,9 +74,7 @@ We opted for simple and consistent iconography to reduce cognitive load.
 
   4. **UI prototype**
 
-It was structured using cards and well-defined blocks that facilitate reading and quick decision-making. The main actions, such as “Post offer” or “Accept,” are visually highlighted with the primary color to guide user attention. Additionally, the navigation flow is intuitive and linear, allowing tasks such as creating a job posting or reviewing applications to be completed without unnecessary steps and the overall user experience.
-
-<img width="346" height="361" alt="image" src="https://github.com/user-attachments/assets/5439dd05-9ac3-4b5e-bbfd-843f42cca007" /> <img width="347" height="358" alt="image" src="https://github.com/user-attachments/assets/c86e49ad-02f5-494a-9443-f28adf00d744" />
+[Link to Figma - Admin Prototype](https://www.figma.com/make/jAk3wZ8R2VrD6nQIKWMPtH/Crear-prototipo-con-im%C3%A1genes?fullscreen=1&t=gOznUURD2RTwPPoC-1&preview-route=%2Fperfil)
 
 
   5. **Navigational patterns**

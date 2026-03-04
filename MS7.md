@@ -89,7 +89,7 @@ In Flutter: The project uses Material Icons for consistency with Material Design
 
 ### **UI prototype**
 
-[Link to Figma - Admin Prototype](https://www.figma.com/make/jAk3wZ8R2VrD6nQIKWMPtH/Crear-prototipo-con-im%C3%A1genes?fullscreen=1&t=gOznUURD2RTwPPoC-1&preview-route=%2Fperfil)
+ - [Link to Figma - Admin Prototype](https://www.figma.com/make/jAk3wZ8R2VrD6nQIKWMPtH/Crear-prototipo-con-im%C3%A1genes?fullscreen=1&t=gOznUURD2RTwPPoC-1&preview-route=%2Fperfil)
 ---
 ### **Navigational patterns**
 

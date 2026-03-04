@@ -1,4 +1,19 @@
 # MS7
+## Value proposition
+
+Goatly centralizes and structures the occasional jobs process at Uniandes into a single digital platform that offers:
+* Transparency in hours, status, and payments.
+* Reduced friction in application and review.
+* Intelligent matching between profiles and job postings.
+* Data-driven institutional visibility.
+
+**Differentiator:**
+
+* Centralization (a single source of truth)
+* Real-time tracking
+* Analytical dashboards
+* Complete end-to-end flow (posting → application → review → acceptance)
+
 ## How do the smart features help generate value?
 
 Smart features generate value by improving how students discover and apply for occasional jobs within the university. Instead of manually searching through emails or websites, the system can recommend job opportunities that match the student’s profile, including skills, academic program, and availability.

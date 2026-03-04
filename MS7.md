@@ -54,22 +54,36 @@ We chose an institutional yellow as the primary color because it conveys energy,
 
 ---
 
-### **Fonts**
+### Font Hierarchy
 
-We chose to use a *Sans-serif* font to achieve a typographic style focused on:
+*Titles:* Inter Bold, 24-32sp, height 1.2 - Used for screen titles and major headings  
 
-* High legibility.
-* Professional neutrality.
-* Compatibility with mobile interfaces.
-* Clear visual hierarchy.
+*Subtitles:* Inter Medium, 16-18sp - Used for section headers and important text  
+
+*Body Text:* Inter Regular, 14-16sp - Used for descriptions and general content  
+
+*Button Text:* Inter SemiBold, 16sp - Used for interactive elements  
+
+*Labels:* Inter Medium, 12-14sp - Used for form labels and metadata  
+
+In Flutter: The project uses Google Fonts with the Inter font family for a modern, clean aesthetic.
+
+In Kotlin: The project uses svg images as taken from the react files. It uses exactly the same icons seen on the mockup, and the files can be seen in the art/lucide in the proyect folders.
 
 ---
-### **Icons and images**
 
-We opted for simple and consistent iconography to reduce cognitive load. 
-> Initial-based avatars allow visual identity without relying on personal images, respecting privacy.
+### Icons and Images
 
-<img width="548" height="562" alt="image" src="https://github.com/user-attachments/assets/96257651-92b3-4e3a-b08a-50a65b11cc05" />
+*Consistent Icon Sizing:*  
+24dp for standard icons, 32dp for feature icons
+
+*Color Harmony:*  
+Icons use the established color palette
+
+*Semantic Usage:*  
+Icons have clear meaning and proper accessibility labels
+
+In Flutter: The project uses Material Icons for consistency with Material Design 3
 
 ---
 
@@ -79,10 +93,28 @@ We opted for simple and consistent iconography to reduce cognitive load.
 ---
 ### **Navigational patterns**
 
-We chose bottom navigation because the three main sections are frequent actions and should be accessible with one hand. 
-> In this way, we avoid hidden menus to reduce complexity.
+#### Persistent Bottom Navigation
 
-<img width="617" height="58" alt="image" src="https://github.com/user-attachments/assets/a3725d03-2b9a-4f15-a3be-2f9013a7d9d1" />
+- 4 Primary Tabs: Home, Map, Create, Profile.
+- Selected State: Forest green color for active tab.
+- Icons: Material icons with semantic meaning.
+- Badge Support: Ready for notifications/counters.
+
+#### Forward Navigation
+
+- Tap Actions: Cards and buttons navigate to detail screens.
+- Deep Linking: Support for direct links to experiences.
+- Context Preservation: State maintained across navigation.
+
+#### Backward Navigation
+
+- Android Back: Properly handles system back gesture.
+- AppBar Back: Consistent back arrows in detail screens.
+- Modal Dismissal: Swipe-to-dismiss for bottom sheets.
+
+#### Feed Navigation
+
+- Home page feed: Continuous stream of scrollable content for navigation through exploration.
 
 ---
 

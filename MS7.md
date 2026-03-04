@@ -90,3 +90,4 @@ We chose bottom navigation because the three main sections are frequent actions 
 ### Flutter & Kotlin Implemented Views
 
 * [Flutter](https://github.com/Moviles202620/Flutter-G25)
+* [Kotlin](https://github.com/Moviles202620/Kotlin-G25)

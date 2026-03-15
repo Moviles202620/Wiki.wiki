@@ -148,7 +148,7 @@ Context-Aware System (CAS) features adapt the behavior of the application accord
 
 We chose an institutional yellow as the primary color because it conveys energy, action, and approachability, while also aligning with the university's identity. The predominant use of neutral backgrounds improves readability and reduces visual fatigue. Status colors (green and red) follow universal conventions for immediate feedback.
 
-*(See colour palette image in the repository)*
+<img width="718" height="412" alt="image" src="https://github.com/user-attachments/assets/74d1b370-6d18-420c-89ab-caa324625cc7" />
 
 ### Font Hierarchy
 

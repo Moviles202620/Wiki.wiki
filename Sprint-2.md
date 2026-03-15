@@ -205,17 +205,17 @@ In Kotlin: SVG icons taken from the React files, matching the mockup exactly. Ic
 
 ## Implemented Features
 ### Kotlin 
-| # | Feature | Platform | Description |
-|---|---|---|---|
-| 1 | User Login | Kotlin + Backend | Students authenticate using institutional email and password. JWT tokens are issued and stored in memory via `TokenManager`. |
-| 2 | User Registration | Kotlin + Backend | Students create accounts with name, institutional email, and password. New users are persisted to Supabase. |
-| 3 | Job offer listing | Kotlin + Backend | The home screen loads all available job offers from the backend via Retrofit and displays them with category filters. |
-| 4 | Sensor – GPS location | Kotlin | The device GPS sensor is used to obtain the student's real-time coordinates using Google Play Services Location API. Runtime permissions are requested on first access. |
-| 5 | Context-aware content | Kotlin | Job offer detail screens show location-relevant content based on the student's current position: if the job is on-site (`is_on_site = true`), an interactive map is displayed along with the student's live location. |
-| 6 | Map with distance calculation | Kotlin | OSMDroid map renders two markers: one for the job's location and one for the student's GPS position. Distance is calculated using the Haversine formula and displayed in meters or kilometers. |
-| 7 | External service – REST API | Kotlin + Backend | Retrofit connects the Android app to the FastAPI backend over HTTP. All offer data and user authentication flow through this external service. |
+| # | Feature | Platform | Description | Implemented By |
+|---|---|---|---|---|
+| 1 | User Login | Kotlin + Backend | Students authenticate using institutional email and password. JWT tokens are issued and stored in memory via `TokenManager`. | Isabella Lozano |
+| 2 | User Registration | Kotlin + Backend | Students create accounts with name, institutional email, and password. New users are persisted to Supabase. | Isabella Lozano |
+| 3 | Job offer listing | Kotlin + Backend | The home screen loads all available job offers from the backend via Retrofit and displays them with category filters. | N/A |
+| 4 | Sensor – GPS location | Kotlin | The device GPS sensor is used to obtain the student's real-time coordinates using Google Play Services Location API. Runtime permissions are requested on first access. | Isabella Lozano |
+| 5 | Context-aware content | Kotlin | Job offer detail screens show location-relevant content based on the student's current position: if the job is on-site (`is_on_site = true`), an interactive map is displayed along with the student's live location. | Isabella Lozano |
+| 6 | Map with distance calculation | Kotlin | OSMDroid map renders two markers: one for the job's location and one for the student's GPS position. Distance is calculated using the Haversine formula and displayed in meters or kilometers. | Isabella Lozano |
+| 7 | External service – REST API | Kotlin + Backend | Retrofit connects the Android app to the FastAPI backend over HTTP. All offer data and user authentication flow through this external service. | Isabella Lozano |
 
 ### Flutter 
-| # | Feature | Platform | Description |
-|---|---|---|---|
-| 1 | N/A | N/A | N/A |
+| # | Feature | Platform | Description | Implemented By |
+|---|---|---|---|---|
+| 1 | N/A | N/A | N/A | N/A |

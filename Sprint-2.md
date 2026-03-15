@@ -210,10 +210,9 @@ In Kotlin: SVG icons taken from the React files, matching the mockup exactly. Ic
 | 1 | User Login | Kotlin + Backend | Students authenticate using institutional email and password. JWT tokens are issued and stored in memory via `TokenManager`. | Isabella Lozano |
 | 2 | User Registration | Kotlin + Backend | Students create accounts with name, institutional email, and password. New users are persisted to Supabase. | Isabella Lozano |
 | 3 | Job offer listing | Kotlin + Backend | The home screen loads all available job offers from the backend via Retrofit and displays them with category filters. | N/A |
-| 4 | Sensor – GPS location | Kotlin | The device GPS sensor is used to obtain the student's real-time coordinates using Google Play Services Location API. Runtime permissions are requested on first access. | Isabella Lozano |
-| 5 | Context-aware content | Kotlin | Job offer detail screens show location-relevant content based on the student's current position: if the job is on-site (`is_on_site = true`), an interactive map is displayed along with the student's live location. | Isabella Lozano |
-| 6 | Map with distance calculation | Kotlin | OSMDroid map renders two markers: one for the job's location and one for the student's GPS position. Distance is calculated using the Haversine formula and displayed in meters or kilometers. | Isabella Lozano |
-| 7 | External service – REST API | Kotlin + Backend | Retrofit connects the Android app to the FastAPI backend over HTTP. All offer data and user authentication flow through this external service. | Isabella Lozano |
+| 4 | Sensor & Context-Aware – GPS Location | Kotlin | The device GPS sensor obtains the student's real-time coordinates using Google Play Services Location API (runtime permissions requested on first access). For on-site job offers (is_on_site = true), the detail screen adapts its content to show an interactive OSMDroid map with two markers: one for the job location and one for the student's current position. | Isabella Lozano |
+| 5 | Location-Based Distance Calculation | Kotlin | Using the coordinates from the GPS sensor and the offer's stored location, the app calculates and displays the distance between the student and the job site using the Haversine formula, shown in meters or kilometers below the map. | Isabella Lozano |
+| 6 | External service – REST API | Kotlin + Backend | Retrofit connects the Android app to the FastAPI backend over HTTP. All offer data and user authentication flow through this external service. | Isabella Lozano |
 
 ### Flutter 
 | # | Feature | Platform | Description | Implemented By |

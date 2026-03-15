@@ -204,7 +204,7 @@ In Kotlin: SVG icons taken from the React files, matching the mockup exactly. Ic
 ---
 
 ## Implemented Features
-
+### Kotlin 
 | # | Feature | Platform | Description |
 |---|---|---|---|
 | 1 | User Login | Kotlin + Backend | Students authenticate using institutional email and password. JWT tokens are issued and stored in memory via `TokenManager`. |
@@ -214,3 +214,8 @@ In Kotlin: SVG icons taken from the React files, matching the mockup exactly. Ic
 | 5 | Context-aware content | Kotlin | Job offer detail screens show location-relevant content based on the student's current position: if the job is on-site (`is_on_site = true`), an interactive map is displayed along with the student's live location. |
 | 6 | Map with distance calculation | Kotlin | OSMDroid map renders two markers: one for the job's location and one for the student's GPS position. Distance is calculated using the Haversine formula and displayed in meters or kilometers. |
 | 7 | External service – REST API | Kotlin + Backend | Retrofit connects the Android app to the FastAPI backend over HTTP. All offer data and user authentication flow through this external service. |
+
+### Flutter 
+| # | Feature | Platform | Description |
+|---|---|---|---|
+| 1 | N/A | N/A | N/A |

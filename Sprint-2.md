@@ -5,7 +5,7 @@
 
 The following business questions are taken from the Sprint 1 list. Each team member implements one BQ. These are implemented through the analytics pipeline.
 
-> **Note:** No feedback was received from Sprint 1 requiring changes to the BQ list.
+> **Note:** Based on the feedback received from Sprint 1, the Type 1 and Type 2 business questions were not correctly defined. Type 1 questions lacked clarity and Type 2 questions did not align with the expected definition — questions that the app answers for the user based on their interactions and data. Therefore, the business questions have been redefined to better reflect these types and align with the actual implemented features of the platform.
 
 | # | Business Question | Type | Rationale | Implemented By |
 |---|---|---|---|---|

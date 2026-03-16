@@ -229,36 +229,98 @@ ViewModels expose state via `StateFlow`. Compose screens collect state reactivel
 
 # 6. Flutter & Kotlin — Architectural Detail
 
-## Why Publish-Subscribe for Flutter?
+## Why Publish-Subscribe + MVVM for Flutter?
 
 The Staff Flutter app is the **publisher** in Goatly's job lifecycle. When a professor creates or updates a job:
 
-1. Flutter app sends `POST /offers` to the FastAPI backend.
-2. The backend (acting as message broker) stores the offer and dispatches a notification event.
-3. The Student Kotlin app (subscriber) receives the new offer via feed refresh or push notification.
+1. The Flutter app sends `POST /offers` to the FastAPI backend.
+2. The backend (acting as message broker) persists the offer and dispatches a notification event.
+3. The `OfferViewModel` emits a new state via `ChangeNotifier` after the request completes.
+4. The Flutter widget tree reacts automatically via `Consumer<OfferViewModel>` and re-renders the relevant screen.
 
-This publish-subscribe model is appropriate because:
-- Staff and students are **decoupled** — professors do not need to know which students are subscribed.
-- New job posts need to **fan out** to many students simultaneously.
-- Both sides can evolve independently without breaking the integration contract.
+This architecture is appropriate because:
+- Staff and students are **decoupled** — professors do not need to know which students are subscribed to the feed.
+- New job posts need to **fan out** to many students simultaneously via the backend broker.
+- The ViewModel layer keeps all business logic **completely decoupled** from the UI.
+- The Repository layer allows swapping between mock and real API implementations **without touching the UI**.
 
 ## Flutter Patterns Implemented
 
 | Pattern | Usage |
 |---|---|
-| MVVM | `ChangeNotifier`-based ViewModels for each screen |
-| Repository | `OfferRepository`, `AuthRepository` with API implementations |
-| Dependency Injection | `Provider` package for ViewModel injection into widget tree |
-| Observer | `Consumer<ViewModel>` widgets re-render on `notifyListeners()` |
+| MVVM | `OfferViewModel`, `AuthViewModel`, `ApplicantViewModel` extend `ChangeNotifier` and expose state consumed by widgets via `Consumer<T>` |
+| Repository | `OfferRepository`, `AuthRepository` implement interfaces; `ApiOfferRepository` and `ApiAuthRepository` are the live implementations |
+| Dependency Injection | `Provider` package injects ViewModels into the widget tree at the app root, making them available to any descendant widget |
+| Observer | `Consumer<ViewModel>` widgets re-render automatically whenever the ViewModel calls `notifyListeners()` |
+| Publish-Subscribe | Flutter app acts as publisher via `POST /offers`; FastAPI backend acts as broker; Kotlin Student app acts as subscriber via feed refresh or push notification |
 
 ## Flutter Tactics
 
 | Tactic | Implementation |
 |---|---|
-| Performance | Lazy-loaded `ListView.builder` for applicant lists |
-| Security | JWT token stored in memory, not in SharedPreferences |
-| Usability | Adaptive layouts using `LayoutBuilder` for different screen sizes |
-| Modifiability | Repository interfaces allow mock injection for testing |
+| Security | JWT token stored in memory only, never persisted to SharedPreferences or local storage |
+| Security | Biometric authentication via `local_auth` package — fingerprint or Face ID unlocks the session without re-entering credentials |
+| Performance | Lazy-loaded `ListView.builder` for applicant and offer lists, rendering only visible items |
+| Usability | Adaptive layouts using `LayoutBuilder` for different screen sizes, preventing overlap or distortion on small and large devices |
+| Modifiability | Repository interfaces allow mock injection for testing with zero UI changes |
+| Reliability | Mock repository implementations allow the app to run and be tested without a live backend connection |
+
+## Flutter — Publish-Subscribe Detail
+
+The job posting flow is the core publish-subscribe interaction in the Staff app:
+```
+[Staff creates job — Flutter OfferCreateScreen]
+    │
+    ▼
+OfferViewModel.createOffer()
+    │
+    ▼
+ApiOfferRepository ──► POST /offers ──► FastAPI Backend
+    │
+    ▼
+Backend persists offer to Supabase
+    │
+    ├─── Feed available via GET /offers (Student Kotlin app polls/refreshes)
+    │
+    └─── Push notification dispatched to matched student profiles
+
+[OfferViewModel emits new state]
+    │
+    ▼
+Consumer<OfferViewModel> re-renders Staff screen
+(success confirmation shown)
+```
+
+**Rationale:** The Staff app only needs to know how to publish — it has no awareness of which students exist or how notifications are delivered. This decoupling means the student-facing logic (matching, notification, feed refresh) can evolve entirely on the backend and Kotlin side without any changes to the Flutter app.
+
+## Flutter — Authentication Detail
+
+Authentication combines two mechanisms for security and usability:
+```
+[First Login]
+    │
+    ▼
+Email + Password ──► POST /auth/login ──► FastAPI
+    │
+    ▼
+JWT Access Token + Refresh Token returned
+    │
+    ▼
+Token stored in memory via AuthViewModel (ChangeNotifier)
+
+[Subsequent App Opens]
+    │
+    ▼
+local_auth — BiometricPrompt (fingerprint / Face ID)
+    │
+    ▼
+Biometric success ──► Session restored from in-memory token
+    │
+    ▼
+No credentials re-entered ──► ≤ 1 second unlock
+```
+
+**Rationale:** This two-layer approach satisfies Quality Scenario 6 (Secure Biometric Authentication) on the Flutter platform. The backend issues a short-lived JWT that handles authorization. The `local_auth` biometric prompt handles local identity verification without ever transmitting biometric data over the network. This mirrors the Kotlin implementation, ensuring consistent security behaviour across both platforms.
 
 ## Why MVVM + Repository for Kotlin?
 

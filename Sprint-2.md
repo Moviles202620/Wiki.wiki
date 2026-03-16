@@ -227,7 +227,7 @@ ViewModels expose state via `StateFlow`. Compose screens collect state reactivel
 
 ---
 
-# 6. Flutter — Architectural Detail
+# 6. Flutter & Kotlin — Architectural Detail
 
 ## Why Publish-Subscribe for Flutter?
 
@@ -259,6 +259,99 @@ This publish-subscribe model is appropriate because:
 | Security | JWT token stored in memory, not in SharedPreferences |
 | Usability | Adaptive layouts using `LayoutBuilder` for different screen sizes |
 | Modifiability | Repository interfaces allow mock injection for testing |
+
+## Why MVVM + Repository for Kotlin?
+
+The Student Kotlin app is the **subscriber** in Goatly's job lifecycle. When a professor publishes a job via the Flutter Staff app:
+
+1. The FastAPI backend persists the offer and makes it available via `GET /offers`.
+2. The Kotlin app fetches the updated feed through `ApiOfferRepository` using Retrofit.
+3. The `HomeViewModel` processes the response and emits a new state via `StateFlow`.
+4. The Jetpack Compose screen reacts automatically and re-renders the job list.
+
+This architecture is appropriate because:
+- The student app is **reactive** — it observes state changes rather than imperatively pulling data.
+- The ViewModel layer keeps all business logic **completely decoupled** from the UI.
+- The Repository layer allows swapping between mock and real API implementations **without touching the UI**.
+
+## Kotlin Patterns Implemented
+
+| Pattern | Usage |
+|---|---|
+| MVVM | `AuthViewModel`, `HomeViewModel`, `OfferDetailViewModel` expose `StateFlow` collected by Compose screens via `collectAsState()` |
+| Repository | `ApiAuthRepository`, `ApiOfferRepository`, `ApiApplicationRepository` implement interfaces, enabling mock injection during development |
+| Singleton | `TokenManager` holds JWT access and refresh tokens in memory for the full session; `RetrofitClient` provides a single shared HTTP client instance |
+| Observer | Compose screens subscribe to `StateFlow` from ViewModels and re-render automatically on each new emission |
+
+## Kotlin Tactics
+
+| Tactic | Implementation |
+|---|---|
+| Security | JWT token stored in memory via `TokenManager`, never written to disk or SharedPreferences |
+| Security | Biometric authentication via `BiometricPrompt` API — fingerprint or Face ID unlocks the session without re-entering credentials |
+| Context-Awareness | GPS coordinates obtained via Google Play Services Location API; job detail screen adapts its content based on the `is_on_site` flag of the offer |
+| Smart Feature | Haversine formula computes real-time distance between student location and job site, displayed in meters or kilometers below the map |
+| Performance | Retrofit handles asynchronous HTTP calls via Kotlin Coroutines, keeping the main thread unblocked during network requests |
+| Modifiability | `RepositoryProvider` centralizes dependency resolution; swapping mock for real implementation requires zero UI changes |
+| Reliability | Mock repository implementations (`MockAuthRepository`, `MockOfferRepository`) allow the app to run and be tested without a live backend connection |
+
+## Kotlin — Sensor and Context-Aware Detail
+
+The GPS feature is both a **sensor usage** (requirement a) and a **context-aware** feature (requirement c):
+```
+[Student opens Offer Detail Screen]
+         |
+    is_on_site == true?
+         |
+    YES  └──► Request location permission (runtime)
+                  |
+             [Google Play Services — GPS Sensor]
+                  |
+             Obtain latitude/longitude
+                  |
+             ┌────────────────────────────┐
+             │ OSMDroid Map               │
+             │  • Marker: Job location    │
+             │  • Marker: Student location│
+             └────────────────────────────┘
+                  |
+             Haversine distance calculation
+                  |
+             Display: "X km from your location"
+
+    NO   └──► Standard job detail view (no map shown)
+```
+
+**Rationale:** The UI adapts dynamically based on a combination of job data (`is_on_site`) and real-time device context (GPS coordinates). This satisfies the definition of a context-aware feature: the system changes its behavior based on the user's current situation without requiring any manual input.
+
+## Kotlin — Authentication Detail
+
+Authentication combines two mechanisms for security and usability:
+```
+[First Login]
+    │
+    ▼
+Email + Password ──► POST /auth/login ──► FastAPI
+    │
+    ▼
+JWT Access Token + Refresh Token
+    │
+    ▼
+TokenManager (in-memory singleton)
+
+[Subsequent App Opens]
+    │
+    ▼
+BiometricPrompt (fingerprint / Face ID)
+    │
+    ▼
+Biometric success ──► Session restored from TokenManager
+    │
+    ▼
+No credentials re-entered ──► ≤ 1 second unlock
+```
+
+**Rationale:** This two-layer approach satisfies Quality Scenario 6 (Secure Biometric Authentication). The backend issues a short-lived JWT that handles authorization. The biometric sensor handles local identity verification without ever transmitting biometric data over the network.
 
 ---
 

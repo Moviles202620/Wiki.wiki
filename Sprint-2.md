@@ -9,7 +9,7 @@ The following business questions are taken from the Sprint 1 list. Each team mem
 
 | # | Business Question | Type | Rationale | Implemented By |
 |---|---|---|---|---|
-| BQ1 | What is the average time students take to complete a job application? | Type 2 | Measures process friction — answers "what is happening in the flow" dynamically | *(To be assigned)* |
+| BQ1 |  |  |  | *(To be assigned)* |
 | BQ2 | At which step do most users abandon the application process? | Type 2 | Context-aware question about drop-off patterns in real user sessions | *(To be assigned)* |
 | BQ3 | What is the average number of job posts students view before submitting an application? | Type 2 | Behavioral question answered by tracking session-level interaction data | *(To be assigned)* |
 | BQ4 | Which job categories have the highest view-to-application ratio? | Type 2 | Identifies which categories are most engaging vs. merely browsed | *(To be assigned)* |

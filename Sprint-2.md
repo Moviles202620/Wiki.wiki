@@ -13,7 +13,7 @@ The following business questions are taken from the Sprint 1 list. Each team mem
 | BQ2 |  |  |  | *(To be assigned)* |
 | BQ3 |  |  |  | *(To be assigned)* |
 | BQ4 |  |  |  | *(To be assigned)* |
-| BQ5 | What is the most common academic program among registered students on the platform? | Type 2 | Understanding which academic programs have the highest student participation allows the university to tailor occasional job offers toward the most active student segments, improving relevance and increasing application rates. Derived from Type 4 Question #2 from Sprint 1, simplified to focus on the academic program data collected during student registration. | Isabella Lozano |
+| BQ5 | What is the most common academic program among registered students on the platform? | Type 2 | Understanding which academic programs have the highest student participation allows the university to tailor occasional job offers toward the most active student segments, improving relevance and increasing application rates. Derived from Type 4 Question #12 from Sprint 1, simplified to focus on the academic program data collected during student registration. | Isabella Lozano |
 | BQ6 |  |  |  | *(To be assigned)* |
 
 > Each member must fill in the "Implemented By" column and document their BQ implementation in this section.

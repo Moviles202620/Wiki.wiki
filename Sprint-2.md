@@ -13,7 +13,7 @@ The following business questions are taken from the Sprint 1 list. Each team mem
 | BQ2 | At which step do most users abandon the application process? | Type 2 | Context-aware question about drop-off patterns in real user sessions | *(To be assigned)* |
 | BQ3 | What is the average number of job posts students view before submitting an application? | Type 2 | Behavioral question answered by tracking session-level interaction data | *(To be assigned)* |
 | BQ4 | Which job categories have the highest view-to-application ratio? | Type 2 | Identifies which categories are most engaging vs. merely browsed | *(To be assigned)* |
-| BQ5 | What is the most common academic program among registered students on the platform? | TThe app collects the academic program during registration and stores it in Supabase. By aggregating this data, the platform can identify which programs have the highest student engagement, enabling administrators to target job offers toward the most active student segments. | Isabella Lozano |
+| BQ5 | What is the most common academic program among registered students on the platform? | Type 2 | The app collects the academic program during registration and stores it in Supabase. By aggregating this data, the platform can identify which programs have the highest student engagement, enabling administrators to target job offers toward the most active student segments. | Isabella Lozano |
 
 > Each member must fill in the "Implemented By" column and document their BQ implementation in this section.
 

@@ -76,6 +76,8 @@ All interaction data is stored relationally:
 
 ### Layer Architecture
 
+![goatly_layer_architecture](https://github.com/user-attachments/assets/8adc06b5-6bc4-4f9f-9145-821cfcd7e412)
+
 | Layer | Description |
 |---|---|
 | Presentation Layer | Implemented in Kotlin (Jetpack Compose) for the student-facing Android app and Flutter for the admin view. Handles all user interactions and UI state. |
@@ -84,9 +86,15 @@ All interaction data is stored relationally:
 | Integration Layer | FastAPI backend acts as the central API gateway, handling authentication, routing, and data validation before any interaction with the database. |
 | Analytics Layer | Data is stored in Supabase (PostgreSQL) and available for extraction and processing. *(Dashboard to be defined.)* |
 
-### MVVM Pattern (Kotlin & Flutter)
+---
 
-Both mobile clients follow **Model–View–ViewModel**:
+### Architectural Styles and Patterns Implemented
+
+![goatly_kotlin_patterns_v2](https://github.com/user-attachments/assets/55744d8a-48c0-4c4a-ae09-58528a18d140)
+
+**MVVM Pattern (Kotlin & Flutter)**
+
+Both mobile clients follow Model–View–ViewModel:
 
 | Layer | Kotlin | Flutter |
 |---|---|---|
@@ -98,42 +106,23 @@ Both mobile clients follow **Model–View–ViewModel**:
 
 ---
 
-### REST API / API Gateway Pattern (Backend)
+**REST API / API Gateway Pattern (Backend)**
 
-All communication passes through the FastAPI backend as the **single entry point**.
+All communication passes through the FastAPI backend as the single entry point.
 
 **Rationale:** Centralizes authentication (JWT), input validation, and business rules. Mobile apps are not coupled to the database schema. This pattern also simplifies versioning and security audits.
 
 ---
 
-### Publish-Subscribe Pattern (Staff App — Flutter)
+**Publish-Subscribe Pattern (Staff App — Flutter)**
 
-The Staff (Flutter) app uses a **Publish-Subscribe** architecture for job posting:
+The Staff (Flutter) app uses a Publish-Subscribe architecture for job posting. Staff members publish offers via the Flutter app → FastAPI backend acts as the broker → the Kotlin student app subscribes to the jobs feed and receives new postings.
 
-- **Publisher:** Staff member creates/updates a job post via the Flutter app → FastAPI backend.
-- **Message Broker:** The FastAPI backend acts as the broker, persisting the job and dispatching events.
-- **Subscribers:** The Kotlin student app subscribes (via polling or push) to the jobs feed and receives the new posting.
-```
-[Staff Flutter App]
-    │ POST /offers
-    ▼
-[FastAPI Backend — Broker]
-    │
-    ├─── Persists to Supabase
-    │
-    └─── Notifies Student App
-         (Push Notification / Feed Refresh)
-
-[Kotlin Student App — Subscriber]
-```
-
-**Rationale:** This pattern decouples producers (professors posting jobs) from consumers (students viewing jobs). It is natural to the domain: staff *publishes* opportunities and students *subscribe* to relevant ones. It also supports the Push Notification Alert scenario (Functional Scenario 7) and Smart Job Recommendation (Functional Scenario 1).
+**Rationale:** Decouples producers (professors posting jobs) from consumers (students viewing jobs). Supports the Push Notification Alert scenario (Functional Scenario 7) and Smart Job Recommendation (Functional Scenario 1).
 
 ---
 
-### Repository Pattern (Kotlin & Flutter)
-
-Each domain entity has an interface and implementation:
+**Repository Pattern (Kotlin & Flutter)**
 
 | Interface | Implementation | Purpose |
 |---|---|---|
@@ -147,7 +136,7 @@ Mock implementations (`MockAuthRepository`, `MockOfferRepository`) allow develop
 
 ---
 
-### Singleton Pattern (Kotlin)
+**Singleton Pattern (Kotlin)**
 
 - `TokenManager` — holds JWT access and refresh tokens in memory throughout the session.
 - `RetrofitClient` — single shared HTTP client instance.
@@ -156,7 +145,7 @@ Mock implementations (`MockAuthRepository`, `MockOfferRepository`) allow develop
 
 ---
 
-### Observer Pattern (Kotlin)
+**Observer Pattern (Kotlin)**
 
 ViewModels expose state via `StateFlow`. Compose screens collect state reactively using `collectAsState()`.
 
@@ -164,15 +153,15 @@ ViewModels expose state via `StateFlow`. Compose screens collect state reactivel
 
 ---
 
-## 3.3 Architectural Tactics
+### Architectural Tactics
 
 | Quality Attribute | Tactic | Where Applied |
 |---|---|---|
 | **Modifiability** | MVVM + Repository decoupling | Kotlin + Flutter |
 | **Scalability** | Stateless FastAPI, Supabase connection pooling | Backend |
 | **Security** | JWT short-lived tokens + biometric unlock | Backend + Kotlin |
-| **Reliability** | Offline draft saving with local Room/cache | Kotlin |
-| **Performance** | Lazy loading of job feed, pagination | Kotlin + Backend |
+| **Reliability** | Mock repositories for offline development | Kotlin + Flutter |
+| **Performance** | Retrofit async calls via Kotlin Coroutines | Kotlin |
 | **Maintainability** | Alembic migrations for versioned DB schema | Backend |
 
 ---

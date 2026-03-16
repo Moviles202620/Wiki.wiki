@@ -1,4 +1,3 @@
-
 # Sprint 2
 
 # 1. Business Questions (BQ)
@@ -20,7 +19,7 @@ The following business questions are taken from the Sprint 1 list. Each team mem
 
 ---
 
-## Analytics Pipeline
+## 2. Analytics Pipeline
 
 ### Overview
 
@@ -72,7 +71,7 @@ All interaction data is stored relationally:
 
 ---
 
-## Architectural Design
+## 3. Architectural Design
 
 ### Layer Architecture
 
@@ -166,20 +165,20 @@ ViewModels expose state via `StateFlow`. Compose screens collect state reactivel
 
 ---
 
-# 4. List of Implemented Features (IF)
+## 4. List of Implemented Features (IF)
 
-## Kotlin — Student App
+### Kotlin — Student App
 
 | # | Feature | Requirement Category | Description | Implemented By |
 |---|---|---|---|---|
-| 1 | User Login | Authentication (e) | Students authenticate using institutional email and password. JWT tokens issued and stored in memory via `TokenManager`. | Isabella Lozano |
-| 2 | User Registration | External Service + Backend (f) | Students create accounts with name, institutional email, and password. Persisted to Supabase via FastAPI. | Isabella Lozano |
-| 3 | Job Offer Listing | External Service (f) | Retrofit connects the Android app to FastAPI over HTTP. Home screen loads all available offers from the backend with category filters. | Isabella Lozano |
-| 4 | GPS Location — Sensor & Context-Aware | Sensor (a) + Context-Aware (c) | GPS sensor obtains real-time coordinates via Google Play Services. For on-site jobs (`is_on_site = true`), the detail screen shows an OSMDroid map with two markers: job location and student position. | Isabella Lozano |
-| 5 | Distance Calculation | Sensor (a) + Smart Feature (d) | Using GPS coordinates and the offer's stored location, the app calculates and displays the distance using the Haversine formula (meters or kilometers). | Isabella Lozano |
+| 1 | User Login | Authentication (e) | Students authenticate using institutional email and password. JWT tokens issued and stored in memory via `TokenManager`. Staff accounts are blocked from logging in with a redirect message to the staff application. | Isabella Lozano |
+| 2 | User Registration | External Service + Backend (f) | Students and staff create accounts with name, institutional email, career (dropdown with all official Uniandes undergraduate programs), role selector, and password. Input validation enforced client-side with real-time red error text per field. New users are persisted to Supabase via FastAPI. | Isabella Lozano |
+| 3 | Job Offer Listing via External Service | External Service (f) | Retrofit connects the Android app to FastAPI over HTTP. The home screen loads all available offers from the backend and displays them with category filters. | Isabella Lozano |
+| 4 | Sensor & Context-Aware – GPS Location | Sensor (a) + Context-Aware (c) | GPS sensor obtains real-time coordinates via Google Play Services. For on-site job offers (`is_on_site = true`), the detail screen shows an OSMDroid map with two markers: job location and student position. | Isabella Lozano |
+| 5 | Location-Based Distance Calculation | Sensor (a) + Smart Feature (d) | Using GPS coordinates and the offer's stored location, the app calculates and displays the distance using the Haversine formula, shown in meters or kilometers below the map. | Isabella Lozano |
 | 6 | Biometric Authentication | Sensor (a) + Authentication (e) | `BiometricPrompt` API authenticates the student via fingerprint or Face ID in ≤ 1 second without exposing credentials. Satisfies Quality Scenario 6. | *(To be assigned)* |
 
-## Flutter — Staff App
+### Flutter — Staff App
 
 | # | Feature | Requirement Category | Description | Implemented By |
 |---|---|---|---|---|
@@ -187,251 +186,6 @@ ViewModels expose state via `StateFlow`. Compose screens collect state reactivel
 | 2 | Applicant List View | External Service (f) | Staff views the list of students who applied for a specific job. Data fetched from backend. Satisfies Functional Scenario 5. | *(To be assigned)* |
 | 3 | Applicant Filter | Smart Feature (d) + Type 2 (b) | Staff filters applicants by GPA, semester, or availability. The system dynamically queries and re-ranks results. Satisfies Functional Scenario 5 and Quality Scenario 11. | *(To be assigned)* |
 | 4 | Biometric / Secure Login | Sensor (a) + Authentication (e) | Staff authenticates via institutional credentials with optional biometric unlock using the Flutter `local_auth` package. | *(To be assigned)* |
-
----
-
-# 5. Feature-to-Requirement Mapping
-
-| Sprint 2 Requirement | Feature | Scenario | Repository |
-|---|---|---|---|
-| (a) Sensor usage | GPS Location + Biometric Authentication | Quality Scenario 6, GPS detail screen | Student App (Kotlin) |
-| (b) Type 2 question | Applicant Filter + Push Notification trigger | Functional Scenario 5, 7 | Staff App (Flutter) + Backend |
-| (c) Context-aware | GPS-adaptive job detail (shows map only for on-site jobs) | GPS Location Feature | Student App (Kotlin) |
-| (d) Smart feature | Distance calculation + Ranked job feed + Applicant Filter | Functional Scenario 1, 5 | Kotlin + Backend + Analytics |
-| (e) Authentication | JWT Login + Biometric Unlock | Quality Scenario 6 | Backend + Kotlin + Flutter |
-| (f) External service | Retrofit → FastAPI, OSMDroid maps, Google Play Location | Job Listing, GPS Detail | Kotlin + Flutter |
-
-> **Note on requirement (b) — Type 2 questions:** Type 2 questions ask "what is happening right now in context." The Applicant Filter satisfies this by dynamically answering *"which applicants currently match these criteria?"* based on live database state. The Push Notification feature answers *"which students currently match this new job posting?"* — both are runtime, context-dependent answers.
-
-> **Note on Biometric Authentication:** Biometric login implements Quality Scenario 6 and satisfies requirements (a) and (e). It uses the fingerprint/Face ID hardware sensor directly. It is not a standalone BQ — each team member must separately implement one of BQ1–BQ4 in the analytics pipeline.
-
----
-
-# 6. Flutter & Kotlin — Architectural Detail
-
-## Why Publish-Subscribe + MVVM for Flutter?
-
-The Staff Flutter app is the **publisher** in Goatly's job lifecycle. When a professor creates or updates a job:
-
-1. The Flutter app sends `POST /offers` to the FastAPI backend.
-2. The backend (acting as message broker) persists the offer and dispatches a notification event.
-3. The `OfferViewModel` emits a new state via `ChangeNotifier` after the request completes.
-4. The Flutter widget tree reacts automatically via `Consumer<OfferViewModel>` and re-renders the relevant screen.
-
-This architecture is appropriate because:
-- Staff and students are **decoupled** — professors do not need to know which students are subscribed to the feed.
-- New job posts need to **fan out** to many students simultaneously via the backend broker.
-- The ViewModel layer keeps all business logic **completely decoupled** from the UI.
-- The Repository layer allows swapping between mock and real API implementations **without touching the UI**.
-
-## Flutter Patterns Implemented
-
-| Pattern | Usage |
-|---|---|
-| MVVM | `OfferViewModel`, `AuthViewModel`, `ApplicantViewModel` extend `ChangeNotifier` and expose state consumed by widgets via `Consumer<T>` |
-| Repository | `OfferRepository`, `AuthRepository` implement interfaces; `ApiOfferRepository` and `ApiAuthRepository` are the live implementations |
-| Dependency Injection | `Provider` package injects ViewModels into the widget tree at the app root, making them available to any descendant widget |
-| Observer | `Consumer<ViewModel>` widgets re-render automatically whenever the ViewModel calls `notifyListeners()` |
-| Publish-Subscribe | Flutter app acts as publisher via `POST /offers`; FastAPI backend acts as broker; Kotlin Student app acts as subscriber via feed refresh or push notification |
-
-## Flutter Tactics
-
-| Tactic | Implementation |
-|---|---|
-| Security | JWT token stored in memory only, never persisted to SharedPreferences or local storage |
-| Security | Biometric authentication via `local_auth` package — fingerprint or Face ID unlocks the session without re-entering credentials |
-| Performance | Lazy-loaded `ListView.builder` for applicant and offer lists, rendering only visible items |
-| Usability | Adaptive layouts using `LayoutBuilder` for different screen sizes, preventing overlap or distortion on small and large devices |
-| Modifiability | Repository interfaces allow mock injection for testing with zero UI changes |
-| Reliability | Mock repository implementations allow the app to run and be tested without a live backend connection |
-
-## Flutter — Publish-Subscribe Detail
-
-The job posting flow is the core publish-subscribe interaction in the Staff app:
-```
-[Staff creates job — Flutter OfferCreateScreen]
-    │
-    ▼
-OfferViewModel.createOffer()
-    │
-    ▼
-ApiOfferRepository ──► POST /offers ──► FastAPI Backend
-    │
-    ▼
-Backend persists offer to Supabase
-    │
-    ├─── Feed available via GET /offers (Student Kotlin app polls/refreshes)
-    │
-    └─── Push notification dispatched to matched student profiles
-
-[OfferViewModel emits new state]
-    │
-    ▼
-Consumer<OfferViewModel> re-renders Staff screen
-(success confirmation shown)
-```
-
-**Rationale:** The Staff app only needs to know how to publish — it has no awareness of which students exist or how notifications are delivered. This decoupling means the student-facing logic (matching, notification, feed refresh) can evolve entirely on the backend and Kotlin side without any changes to the Flutter app.
-
-## Flutter — Authentication Detail
-
-Authentication combines two mechanisms for security and usability:
-```
-[First Login]
-    │
-    ▼
-Email + Password ──► POST /auth/login ──► FastAPI
-    │
-    ▼
-JWT Access Token + Refresh Token returned
-    │
-    ▼
-Token stored in memory via AuthViewModel (ChangeNotifier)
-
-[Subsequent App Opens]
-    │
-    ▼
-local_auth — BiometricPrompt (fingerprint / Face ID)
-    │
-    ▼
-Biometric success ──► Session restored from in-memory token
-    │
-    ▼
-No credentials re-entered ──► ≤ 1 second unlock
-```
-
-**Rationale:** This two-layer approach satisfies Quality Scenario 6 (Secure Biometric Authentication) on the Flutter platform. The backend issues a short-lived JWT that handles authorization. The `local_auth` biometric prompt handles local identity verification without ever transmitting biometric data over the network. This mirrors the Kotlin implementation, ensuring consistent security behaviour across both platforms.
-
-## Why MVVM + Repository for Kotlin?
-
-The Student Kotlin app is the **subscriber** in Goatly's job lifecycle. When a professor publishes a job via the Flutter Staff app:
-
-1. The FastAPI backend persists the offer and makes it available via `GET /offers`.
-2. The Kotlin app fetches the updated feed through `ApiOfferRepository` using Retrofit.
-3. The `HomeViewModel` processes the response and emits a new state via `StateFlow`.
-4. The Jetpack Compose screen reacts automatically and re-renders the job list.
-
-This architecture is appropriate because:
-- The student app is **reactive** — it observes state changes rather than imperatively pulling data.
-- The ViewModel layer keeps all business logic **completely decoupled** from the UI.
-- The Repository layer allows swapping between mock and real API implementations **without touching the UI**.
-
-## Kotlin Patterns Implemented
-
-| Pattern | Usage |
-|---|---|
-| MVVM | `AuthViewModel`, `HomeViewModel`, `OfferDetailViewModel` expose `StateFlow` collected by Compose screens via `collectAsState()` |
-| Repository | `ApiAuthRepository`, `ApiOfferRepository`, `ApiApplicationRepository` implement interfaces, enabling mock injection during development |
-| Singleton | `TokenManager` holds JWT access and refresh tokens in memory for the full session; `RetrofitClient` provides a single shared HTTP client instance |
-| Observer | Compose screens subscribe to `StateFlow` from ViewModels and re-render automatically on each new emission |
-
-## Kotlin Tactics
-
-| Tactic | Implementation |
-|---|---|
-| Security | JWT token stored in memory via `TokenManager`, never written to disk or SharedPreferences |
-| Security | Biometric authentication via `BiometricPrompt` API — fingerprint or Face ID unlocks the session without re-entering credentials |
-| Context-Awareness | GPS coordinates obtained via Google Play Services Location API; job detail screen adapts its content based on the `is_on_site` flag of the offer |
-| Smart Feature | Haversine formula computes real-time distance between student location and job site, displayed in meters or kilometers below the map |
-| Performance | Retrofit handles asynchronous HTTP calls via Kotlin Coroutines, keeping the main thread unblocked during network requests |
-| Modifiability | `RepositoryProvider` centralizes dependency resolution; swapping mock for real implementation requires zero UI changes |
-| Reliability | Mock repository implementations (`MockAuthRepository`, `MockOfferRepository`) allow the app to run and be tested without a live backend connection |
-
-## Kotlin — Sensor and Context-Aware Detail
-
-The GPS feature is both a **sensor usage** (requirement a) and a **context-aware** feature (requirement c):
-```
-[Student opens Offer Detail Screen]
-         |
-    is_on_site == true?
-         |
-    YES  └──► Request location permission (runtime)
-                  |
-             [Google Play Services — GPS Sensor]
-                  |
-             Obtain latitude/longitude
-                  |
-             ┌────────────────────────────┐
-             │ OSMDroid Map               │
-             │  • Marker: Job location    │
-             │  • Marker: Student location│
-             └────────────────────────────┘
-                  |
-             Haversine distance calculation
-                  |
-             Display: "X km from your location"
-
-    NO   └──► Standard job detail view (no map shown)
-```
-
-**Rationale:** The UI adapts dynamically based on a combination of job data (`is_on_site`) and real-time device context (GPS coordinates). This satisfies the definition of a context-aware feature: the system changes its behavior based on the user's current situation without requiring any manual input.
-
-## Kotlin — Authentication Detail
-
-Authentication combines two mechanisms for security and usability:
-```
-[First Login]
-    │
-    ▼
-Email + Password ──► POST /auth/login ──► FastAPI
-    │
-    ▼
-JWT Access Token + Refresh Token
-    │
-    ▼
-TokenManager (in-memory singleton)
-
-[Subsequent App Opens]
-    │
-    ▼
-BiometricPrompt (fingerprint / Face ID)
-    │
-    ▼
-Biometric success ──► Session restored from TokenManager
-    │
-    ▼
-No credentials re-entered ──► ≤ 1 second unlock
-```
-
-**Rationale:** This two-layer approach satisfies Quality Scenario 6 (Secure Biometric Authentication). The backend issues a short-lived JWT that handles authorization. The biometric sensor handles local identity verification without ever transmitting biometric data over the network.
-
----
-
-# 7. Smart Features — Value Generation
-
-Smart features reduce manual effort and improve decision quality for both user types:
-
-- **GPS-Adaptive Job Detail (Student App):** Automatically shows the map and distance only when the job is on-site. Students do not need to look up locations manually — the app adapts based on context.
-- **Distance Calculation:** The Haversine formula gives students a practical sense of whether a job is reachable, reducing applications to logistically impractical jobs.
-- **Applicant Filter (Staff App):** Professors define criteria once; the system re-queries and re-ranks candidates dynamically, reducing time spent on manual CV review.
-- **Smart Job Recommendation (planned — Analytics Pipeline):** The analytics layer computes recommendation weights based on career, semester, and previous application history, feeding ranked results to the student home feed.
-
----
-
-# 8. Context-Aware System (CAS) Features
-
-| Feature | Context Used | Adaptation |
-|---|---|---|
-| GPS Job Detail | Student's current location + job's `is_on_site` flag | Shows map and distance only for on-site jobs |
-| Applicant Filter | Professor's active filter selections | Instantly re-queries and re-ranks applicant list |
-| Push Notification | Student's academic profile + new job attributes | Triggers notification only when a profile match is found |
-| Biometric Login | Whether user has previously logged in and enrolled biometrics | Skips password entry when biometrics are available |
-
----
-
-### Tactics
-
-**Modifiability & Maintainability**
-1. MVVM + Repository pattern decouples UI from business logic and data access.
-2. Repository interfaces allow swapping implementations (mock → real API) without touching the UI.
-3. `RepositoryProvider` centralizes dependency resolution.
-4. Feature modularization: the app is split into functional packages (`auth`, `home`, `applications`, `profile`, `navigation`).
-
-**Scalability**
-1. The FastAPI backend is stateless, allowing horizontal scaling.
-2. Supabase (PostgreSQL) supports connection pooling via Session Pooler for IPv4-compatible environments.
-3. Alembic migrations ensure the database schema evolves in a controlled, versioned manner.
-4. JWT-based authentication with short-lived access tokens and refresh tokens reduces server load.
 
 ---
 
@@ -497,8 +251,8 @@ In Kotlin: SVG icons taken from the React files, matching the mockup exactly. Ic
 
 ### UI Prototype
 
- - [Link to Figma - Admin Prototype](https://www.figma.com/make/jAk3wZ8R2VrD6nQIKWMPtH/Crear-prototipo-con-im%C3%A1genes?fullscreen=1&t=gOznUURD2RTwPPoC-1&preview-route=%2Fperfil)
- - [Link to Figma - Student Prototype](https://www.figma.com/make/4n5iU1mfHrWR9VuY3Zywlb/Vista-Estudiante-Goatly?fullscreen=1&t=OxTn97ZOSXUS86QS-1)
+- [Link to Figma - Admin Prototype](https://www.figma.com/make/jAk3wZ8R2VrD6nQIKWMPtH/Crear-prototipo-con-im%C3%A1genes?fullscreen=1&t=gOznUURD2RTwPPoC-1&preview-route=%2Fperfil)
+- [Link to Figma - Student Prototype](https://www.figma.com/make/4n5iU1mfHrWR9VuY3Zywlb/Vista-Estudiante-Goatly?fullscreen=1&t=OxTn97ZOSXUS86QS-1)
 
 ### Navigational Patterns
 
@@ -523,7 +277,5 @@ In Kotlin: SVG icons taken from the React files, matching the mockup exactly. Ic
 
 ### Flutter & Kotlin Implemented Views
 
-- [[Flutter Repository](https://github.com/Moviles202620/Flutter-G25)](https://github.com/Moviles202620/Flutter-G25)
-- [[Kotlin Repository](https://github.com/Moviles202620/Kotlin-G25)](https://github.com/Moviles202620/Kotlin-G25)
-
----
+- [Flutter Repository](https://github.com/Moviles202620/Flutter-G25)
+- [Kotlin Repository](https://github.com/Moviles202620/Kotlin-G25)

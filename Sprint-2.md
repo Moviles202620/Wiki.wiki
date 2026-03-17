@@ -185,7 +185,7 @@ ViewModels expose state via `StateFlow`. Compose screens collect state reactivel
 | 1 | Job Posting Creation | External Service + Backend (f) | Staff creates a new job offer with title, description, requirements, deadline, and location. Published to the centralized board via FastAPI. Satisfies Functional Scenario 4. | *(To be assigned)* |
 | 2 | Applicant List View | External Service (f) | Staff views the list of students who applied for a specific job. Data fetched from backend. Satisfies Functional Scenario 5. | *(To be assigned)* |
 | 3 | Applicant Filter | Smart Feature (d) + Type 2 (b) | Staff filters applicants by GPA, semester, or availability. The system dynamically queries and re-ranks results. Satisfies Functional Scenario 5 and Quality Scenario 11. | *(To be assigned)* |
-| 4 | Biometric / Secure Login | Sensor (a) + Authentication (e) | Staff authenticates via institutional credentials with optional biometric unlock using the Flutter `local_auth` package. | *(To be assigned)* |
+| 4 | Biometric / Secure Login | Sensor (a) + Authentication (e) | Staff authenticates via institutional credentials with optional biometric unlock using the Flutter `local_auth` package. | Santiago Reyes |
 
 ---
 

@@ -193,6 +193,9 @@ This architecture is appropriate because:
 The job posting flow is the core publish-subscribe interaction in the Staff app:
 
 <img width="auto" height="auto" alt="Screenshot 2026-03-16 195202" src="https://github.com/user-attachments/assets/20eab150-a722-453f-b4a2-da1a642ca857" />
+![flutter_mvvm_diagram](https://github.com/user-attachments/assets/8258aa60-1330-4bc2-ac0c-ec424d339836)
+
+
 
 **Rationale:** The Staff app only needs to know how to publish — it has no awareness of which students exist or how notifications are delivered. This decoupling means the student-facing logic (matching, notification, feed refresh) can evolve entirely on the backend and Kotlin side without any changes to the Flutter app.
 

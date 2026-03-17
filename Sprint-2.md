@@ -190,6 +190,8 @@ This architecture is appropriate because:
 
 ## Flutter — Publish-Subscribe Detail
 
+The job posting flow is the core publish-subscribe interaction in the Staff app:
+
 ```
 [Staff creates job — Flutter OfferCreateScreen]
     │

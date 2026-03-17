@@ -192,21 +192,7 @@ This architecture is appropriate because:
 
 The job posting flow is the core publish-subscribe interaction in the Staff app:
 ```
-[Staff creates job — Flutter OfferCreateScreen]
-    │
-    ▼
-OfferViewModel.createOffer()
-    │
-    ▼
-ApiOfferRepository ──► POST /offers ──► FastAPI Backend
-    │
-    ▼
-Backend persists offer to Supabase
-    │
-    ├─── Feed available via GET /offers (Student Kotlin app polls/refreshes)
-    │
-    └─── Push notification dispatched to matched student profiles
-
+<img width="459" height="341" alt="Screenshot 2026-03-16 195202" src="https://github.com/user-attachments/assets/20eab150-a722-453f-b4a2-da1a642ca857" />
 
 
 [OfferViewModel emits new state]

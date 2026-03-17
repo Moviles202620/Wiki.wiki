@@ -206,6 +206,7 @@ Backend persists offer to Supabase
     ├─── Feed available via GET /offers (Student Kotlin app polls/refreshes)
     │
     └─── Push notification dispatched to matched student profiles
+![flutter_mvvm_diagram](https://github.com/user-attachments/assets/4c13e8d7-8d89-4292-9b47-14765b124bad)
 
 [OfferViewModel emits new state]
     │

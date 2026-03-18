@@ -13,7 +13,7 @@ The following business questions are taken from the Sprint 1 list. Each team mem
 | BQ3 |  |  |  | *(To be assigned)* |
 | BQ4 | Which job offers have the highest number of applications? | Type 2 | Understanding which job offers attract the most student applications allows the university to identify the most in-demand work opportunities, helping staff prioritize the creation of similar offers and optimize resource allocation. Correct from the BQ "Which job categories have the highest view-to-application ratio?" from Sprint 1, this is simplified to focus on application count per offer using data collected when students apply. | Andrés Cárdenas Layton |
 | BQ5 | What is the most common academic program among registered students on the platform? | Type 2 | Understanding which academic programs have the highest student participation allows the university to tailor occasional job offers toward the most active student segments, improving relevance and increasing application rates. Derived from Type 4 Question #12 from Sprint 1, simplified to focus on the academic program data collected during student registration. | Isabella Lozano |
-| BQ6 |  |  |  | *(To be assigned)* |
+| BQ6 | Which students have applied to this specific job offer, and what are their academic profiles? | Type 2 | The backend returns the real applicant list per offer. The answer is presented directly to the staff member as profile cards (name, career, semester, GPA) — the same pattern as BQ4 where application count per offer is surfaced directly to staff for prioritization. | Santiago Reyes |
 
 > Each member must fill in the "Implemented By" column and document their BQ implementation in this section.
 

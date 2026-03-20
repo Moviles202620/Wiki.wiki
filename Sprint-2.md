@@ -83,6 +83,14 @@ The components diagram shows a clear separation between the main parts of the sy
 
 Additionally, the diagram includes external services such as Maps/GPS and the analytics module, which highlights how the system integrates additional functionalities beyond the core application. The use of Supabase as a centralized database simplifies data management, while the analytics processing component allows transforming raw data into useful insights. This structure follows a typical client-server architecture with extensions for analytics, which is appropriate for a data-driven application like Goatly.
 
+### Deployment diagram
+
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/34608eba-404b-4a23-83ee-8ff2c1591e69" />
+
+The deployment diagram represents how the system is physically distributed across different environments and technologies. The mobile device acts as the client layer, running both the student and staff applications, which communicate with the FastAPI backend through secure HTTPS connections. The backend serves as the central point that processes requests and interacts with Supabase for data storage and authentication, ensuring a secure and scalable infrastructure.
+
+Furthermore, the diagram includes a separate analytics server that processes data using tools like Python and dbt, and stores it in a PostgreSQL database for further analysis. This processed data is then accessed through a web-based analytics dashboard by administrators. This separation between operational data (handled by Supabase) and analytical processing improves performance and allows the system to scale independently in both transactional and analytical workloads.
+
 
 ### Layer Architecture
 

@@ -1,6 +1,6 @@
 # Sprint 2
 
-# 1. Business Questions (BQ)
+# 1. Business Questions (BQ).
 
 The following business questions are taken from the Sprint 1 list. Each team member implements one BQ. These are implemented through the analytics pipeline.
 

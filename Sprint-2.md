@@ -292,10 +292,10 @@ No credentials re-entered ──► ≤ 1 second unlock
 | 8 | Offer Edit & Delete | External Service + Backend (f) | Staff can edit any field of an existing job offer via partial update (`PUT /offers/{id}`) or permanently delete it (`DELETE /offers/{id}`). Only modified fields are sent to the backend. Cascade deletion removes all associated applications. Satisfies Functional Scenario: Staff edits/deletes offer → system validates and persists changes. Quality Scenario (Modifiability): Partial update avoids resending unchanged fields. | David Hernandez |
 | 9 | User Profile & Theme Adaptation | Context-Aware (c) | Staff manages their profile (name, department) and preferences (dark mode, language) via `GET/PUT /users/me`. The app adapts its theme and locale in real-time based on user preferences synced with the backend. When dark mode or language is toggled, the change is persisted server-side and reflected immediately in the UI. Satisfies Functional Scenario: Staff changes preference → system persists to backend → UI adapts instantly. Quality Scenario (Usability): Context-aware adaptation without app restart. | David Hernandez |
 | 10 | Smart Offer Insights | Smart Feature (d) | Staff views automatically computed KPIs via `GET /analytics/insights`: total offers, total applications, overall acceptance rate, most/least popular offer, and average applications per offer. The system intelligently identifies top and underperforming offers without manual configuration. Satisfies Functional Scenario: Staff opens insights → system computes aggregated metrics → returns summary. Quality Scenario (Usability): Single-request payload delivers all KPIs with no extra interaction. | David Hernandez |
-| 11 ||||Guillermo Hernández|
-| 12 ||||Guillermo Hernández|
-| 13 ||||Guillermo Hernández|
-| 14 ||||Guillermo Hernández|
+| 11 |GPA Analytics Dashboard (BQ2)|Type 2 (b) + External Service (f)||Guillermo Hernández|
+| 12 |Application Search|Smart Feature (d)||Guillermo Hernández|
+| 13 |Offer Deadline Tracker|Context-Aware (c)||Guillermo Hernández|
+| 14 |Top Applicants Leaderboard|Smart Feature (d)||Guillermo Hernández|
 
 
 

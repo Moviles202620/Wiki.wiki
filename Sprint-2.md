@@ -77,7 +77,9 @@ All interaction data is stored relationally:
 ### Components diagram
 
 <img width="1113" height="684" alt="image" src="https://github.com/user-attachments/assets/b91ae8ef-6800-4fc9-acbd-151d3443d881" />
+
 The components diagram shows a clear separation between the main parts of the system, which helps to organize the application in a modular way. The mobile applications (student and staff) are responsible only for the user interface and user interaction, while the FastAPI backend handles all the business logic and communication with the database. This separation makes the system easier to maintain and scale, since changes in one component (for example, the UI) do not directly affect the backend or the database.
+
 
 Additionally, the diagram includes external services such as Maps/GPS and the analytics module, which highlights how the system integrates additional functionalities beyond the core application. The use of Supabase as a centralized database simplifies data management, while the analytics processing component allows transforming raw data into useful insights. This structure follows a typical client-server architecture with extensions for analytics, which is appropriate for a data-driven application like Goatly.
 

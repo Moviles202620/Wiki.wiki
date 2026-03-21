@@ -405,3 +405,7 @@ In Kotlin: SVG icons taken from the React files, matching the mockup exactly. Ic
 
 - [Flutter Repository](https://github.com/Moviles202620/Flutter-G25)
 - [Kotlin Repository](https://github.com/Moviles202620/Kotlin-G25)
+
+
+### Ethics video
+

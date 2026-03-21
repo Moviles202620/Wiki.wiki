@@ -409,3 +409,4 @@ In Kotlin: SVG icons taken from the React files, matching the mockup exactly. Ic
 
 ### Ethics video
 
+Link: https://www.youtube.com/watch?v=Pj1wDx-CSoI

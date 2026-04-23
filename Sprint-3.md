@@ -3,8 +3,10 @@
 <!--StartFragment--><html><head></head><body><h1>Sprint 3</h1>
 <h1>Implemented Business Questions</h1>
 <blockquote>
-<p>These BQs are <strong>different</strong> from the ones implemented in Sprint 2. Each team member implements one BQ for this sprint.
-hese BQs are **different** from the ones implemented in Sprint 2. Each team member implements one BQ for this sprint.
+<p>
+# Implemented Business Questions
+> These BQs are **different** from the ones implemented in Sprint 2. Each team member implements one BQ for this sprint.
+
 | # | Business Question | Type | Rationale | Implemented By | Platform |
 | --- | --- | --- | --- | --- | --- |
 | BQ7 | What is the average time (in days) between a job offer being published and receiving its first application? | Type 2 | This metric reveals how attractive and visible a job posting is to students. A long average response time may indicate low visibility or poor offer description quality. The system aggregates timestamps from the offers and applications tables to compute this per-offer metric, helping staff optimize how and when they publish opportunities. | Santiago Reyes | Flutter |

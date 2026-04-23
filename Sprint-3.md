@@ -6,16 +6,16 @@
 <p>These BQs are <strong>different</strong> from the ones implemented in Sprint 2. Each team member implements one BQ for this sprint.</p>
 </blockquote>
 
-# | Business Question | Type | Rationale | Implemented By | Platform |
--- | -- | -- | -- | -- | -- |
-BQ7 | What is the average time (in days) between a job offer being published and receiving its first application? | Type 2 | This metric reveals how attractive and visible a job posting is to students. A long average response time may indicate low visibility or poor offer description quality. The system aggregates timestamps from the offers and applications tables. | Santiago Reyes | Flutter
-BQ8 | Which academic programs (careers) have the highest offer-to-application conversion rate? | Type 2 | Understanding which programs are most actively engaging with available job offers allows staff to tailor future postings. The system cross-references student career data with application records to compute conversion ratios per program. |   | Flutter
-BQ9 | What percentage of applicants per job offer have a GPA above 4.0? | Type 2 | This question complements BQ2 by surfacing the distribution of high-performing applicants. It gives staff a sharper lens to assess the academic quality of their applicant pool and adjust offer requirements accordingly. |   | Flutter
-BQ10 | How many applications does each student submit on average per semester? | Type 2 | This engagement metric helps the institution understand student behavior. A very low average may indicate poor discoverability; a very high average may suggest students are applying indiscriminately. |   | Flutter
-BQ11 | What is the most common rejection reason for applications per job offer? | Type 2 | Identifying recurring rejection patterns helps staff understand whether offers attract the right profiles. The system aggregates rejection reasons stored in application status change records, grouped by offer. |   | Flutter
-BQ12 | Which of the student's applied offers have been added to their calendar? | Type 2 | This question surfaces which offers a student has actively saved to their personal calendar, indicating higher engagement. Derived from local device state (CalendarSyncManager + SharedPreferences) and displayed in the OfferDetailScreen. | Isabella Lozano | Kotlin
-BQ3 (Student) | What is the student's average rating broken down by evaluation dimension (overall, punctuality, quality, attitude)? | Type 2 | Allows the student to understand which performance dimension they excel at or need to improve, computed locally from Room — works fully offline. | Nicolás Torres | Kotlin
-
+# Implemented Business Questions
+| # | Business Question | Type | Rationale | Implemented By | Platform |
+| :--- | :--- | :---: | :--- | :--- | :--- |
+| **BQ7** | What is the average time (in days) between a job offer being published and receiving its first application? | Type 2 | This metric reveals how attractive and visible a job posting is to students. A long average response time may indicate low visibility or poor offer description quality. The system aggregates timestamps from the offers and applications tables. | Santiago Reyes | Flutter |
+| **BQ8** | Which academic programs (careers) have the highest offer-to-application conversion rate? | Type 2 | Understanding which programs are most actively engaging with available job offers allows staff to tailor future postings. The system cross-references student career data with application records to compute conversion ratios per program. | | Flutter |
+| **BQ9** | What percentage of applicants per job offer have a GPA above 4.0? | Type 2 | This question complements BQ2 by surfacing the distribution of high-performing applicants. It gives staff a sharper lens to assess the academic quality of their applicant pool and adjust offer requirements accordingly. | | Flutter |
+| **BQ10** | How many applications does each student submit on average per semester? | Type 2 | This engagement metric helps the institution understand student behavior. A very low average may indicate poor discoverability; a very high average may suggest students are applying indiscriminately. | | Flutter |
+| **BQ11** | What is the most common rejection reason for applications per job offer? | Type 2 | Identifying recurring rejection patterns helps staff understand whether offers attract the right profiles. The system aggregates rejection reasons stored in application status change records, grouped by offer. | | Flutter |
+| **BQ12** | Which of the student's applied offers have been added to their calendar? | Type 2 | This question surfaces which offers a student has actively saved to their personal calendar, indicating higher engagement. Derived from local device state (CalendarSyncManager + SharedPreferences) and displayed in the OfferDetailScreen. | Isabella Lozano | Kotlin |
+| **BQ3** | What is the student's average rating broken down by evaluation dimension (overall, punctuality, quality, attitude)? | Type 2 | Allows the student to understand which performance dimension they excel at or need to improve. Computed locally from Room to ensure full offline functionality. | Nicolás Torres | Kotlin |
 ---
 
 # Implemented Features

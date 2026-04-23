@@ -4,6 +4,7 @@
 <h1>Implemented Business Questions</h1>
 <blockquote>
 <p>These BQs are <strong>different</strong> from the ones implemented in Sprint 2. Each team member implements one BQ for this sprint.
+hese BQs are **different** from the ones implemented in Sprint 2. Each team member implements one BQ for this sprint.
 | # | Business Question | Type | Rationale | Implemented By | Platform |
 | --- | --- | --- | --- | --- | --- |
 | BQ7 | What is the average time (in days) between a job offer being published and receiving its first application? | Type 2 | This metric reveals how attractive and visible a job posting is to students. A long average response time may indicate low visibility or poor offer description quality. The system aggregates timestamps from the offers and applications tables to compute this per-offer metric, helping staff optimize how and when they publish opportunities. | Santiago Reyes | Flutter |
@@ -12,7 +13,8 @@
 | BQ10 | How many applications does each student submit on average per semester? | Type 2 | This engagement metric helps the institution understand student behavior on the platform. A very low average may indicate poor discoverability or lack of interest; a very high average may suggest students are applying indiscriminately. Derived from aggregating application counts in the applications table grouped by student and semester. |  | Flutter |
 | BQ11 | What is the most common rejection reason for applications per job offer? | Type 2 | Identifying recurring rejection patterns helps staff understand whether offers attract the right profiles. It can also surface feedback opportunities for students. The system aggregates rejection reasons stored in application status change records, grouped by offer. |  | Flutter |
 | BQ12 | Which of the student's applied offers have been added to their calendar? | Type 2 | This question surfaces which offers a student has actively saved to their personal calendar after applying, indicating higher engagement and intent. The answer is derived from local device state (CalendarSyncManager + SharedPreferences) and displayed directly in the OfferDetailScreen as a visual indicator, making it a real-time, student-facing metric. | Isabella Lozano | Kotlin |
-| BQ3 | What is the student's average performance rating broken down by evaluation dimension (overall, punctuality, quality, attitude)? | Type 2 | This question allows students to understand in which performance dimension they excel or need improvement. Computed entirely from the local Room database (completed applications with ratings), making it available offline. Displayed as a color-coded card in MyApplicationsScreen. | Nicolás Torres | Kotlin |</p>
+| BQ3 | What is the student's average performance rating broken down by evaluation dimension (overall, punctuality, quality, attitude)? | Type 2 | This question allows students to understand in which performance dimension they excel or need improvement. Computed entirely from the local Room database (completed applications with ratings), making it available offline. Displayed as a color-coded card in MyApplicationsScreen. | Nicolás Torres | Kotlin |
+</p>
 </blockquote>
 <hr>
 <h1>Implemented Features</h1>

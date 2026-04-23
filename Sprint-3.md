@@ -640,4 +640,4 @@ ViewModels expose state via `MutableStateFlow`. Compose screens collect state wi
 
 # Ethics Video
 
-[Link to the Ethics Video](#) *(add link here before deadline)*
+[Link to the Ethics Video](#) *(Nos falta el videini)*

@@ -116,24 +116,6 @@ h. Analytics Dashboards (BQ2, BQ3, BQ7–BQ11) | Staff opens analytics while off
 i. Push Notifications | Device loses connectivity mid-session | Handled by OS: flutter_local_notifications dispatches local (device-side) notifications without a network. Remote push notifications (server-triggered) are queued by the FCM infrastructure and delivered when connectivity is restored.
 j. Profile & Preferences | Staff edits preferences offline | Optimistic local update: Changes are applied immediately in the ViewModel and persisted locally. A PUT /users/me call is enqueued; it is sent when the network is available.
 
-
-<hr>
-<h1>Ethics Video</h1>
-<p><a href="https://claude.ai/chat/1349eb65-972a-4c47-bae2-051c45f93374#">Link to the Ethics Video</a> <em>(Nos falta el videini)</em></p></body></html><!--EndFragment-->
-</body>
-</html># Sprint 3
-# Implemented Business Questions
-> These BQs are **different** from the ones implemented in Sprint 2. Each team member implements one BQ for this sprint.
-| # | Business Question | Type | Rationale | Implemented By | Platform |
-| --- | --- | --- | --- | --- | --- |
-| BQ7 | What is the average time (in days) between a job offer being published and receiving its first application? | Type 2 | This metric reveals how attractive and visible a job posting is to students. A long average response time may indicate low visibility or poor offer description quality. The system aggregates timestamps from the offers and applications tables to compute this per-offer metric, helping staff optimize how and when they publish opportunities. | Santiago Reyes | Flutter |
-| BQ8 | Which academic programs (careers) have the highest offer-to-application conversion rate? | Type 2 | Understanding which programs are most actively engaging with available job offers allows staff to tailor future postings and target underrepresented groups. The system cross-references student career data in the users table with application records to compute conversion ratios per program, helping the institution understand engagement by academic discipline. |  | Flutter |
-| BQ9 | What percentage of applicants per job offer have a GPA above 4.0? | Type 2 | This question complements BQ2 (average GPA) by surfacing the distribution of high-performing applicants per offer. It gives staff a sharper lens to assess the academic quality of their applicant pool and adjust offer requirements accordingly. Computed from the applications table filtered by GPA threshold and grouped by offer. | | Flutter |
-| BQ10 | How many applications does each student submit on average per semester? | Type 2 | This engagement metric helps the institution understand student behavior on the platform. A very low average may indicate poor discoverability or lack of interest; a very high average may suggest students are applying indiscriminately. Derived from aggregating application counts in the applications table grouped by student and semester. |  | Flutter |
-| BQ11 | What is the most common rejection reason for applications per job offer? | Type 2 | Identifying recurring rejection patterns helps staff understand whether offers attract the right profiles. It can also surface feedback opportunities for students. The system aggregates rejection reasons stored in application status change records, grouped by offer. |  | Flutter |
-| BQ12 | Which of the student's applied offers have been added to their calendar? | Type 2 | This question surfaces which offers a student has actively saved to their personal calendar after applying, indicating higher engagement and intent. The answer is derived from local device state (CalendarSyncManager + SharedPreferences) and displayed directly in the OfferDetailScreen as a visual indicator, making it a real-time, student-facing metric. | Isabella Lozano | Kotlin |
-| BQ3 | What is the student's average performance rating broken down by evaluation dimension (overall, punctuality, quality, attitude)? | Type 2 | This question allows students to understand in which performance dimension they excel or need improvement. Computed entirely from the local Room database (completed applications with ratings), making it available offline. Displayed as a color-coded card in MyApplicationsScreen. | Nicolás Torres | Kotlin |
-
 ---
 # Implemented Features
 ## Flutter — Staff App

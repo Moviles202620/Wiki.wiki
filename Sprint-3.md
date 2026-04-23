@@ -3,7 +3,25 @@
 <!--StartFragment--><html><head></head><body><h1>Sprint 3</h1>
 <h1>Implemented Business Questions</h1>
 <blockquote>
-<p>
+<p>These BQs are <strong>different</strong> from the ones implemented in Sprint 2. Each team member implements one BQ for this sprint.</p>
+</blockquote>
+
+# | Business Question | Type | Rationale | Implemented By | Platform
+-- | -- | -- | -- | -- | --
+BQ7 | What is the average time (in days) between a job offer being published and receiving its first application? | Type 2 | This metric reveals how attractive and visible a job posting is to students. A long average response time may indicate low visibility or poor offer description quality. The system aggregates timestamps from the offers and applications tables to compute this per-offer metric, helping staff optimize how and when they publish opportunities. | Santiago Reyes | Flutter
+BQ8 | Which academic programs (careers) have the highest offer-to-application conversion rate? | Type 2 | Understanding which programs are most actively engaging with available job offers allows staff to tailor future postings and target underrepresented groups. The system cross-references student career data in the users table with application records to compute conversion ratios per program, helping the institution understand engagement by academic discipline. |   | Flutter
+BQ9 | What percentage of applicants per job offer have a GPA above 4.0? | Type 2 | This question complements BQ2 (average GPA) by surfacing the distribution of high-performing applicants per offer. It gives staff a sharper lens to assess the academic quality of their applicant pool and adjust offer requirements accordingly. Computed from the applications table filtered by GPA threshold and grouped by offer. |   | Flutter
+BQ10 | How many applications does each student submit on average per semester? | Type 2 | This engagement metric helps the institution understand student behavior on the platform. A very low average may indicate poor discoverability or lack of interest; a very high average may suggest students are applying indiscriminately. Derived from aggregating application counts in the applications table grouped by student and semester. |   | Flutter
+BQ11 | What is the most common rejection reason for applications per job offer? | Type 2 | Identifying recurring rejection patterns helps staff understand whether offers attract the right profiles. It can also surface feedback opportunities for students. The system aggregates rejection reasons stored in application status change records, grouped by offer. |   | Flutter
+BQ12 | Which of the student's applied offers have been added to their calendar? | Type 2 | This question surfaces which offers a student has actively saved to their personal calendar after applying, indicating higher engagement and intent. The answer is derived from local device state (CalendarSyncManager + SharedPreferences) and displayed directly in the OfferDetailScreen as a visual indicator, making it a real-time, student-facing metric. | Isabella Lozano | Kotlin
+BQ3 | What is the student's average performance rating broken down by evaluation dimension (overall, punctuality, quality, attitude)? | Type 2 | This question allows students to understand in which performance dimension they excel or need improvement. Computed entirely from the local Room database (completed applications with ratings), making it available offline. Displayed as a color-coded card in MyApplicationsScreen. | Nicolás Torres | Kotlin
+
+
+<hr>
+<h1>Ethics Video</h1>
+<p><a href="https://claude.ai/chat/1349eb65-972a-4c47-bae2-051c45f93374#">Link to the Ethics Video</a> <em>(Nos falta el videini)</em></p></body></html><!--EndFragment-->
+</body>
+</html># Sprint 3
 # Implemented Business Questions
 > These BQs are **different** from the ones implemented in Sprint 2. Each team member implements one BQ for this sprint.
 
@@ -16,105 +34,6 @@
 | BQ11 | What is the most common rejection reason for applications per job offer? | Type 2 | Identifying recurring rejection patterns helps staff understand whether offers attract the right profiles. It can also surface feedback opportunities for students. The system aggregates rejection reasons stored in application status change records, grouped by offer. |  | Flutter |
 | BQ12 | Which of the student's applied offers have been added to their calendar? | Type 2 | This question surfaces which offers a student has actively saved to their personal calendar after applying, indicating higher engagement and intent. The answer is derived from local device state (CalendarSyncManager + SharedPreferences) and displayed directly in the OfferDetailScreen as a visual indicator, making it a real-time, student-facing metric. | Isabella Lozano | Kotlin |
 | BQ3 | What is the student's average performance rating broken down by evaluation dimension (overall, punctuality, quality, attitude)? | Type 2 | This question allows students to understand in which performance dimension they excel or need improvement. Computed entirely from the local Room database (completed applications with ratings), making it available offline. Displayed as a color-coded card in MyApplicationsScreen. | Nicolás Torres | Kotlin |
-</p>
-</blockquote>
-<hr>
-<h1>Implemented Features</h1>
-<h2>Flutter — Staff App</h2>
-<p>All features from Sprint 2 are carried forward. New Sprint 3 features are marked.</p>
-<h3>a. Staff Login with Biometric Authentication</h3>
-<p>Secure login via institutional credentials (email + password) with optional biometric unlock using Flutter's local_auth package.</p>
-<h3>b. Job Offer Creation</h3>
-<p>Staff creates new job offers with title, description, requirements, deadline, salary, and GPS location. Published via POST /offers through the FastAPI backend.</p>
-<h3>c. Applicant List View per Offer</h3>
-<p>Staff views the list of students who applied to a specific offer, with name, career, semester, GPA, and status badge.</p>
-<h3>d. Applicant Filtering (GPA, Semester, Career)</h3>
-<p>Staff filters applicants dynamically per offer using multi-criteria filters. Queries are sent to the backend with optional query parameters.</p>
-<h3>e. Application Acceptance Rate Dashboard (BQ3)</h3>
-<p>Visual analytics dashboard showing acceptance/rejection/pending breakdown per offer using a progress-bar card layout.</p>
-<h3>f. GPA Analytics Dashboard (BQ2)</h3>
-<p>Per-offer GPA analytics: average, minimum, and maximum GPA of applicants, with color-coded cards (green ≥ 4.0, yellow 3.5–4.0, red &lt; 3.5).</p>
-<h3>g. Offer Edit &amp; Delete</h3>
-<p>Staff edits or deletes existing job offers via PUT /offers/{id} and DELETE /offers/{id}. Cascade deletion removes all associated applications.</p>
-<h3>h. Smart Offer Insights</h3>
-<p>Auto-computed KPIs: total offers, total applications, acceptance rate, most/least popular offer. Fetched via GET /analytics/insights.</p>
-<h3>i. Application Search</h3>
-<p>Full-text search across all offers simultaneously. Queries backend via GET /applications/search?q=. Results ordered by GPA descending.</p>
-<h3>j. Offer Deadline Tracker</h3>
-<p>Context-aware deadline classifier: "Abierta", "Cierra pronto", "Expirada" badges computed from current time vs. deadline. Offers auto-sorted by urgency.</p>
-<h3>k. Top Applicants Leaderboard</h3>
-<p>Ranked leaderboard of all applicants by GPA, deduplicated across offers. Gold/silver/bronze medals for top 3. Fetched via GET /analytics/top-applicants.</p>
-<h3>l. Push Alert Notifications</h3>
-<p>OS-level push notifications for application status changes and new offer publications using flutter_local_notifications.</p>
-<h3>m. Student Rating After Job Completion</h3>
-<p>5-star rating system with sub-categories (Puntualidad, Calidad del trabajo, Actitud). Persisted locally and synced via PATCH /applications/{id}/status.</p>
-<h3>n. User Profile &amp; Theme Adaptation</h3>
-<p>Staff manages profile and preferences (dark mode, language) via GET/PUT /users/me. UI adapts in real time.</p>
-<h3>o. <strong>[NEW S3]</strong> Offline Offer Browsing with Local Cache</h3>
-<p>Offers previously fetched are persisted locally using shared_preferences + JSON serialization. If the network is unavailable, the staff app displays the last known list of offers with a subtle offline indicator banner.</p>
-<h3>p. <strong>[NEW S3]</strong> BQ7 — Time-to-First-Application Dashboard</h3>
-<p>New analytics screen showing, per offer, the average number of days between publication and the first application received. Data served by GET /analytics/time-to-first-application.</p>
-<h3>q. <strong>[NEW S3]</strong> BQ8 — Career Conversion Rate Dashboard</h3>
-<p>New analytics screen showing offer-to-application conversion rates by academic program. Data served by GET /analytics/career-conversion-rate.</p>
-<h3>r. <strong>[NEW S3]</strong> BQ9 — High-GPA Applicant Percentage per Offer</h3>
-<p>New analytics card integrated into the GPA dashboard showing the percentage of applicants with GPA ≥ 4.0 per offer. Data served by GET /analytics/high-gpa-percentage.</p>
-<h3>s. <strong>[NEW S3]</strong> BQ10 — Applications per Student per Semester</h3>
-<p>New analytics screen showing average application volume per student grouped by semester. Data served by GET /analytics/applications-per-student.</p>
-<h3>t. <strong>[NEW S3]</strong> BQ11 — Most Common Rejection Reason per Offer</h3>
-<p>New analytics screen surfacing the most frequent rejection reason per offer. Computed from the backend rejection reason field.</p>
-<hr>
-<h2>Kotlin — Student App</h2>
-<p>All features from Sprint 2 are carried forward. New Sprint 3 features are marked.</p>
-<h3>a. Student Login with JWT Authentication</h3>
-<p>Login flow with email/password validation. Email must follow the @uniandes.edu.co format. Button is disabled when fields are empty. JWT token is stored in memory via the TokenManager Singleton and persisted in SharedPreferences for biometric re-authentication. Staff accounts are blocked with a redirect message.</p>
-<h3>b. Student Registration with Career Dropdown</h3>
-<p>Full registration flow with role selector (student/staff), dropdown with all 42 official Uniandes undergraduate programs, and real-time red error validation per field. Staff registration redirects the user with an informational message.</p>
-<h3>c. Job Offer Listing with Dynamic Filters</h3>
-<p>Offers are fetched from the public GET /offers endpoint and displayed in a card list. Category filters are generated dynamically from backend data. A bottom sheet allows filtering by distance (500m / 1km / 2km / 5km), toggling remote offers, and sorting by closest/farthest using Haversine distance calculation.</p>
-<h3>d. Offer Detail with OSMDroid Map and GPS</h3>
-<p>Full offer detail screen with OSMDroid map showing the offer location and the student's real-time position. Continuous GPS tracking via requestLocationUpdates (every 3s, minimum 5m displacement). Haversine-based distance calculation shown below the map.</p>
-<h3>e. Apply to Offer with Application Form</h3>
-<p>Students apply to offers through a dialog with fields for name, career, semester (1–12), GPA (0.0–5.0), availability dropdown (flexible/fixed/part-time), and motivation letter. All fields are validated in real time with red error messages.</p>
-<h3>f. Biometric Authentication</h3>
-<p>Returning students are prompted with BiometricPrompt on app launch if a valid JWT is stored. On success, the session is restored without requiring email/password re-entry.</p>
-<h3>g. My Applications with Status Overview</h3>
-<p>Students can view all their submitted applications in a dedicated screen. Each application card displays the offer title, current status (pending/accepted/rejected/completed), and submission date. A summary header shows the count of applications in each status category, giving students a quick overview of their engagement with the platform. Applications can be filtered by status via a tab selector.</p>
-<h3>h. Edit Profile</h3>
-<p>Students can edit their personal information (name, department, language preference, dark mode) from the profile screen. Changes are validated and submitted via PUT /users/me. On success, the updated data is immediately persisted to DataStore so it is available offline on subsequent visits.</p>
-<h3>i. Change Password</h3>
-<p>Students can change their account password from the profile screen through a dedicated form with current password, new password, and confirmation fields. The new password is validated against strength rules before submission. The request is processed via PATCH /users/me/password on Dispatchers.IO to avoid blocking the main thread.</p>
-<h3>j. <strong>[NEW S3]</strong> Password Strength Indicator</h3>
-<p>Real-time password strength checklist displayed below the password field in the RegisterScreen. Each rule is shown in red when not met and green when satisfied. Rules: at least 8 characters, one uppercase letter, one lowercase letter, one number, one special character, no spaces, no emojis. The register button is only enabled when all rules pass.</p>
-<h3>k. <strong>[NEW S3]</strong> Calendar Synchronization with Offline Queue</h3>
-<p>When applying to an offer, the student can toggle "Agregar al calendario" in the application dialog. If enabled, the app runs two parallel coroutines (async/await): one sends the POST /applications request to the backend, and the other inserts a native calendar event via the Android Calendar API (CalendarContract). If no calendar is available or the device is offline, the event is serialized to JSON and stored in a SharedPreferences queue (pending_calendar_events). When connectivity is restored, CalendarSyncManager.syncPendingEvents() flushes the queue automatically. The OfferDetailScreen shows a green banner ("Agregado a tu calendario") if the event was inserted successfully, or a yellow banner ("Sincronización pendiente") if it is queued.</p>
-<h3>l. <strong>[NEW S3]</strong> In-Memory Offer Cache</h3>
-<p>The OfferCache Singleton stores the last successful GET /offers response in memory with a 5-minute TTL. On subsequent loads within the TTL window, offers are served from memory without a network call. If the network fails and the TTL has expired, the last known cached list is served as a stale fallback. Only if the cache is completely empty does the app fall back to the MockOfferRepository.</p>
-<h3>m. <strong>[NEW S3]</strong> BQ12 — Calendar Adoption Indicator</h3>
-<p>Answers the business question: "Which of the student's applied offers have been added to their calendar?" Displayed in OfferDetailScreen as a visual badge: green if the offer was successfully added to the calendar, yellow if sync is pending. State is persisted in SharedPreferences via CalendarSyncManager and loaded on every screen open.</p>
-<h3>n. <strong>[NEW S3]</strong> My Applications with Offline Support and Reactive Search</h3>
-<p>The My Applications screen persists all student applications locally in a Room database every time they are fetched from the backend. If connectivity is lost, the app displays the last saved data with an offline banner instead of showing an error. When the network is restored, data is automatically re-fetched and the local database is updated. Additionally, a search bar filters applications in real time using a reactive pipeline built with Flow and debounce, cancelling stale queries with flatMapLatest when the user types a new character before the previous filter completes.</p>
-<h3>o. <strong>[NEW S3]</strong> Student Profile with Local Persistence</h3>
-<p>Student profile data (name, department, language, preferences) is saved to DataStore every time it is successfully loaded or edited. If the student opens the profile screen without a network connection, the locally persisted data is displayed instead of an error state, ensuring a seamless experience regardless of connectivity.</p>
-<h3>p. <strong>[NEW S3]</strong> BQ3 — Student Performance Rating Breakdown</h3>
-<p>Answers the business question: "What is the student's average performance rating broken down by evaluation dimension?" A "MY PERFORMANCE" card is shown in MyApplicationsScreen when the student has at least one completed and rated application. The card displays four color-coded averages (overall, punctuality, quality, attitude) computed entirely from the local Room database via a SQL aggregate query, making it available even when offline.</p>
-<hr>
-<h1>Eventual Connectivity Strategies</h1>
-<h2>Flutter — Staff App</h2>
-<p>The Flutter Staff App is designed with an <strong>offline-aware architecture</strong>. Since this is a staff-facing tool (professors and administrators), the most critical connectivity scenario is being able to browse existing data (offers, applicant lists, analytics) even when temporarily offline. Write operations (creating/editing offers, changing application status) are queued and synced once connectivity is restored.
-The table below summarizes the connectivity strategy per feature:</p>
-
-Feature | Connectivity Scenario | Strategy
--- | -- | --
-a. Staff Login | User tries to log in offline | Requires network: JWT auth calls the FastAPI backend. If no internet, a SnackBar informs the user. No offline fallback for first login.
-b. Biometric Login | Returning user opens app offline | Token-based offline unlock: The JWT access token is stored in memory; the refresh token is persisted securely via flutter_secure_storage. If a valid non-expired token exists and biometric auth succeeds, the user is admitted without a network call.
-c. Offer Listing | Staff opens the offers screen offline | Cache-first: Offers are persisted locally via shared_preferences (JSON-encoded list) after every successful network fetch. On load, the app checks connectivity: if offline, it reads from the local cache and shows an offline banner.
-d. Offer Creation | Staff creates an offer while offline | Queued write: The new offer payload is serialized and stored in a local pending-operations queue (JSON in shared_preferences). A ConnectivityService listener detects network restoration and flushes the queue automatically via POST /offers.
-e. Offer Edit & Delete | Staff edits/deletes while offline | Queued write: Same pending-operations queue strategy. The operation type (PUT/DELETE), offer ID, and payload are stored. Queue is flushed on reconnection.
-f. Applicant List View | Staff views applicants offline | Cache-first per offer: Applicant lists are cached locally keyed by offer ID after first load. Offline access returns the cached list with a stale-data notice.
-g. Application Status Update (Accept/Reject) | Staff changes status offline | Queued write: Status change is stored locally with a pending flag. The student's local record is updated optimistically. Sync occurs when connectivity resumes.
-h. Analytics Dashboards (BQ2, BQ3, BQ7–BQ11) | Staff opens analytics while offline | Cache-first: Last analytics payload per endpoint is cached in shared_preferences. If offline, cached data is rendered with a timestamp label ("Last updated: X"). If no cache exists, an empty-state screen prompts the user to reconnect.
-i. Push Notifications | Device loses connectivity mid-session | Handled by OS: flutter_local_notifications dispatches local (device-side) notifications without a network. Remote push notifications (server-triggered) are queued by the FCM infrastructure and delivered when connectivity is restored.
-j. Profile & Preferences | Staff edits preferences offline | Optimistic local update: Changes are applied immediately in the ViewModel and persisted locally. A PUT /users/me call is enqueued; it is sent when the network is available.
 
 ---
 # Implemented Features

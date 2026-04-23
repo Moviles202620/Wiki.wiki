@@ -11,6 +11,7 @@
 | BQ9 | What percentage of applicants per job offer have a GPA above 4.0? | Type 2 | This question complements BQ2 (average GPA) by surfacing the distribution of high-performing applicants per offer. It gives staff a sharper lens to assess the academic quality of their applicant pool and adjust offer requirements accordingly. Computed from the `applications` table filtered by GPA threshold and grouped by offer. | | Flutter |
 | BQ10 | How many applications does each student submit on average per semester? | Type 2 | This engagement metric helps the institution understand student behavior on the platform. A very low average may indicate poor discoverability or lack of interest; a very high average may suggest students are applying indiscriminately. Derived from aggregating application counts in the `applications` table grouped by student and semester. |  | Flutter |
 | BQ11 | What is the most common rejection reason for applications per job offer? | Type 2 | Identifying recurring rejection patterns helps staff understand whether offers attract the right profiles. It can also surface feedback opportunities for students. The system aggregates rejection reasons stored in application status change records, grouped by offer. |  | Flutter |
+| BQ12 | Which of the student's applied offers have been added to their calendar? | Type 2 | This question surfaces which offers a student has actively saved to their personal calendar after applying, indicating higher engagement and intent. The answer is derived from local device state (CalendarSyncManager + SharedPreferences) and displayed directly in the OfferDetailScreen as a visual indicator, making it a real-time, student-facing metric. | Isabella Lozano | Kotlin | 
 
 ---
 
@@ -84,11 +85,73 @@ New analytics screen surfacing the most frequent rejection reason per offer. Com
 
 ## Kotlin — Student App
 
-> *(To be documented by the Kotlin team)*
+## Kotlin — Student App
 
-### a. ...
+All features from Sprint 2 are carried forward. New Sprint 3 features are marked.
 
-### b. ...
+### a. Student Login with JWT Authentication
+Login flow with email/password validation. Email must follow the @uniandes.edu.co format. 
+Button is disabled when fields are empty. JWT token is stored in memory via the TokenManager 
+Singleton and persisted in SharedPreferences for biometric re-authentication. Staff accounts 
+are blocked with a redirect message.
+
+### b. Student Registration with Career Dropdown
+Full registration flow with role selector (student/staff), dropdown with all 42 official 
+Uniandes undergraduate programs, and real-time red error validation per field. Staff 
+registration redirects the user with an informational message.
+
+### c. Job Offer Listing with Dynamic Filters
+Offers are fetched from the public GET /offers endpoint and displayed in a card list. 
+Category filters are generated dynamically from backend data. A bottom sheet allows 
+filtering by distance (500m / 1km / 2km / 5km), toggling remote offers, and sorting 
+by closest/farthest using Haversine distance calculation.
+
+### d. Offer Detail with OSMDroid Map and GPS
+Full offer detail screen with OSMDroid map showing the offer location and the student's 
+real-time position. Continuous GPS tracking via requestLocationUpdates (every 3s, minimum 
+5m displacement). Haversine-based distance calculation shown below the map.
+
+### e. Apply to Offer with Application Form
+Students apply to offers through a dialog with fields for name, career, semester (1–12), 
+GPA (0.0–5.0), availability dropdown (flexible/fixed/part-time), and motivation letter. 
+All fields are validated in real time with red error messages.
+
+### f. Biometric Authentication
+Returning students are prompted with BiometricPrompt on app launch if a valid JWT is stored. 
+On success, the session is restored without requiring email/password re-entry.
+
+### g. **[NEW S3]** Password Strength Indicator
+Real-time password strength checklist displayed below the password field in the 
+RegisterScreen. Each rule is shown in red when not met and green when satisfied. 
+Rules: at least 8 characters, one uppercase letter, one lowercase letter, one number, 
+one special character, no spaces, no emojis. The register button is only enabled when 
+all rules pass.
+
+### h. **[NEW S3]** Calendar Synchronization with Offline Queue
+When applying to an offer, the student can toggle "Agregar al calendario" in the 
+application dialog. If enabled, the app runs two parallel coroutines (async/await): 
+one sends the POST /applications request to the backend, and the other inserts a native 
+calendar event via the Android Calendar API (CalendarContract). If no calendar is 
+available or the device is offline, the event is serialized to JSON and stored in a 
+SharedPreferences queue (pending_calendar_events). When connectivity is restored, 
+CalendarSyncManager.syncPendingEvents() flushes the queue automatically. The 
+OfferDetailScreen shows a green banner ("Agregado a tu calendario") if the event was 
+inserted successfully, or a yellow banner ("Sincronización pendiente") if it is queued.
+
+### i. **[NEW S3]** In-Memory Offer Cache
+The OfferCache Singleton stores the last successful GET /offers response in memory with 
+a 5-minute TTL. On subsequent loads within the TTL window, offers are served from memory 
+without a network call. If the network fails and the TTL has expired, the last known 
+cached list is served as a stale fallback. Only if the cache is completely empty does 
+the app fall back to the MockOfferRepository.
+
+### j. **[NEW S3]** BQ6 — Calendar Adoption Indicator
+Answers the business question: "Which of the student's applied offers have been added 
+to their calendar?" Displayed in OfferDetailScreen as a visual badge: green if the offer 
+was successfully added to the calendar, yellow if sync is pending. State is persisted in 
+SharedPreferences via CalendarSyncManager and loaded on every screen open.
+
+
 
 ---
 
@@ -143,7 +206,41 @@ The table below summarizes the connectivity strategy per feature:
 
 ## Kotlin — Student App
 
-> *(To be documented by the Kotlin team)*
+The Kotlin Student App is designed with an offline-aware architecture focused on 
+the student's core flows: browsing offers, applying, and calendar synchronization. 
+Read operations (offer listing) use an in-memory cache as the primary fallback. 
+Write operations (calendar events) are queued locally and synced when connectivity 
+is restored.
+
+| Feature | Connectivity Scenario | Strategy |
+| --- | --- | --- |
+| Student Login | Student tries to log in offline | **Requires network**: POST /auth/login requires connectivity. If the call fails, a red error message is shown. No offline fallback for first login. |
+| Session Restore (Biometric) | Returning student opens app offline | **Token-based offline unlock**: JWT is stored in SharedPreferences. If a valid token exists and biometric auth succeeds, the session is restored without a network call. |
+| Offer Listing | Student opens home screen offline | **In-memory cache fallback**: OfferCache Singleton serves the last known list if the network call fails. If the cache is empty, MockOfferRepository provides placeholder data. |
+| Apply to Offer | Student applies while offline | **Requires network**: POST /applications requires connectivity. If the call fails, an error message is shown. The application is not queued locally. |
+| Calendar Sync | Student applies with calendar toggle enabled, device offline or no calendar found | **Offline queue**: The calendar event is serialized to JSON and stored in SharedPreferences under pending_calendar_events. CalendarSyncManager.syncPendingEvents() is called when the app detects connectivity restoration via ConnectivityManager. |
+| Offer Detail | Student opens detail screen offline | **Cache-first**: Offer data is served from OfferCache if available. The screen renders normally with cached data. |
+
+### Connectivity Scenarios
+
+| Scenario Name | Student opens offer list with no internet connection |
+| --- | --- |
+| **Quality Attributes** | Availability, resilience |
+| **App Status & Context** | The student opens StudentHomeScreen while offline. The GET /offers network call fails. |
+| **Systemic Reaction** | ApiOfferRepository catches the exception. If OfferCache contains a valid or stale list, it is returned and rendered normally. If the cache is empty, MockOfferRepository provides placeholder offers. No crash occurs. The student can browse offers normally. |
+
+| Scenario Name | Student applies to an offer with calendar sync enabled while offline |
+| --- | --- |
+| **Quality Attributes** | Eventual connectivity, data durability |
+| **App Status & Context** | The student fills the application dialog with the calendar toggle enabled. The device has no internet or no Google Calendar configured. |
+| **Systemic Reaction** | Two parallel coroutines launch: the backend coroutine fails (HttpException) and the calendar coroutine calls CalendarSyncManager.addOfferToCalendar(), which finds no primary calendar and enqueues the event in SharedPreferences. The yellow banner "Sincronización pendiente — se agregará cuando haya conexión" is shown in OfferDetailScreen. When connectivity is restored, syncPendingEvents() retries the calendar insert. |
+
+| Scenario Name | Connectivity restored after offline calendar queue |
+| --- | --- |
+| **Quality Attributes** | Consistency, eventual connectivity |
+| **App Status & Context** | One or more calendar events are queued in SharedPreferences. The device reconnects to the internet. |
+| **Systemic Reaction** | CalendarSyncManager.syncPendingEvents() iterates the pending_calendar_events queue, attempts to insert each event into the native calendar via CalendarContract, and removes successfully synced entries from SharedPreferences. The OfferDetailScreen banner updates from yellow to green for successfully synced offers. |
+
 
 ---
 
@@ -242,7 +339,54 @@ Future<void> enqueuePendingOperation(PendingOperation op) async {
 
 ## Kotlin — Student App
 
-> *(To be documented by the Kotlin team)*
+The Kotlin Student App uses a two-tier local storage architecture.
+
+### Tier 1: In-Memory Cache (OfferCache Singleton)
+
+Used for caching the offers list during an active session.
+
+| Data | Storage | TTL |
+| --- | --- | --- |
+| Last fetched offers list | OfferCache (RAM) | 5 minutes |
+
+The OfferCache Singleton stores a List<OfferModel> with a lastFetchedAt timestamp. 
+If the age of the cache is less than 5 minutes, the repository returns it directly 
+without a network call. After TTL expiry, the next load fetches fresh data and 
+updates the cache. Cache is invalidated manually when the user triggers a forced refresh.
+
+### Tier 2: SharedPreferences (JSON Persistence)
+
+Used for persisting data that must survive app restarts.
+
+| Key | Content | Format |
+| --- | --- | --- |
+| goatly_calendar_prefs / pending_calendar_events | Queue of calendar events pending insertion | JSON array of PendingCalendarEvent objects |
+| goatly_calendar_prefs / synced_offer_ids | Set of offer IDs successfully added to calendar | StringSet |
+| TokenManager keys | JWT access token | Encrypted String |
+
+### PendingCalendarEvent Model
+
+data class PendingCalendarEvent(
+    val offerId: String,
+    val title: String,
+    val dateTimeMillis: Long,
+    val durationHours: Int,
+    val location: String
+)
+
+Serialized to JSON using org.json (Android built-in) and stored under 
+pending_calendar_events. Processed in order by syncPendingEvents().
+
+### Storage Summary
+
+| Type | Technology | Purpose |
+| --- | --- | --- |
+| Offer list cache | OfferCache Singleton (RAM) | Fast offline offer browsing within session |
+| Calendar event queue | SharedPreferences (JSON) | Pending calendar inserts across app restarts |
+| Synced offer tracking | SharedPreferences (StringSet) | BQ6 indicator persistence |
+| Auth token | SharedPreferences | JWT persistence for biometric re-auth |
+
+
 
 ---
 
@@ -315,7 +459,48 @@ Each analytics endpoint (`/analytics/acceptance-rate`, `/analytics/gpa-by-offer`
 
 ## Kotlin — Student App
 
-> *(To be documented by the Kotlin team)*
+The Kotlin app implements a network-first with in-memory fallback strategy for 
+offer data, and a queue-based persistence strategy for calendar events.
+
+### In-Memory Cache — OfferCache Singleton
+
+The OfferCache object stores the last successful GET /offers response in RAM. 
+The cache-check sequence in ApiOfferRepository.getAllSuspend() is:
+
+1. Check OfferCache.isValid() — if the cache is fresh (< 5 min), return it immediately 
+   without a network call.
+2. If stale or empty, fetch from the FastAPI backend via Retrofit.
+3. On success, call OfferCache.set(offers) to update the cache and timestamp.
+4. On network failure, check if OfferCache.get() is non-empty (stale fallback) — if so, 
+   return stale data. Otherwise fall back to MockOfferRepository.
+
+// Sprint 3: In-memory cache check
+if (OfferCache.isValid()) {
+    return OfferCache.get()
+}
+// Fetch from network, then cache
+val offers = api.getAllOffers().map { ... }
+OfferCache.set(offers)
+return offers
+
+### Cache Invalidation
+
+The cache expires after 5 minutes (CACHE_TTL_MS = 5 * 60 * 1000L). 
+OfferCache.invalidate() can be called explicitly to force a fresh fetch 
+on the next load (e.g., after a pull-to-refresh gesture).
+
+### Two-Level Fallback Strategy
+
+| Level | Condition | Data Source |
+| --- | --- | --- |
+| 1 (Fresh cache) | Cache age < 5 min | OfferCache (RAM) |
+| 2 (Network) | Cache expired or empty | FastAPI GET /offers |
+| 3 (Stale cache) | Network failed, cache non-empty | OfferCache (RAM, stale) |
+| 4 (Mock) | Network failed, cache empty | MockOfferRepository |
+
+This guarantees the student always sees some data, even in complete offline scenarios.
+
+
 
 ---
 
@@ -425,7 +610,64 @@ Future<void> flushPendingOperations() async {
 
 ## Kotlin — Student App
 
-> *(To be documented by the Kotlin team)*
+The Kotlin app uses Kotlin Coroutines with viewModelScope for all asynchronous 
+operations. The primary multi-threading strategy for Sprint 3 is parallel coroutine 
+execution using async/await for the calendar synchronization feature.
+
+### Parallel Coroutines — async/await (Calendar Sync)
+
+When the student applies to an offer with the calendar toggle enabled, two coroutines 
+run in parallel on Dispatchers.IO:
+
+- Coroutine 1: POST /applications to the FastAPI backend
+- Coroutine 2: Insert calendar event via Android CalendarContract
+
+// Sprint 3: Multi-threading — parallel coroutines with async/await
+val backendJob = async(Dispatchers.IO) {
+    RetrofitClient.api.applyToOffer("Bearer $token", request)
+}
+
+val calendarJob = async(Dispatchers.IO) {
+    if (addToCalendar) {
+        CalendarSyncManager.addOfferToCalendar(...)
+    } else false
+}
+
+backendJob.await()
+val calendarSuccess = calendarJob.await()
+
+Both coroutines run concurrently. The UI thread is never blocked. 
+The backend result determines whether the application was submitted; 
+the calendar result determines which banner is shown to the student.
+
+### viewModelScope — All ViewModel Operations
+
+All suspend functions are launched in viewModelScope, which is tied to 
+the ViewModel lifecycle. When the ViewModel is cleared (screen is destroyed), 
+all running coroutines are automatically cancelled.
+
+### Dispatchers.IO — All Network and Storage Operations
+
+Network calls (Retrofit) and SharedPreferences reads/writes run on 
+Dispatchers.IO to avoid blocking the main thread.
+
+### StateFlow — Reactive UI Updates
+
+ViewModels expose state via MutableStateFlow. Compose screens collect 
+state with collectAsState(), recomposing automatically when new data arrives. 
+This replaces callbacks and keeps the UI layer stateless.
+
+### Threading Model Summary
+
+| Pattern | Implementation | Purpose |
+| --- | --- | --- |
+| async/await parallel | Calendar sync + backend apply | Non-blocking concurrent I/O |
+| viewModelScope.launch | All ViewModel operations | Lifecycle-safe coroutine scope |
+| Dispatchers.IO | Network calls, SharedPreferences | Off-main-thread I/O |
+| StateFlow + collectAsState | UI layer | Reactive, lifecycle-safe rendering |
+| Structured concurrency | Coroutines inside viewModelScope | Automatic cancellation on ViewModel clear |
+
+
 
 ---
 

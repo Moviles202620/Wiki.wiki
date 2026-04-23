@@ -6,8 +6,8 @@
 <p>These BQs are <strong>different</strong> from the ones implemented in Sprint 2. Each team member implements one BQ for this sprint.</p>
 </blockquote>
 
-# | Business Question | Type | Rationale | Implemented By | Platform
--- | -- | -- | -- | -- | --
+# | Business Question | Type | Rationale | Implemented By | Platform |
+-- | -- | -- | -- | -- | -- |
 BQ7 | What is the average time (in days) between a job offer being published and receiving its first application? | Type 2 | This metric reveals how attractive and visible a job posting is to students. A long average response time may indicate low visibility or poor offer description quality. The system aggregates timestamps from the offers and applications tables. | Santiago Reyes | Flutter
 BQ8 | Which academic programs (careers) have the highest offer-to-application conversion rate? | Type 2 | Understanding which programs are most actively engaging with available job offers allows staff to tailor future postings. The system cross-references student career data with application records to compute conversion ratios per program. |   | Flutter
 BQ9 | What percentage of applicants per job offer have a GPA above 4.0? | Type 2 | This question complements BQ2 by surfacing the distribution of high-performing applicants. It gives staff a sharper lens to assess the academic quality of their applicant pool and adjust offer requirements accordingly. |   | Flutter

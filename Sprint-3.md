@@ -3,20 +3,18 @@
 <!--StartFragment--><html><head></head><body><h1>Sprint 3</h1>
 <h1>Implemented Business Questions</h1>
 <blockquote>
-</html># Sprint 3
-# Implemented Business Questions
+<p>These BQs are <strong>different</strong> from the ones implemented in Sprint 2. Each team member implements one BQ for this sprint.</p>
+</blockquote>
 
-> These BQs are **different** from the ones implemented in Sprint 2. Each team member implements one BQ for this sprint.
-
-| # | Business Question | Type | Rationale | Implemented By | Platform |
-| :--- | :--- | :---: | :--- | :--- | :--- |
-| **BQ7** | What is the average time (in days) between a job offer being published and receiving its first application? | Type 2 | This metric reveals how attractive and visible a job posting is to students. A long average response time may indicate low visibility or poor offer description quality. The system aggregates timestamps from the offers and applications tables. | Santiago Reyes | Flutter |
-| **BQ8** | Which academic programs (careers) have the highest offer-to-application conversion rate? | Type 2 | Understanding which programs are most actively engaging with available job offers allows staff to tailor future postings. The system cross-references student career data with application records to compute conversion ratios per program. | | Flutter |
-| **BQ9** | What percentage of applicants per job offer have a GPA above 4.0? | Type 2 | This question complements BQ2 by surfacing the distribution of high-performing applicants. It gives staff a sharper lens to assess the academic quality of their applicant pool and adjust offer requirements accordingly. | | Flutter |
-| **BQ10** | How many applications does each student submit on average per semester? | Type 2 | This engagement metric helps the institution understand student behavior. A very low average may indicate poor discoverability; a very high average may suggest students are applying indiscriminately. | | Flutter |
-| **BQ11** | What is the most common rejection reason for applications per job offer? | Type 2 | Identifying recurring rejection patterns helps staff understand whether offers attract the right profiles. The system aggregates rejection reasons stored in application status change records, grouped by offer. | | Flutter |
-| **BQ12** | Which of the student's applied offers have been added to their calendar? | Type 2 | This question surfaces which offers a student has actively saved to their personal calendar, indicating higher engagement. Derived from local device state (CalendarSyncManager + SharedPreferences) and displayed in the OfferDetailScreen. | Isabella Lozano | Kotlin |
-| **BQ3 (Student)** | What is the student's average rating broken down by evaluation dimension (overall, punctuality, quality, attitude)? | Type 2 | Allows the student to understand which performance dimension they excel at or need to improve, computed locally from Room — works fully offline. | Nicolás Torres | Kotlin |
+# | Business Question | Type | Rationale | Implemented By | Platform
+-- | -- | -- | -- | -- | --
+BQ7 | What is the average time (in days) between a job offer being published and receiving its first application? | Type 2 | This metric reveals how attractive and visible a job posting is to students. A long average response time may indicate low visibility or poor offer description quality. The system aggregates timestamps from the offers and applications tables. | Santiago Reyes | Flutter
+BQ8 | Which academic programs (careers) have the highest offer-to-application conversion rate? | Type 2 | Understanding which programs are most actively engaging with available job offers allows staff to tailor future postings. The system cross-references student career data with application records to compute conversion ratios per program. |   | Flutter
+BQ9 | What percentage of applicants per job offer have a GPA above 4.0? | Type 2 | This question complements BQ2 by surfacing the distribution of high-performing applicants. It gives staff a sharper lens to assess the academic quality of their applicant pool and adjust offer requirements accordingly. |   | Flutter
+BQ10 | How many applications does each student submit on average per semester? | Type 2 | This engagement metric helps the institution understand student behavior. A very low average may indicate poor discoverability; a very high average may suggest students are applying indiscriminately. |   | Flutter
+BQ11 | What is the most common rejection reason for applications per job offer? | Type 2 | Identifying recurring rejection patterns helps staff understand whether offers attract the right profiles. The system aggregates rejection reasons stored in application status change records, grouped by offer. |   | Flutter
+BQ12 | Which of the student's applied offers have been added to their calendar? | Type 2 | This question surfaces which offers a student has actively saved to their personal calendar, indicating higher engagement. Derived from local device state (CalendarSyncManager + SharedPreferences) and displayed in the OfferDetailScreen. | Isabella Lozano | Kotlin
+BQ3 (Student) | What is the student's average rating broken down by evaluation dimension (overall, punctuality, quality, attitude)? | Type 2 | Allows the student to understand which performance dimension they excel at or need to improve, computed locally from Room — works fully offline. | Nicolás Torres | Kotlin
 
 ---
 
@@ -110,11 +108,11 @@ Students apply to offers through a dialog with fields for name, career, semester
 ### f. Biometric Authentication
 Returning students are prompted with BiometricPrompt on app launch if a valid JWT is stored. On success, the session is restored without requiring email/password re-entry.
 
-### g. **[S2]** My Applications — Application History View
-Students can view all their submitted applications in `MyApplicationsScreen`. Each card displays the offer title, status badge (pending/accepted/rejected), application date, GPA, and career. The list supports status-based filtering. Data is fetched via GET /applications (with `detailed=true`) and persisted in Room for offline access. A "MI DESEMPEÑO" card appears at the top when the student has completed and rated jobs, showing their average performance breakdown (BQ3). Implemented by Nicolás Torres.
+### g. **[S2]** My Applications — Offline-Ready Application History (Nicolás Torres)
+`MyApplicationsScreen` displays all the student's submitted applications fetched via GET /applications. Each card shows offer title, status badge, date, GPA, and career. A status filter allows narrowing the list. Every successful network fetch persists the results to a Room database, so if connectivity is lost the screen automatically serves the cached data with an amber offline banner. A live search bar filters by offer title or career using a reactive `Flow + debounce` pipeline. A "MI DESEMPEÑO" card appears at the top when the student has completed rated jobs, showing their average performance breakdown (BQ3).
 
-### h. **[S2]** Student Profile, Edit Profile & Change Password
-The `StudentProfileScreen` displays the student's current information (name, email, department) fetched via GET /users/me. The `EditProfileScreen` allows updating name and department, persisted via PUT /users/me and saved locally in DataStore. The `ChangePasswordScreen` allows changing the password via PATCH /users/me/password, with all I/O dispatched to `Dispatchers.IO` using `withContext`. All screens show an offline banner when connectivity is unavailable, serving cached data from DataStore. Implemented by Nicolás Torres.
+### h. **[S2]** Student Profile, Edit Profile & Change Password (Nicolás Torres)
+`StudentProfileScreen` shows the student's current information fetched via GET /users/me. `EditProfileScreen` allows updating name and department via PUT /users/me. `ChangePasswordScreen` allows changing the password via PATCH /users/me/password. Every successful load or edit persists profile data to DataStore, so if the screen is opened without connectivity it displays the locally saved data instead of an error. All network calls run on `Dispatchers.IO` via `withContext`.
 
 ### i. **[NEW S3]** Password Strength Indicator
 Real-time password strength checklist displayed below the password field in the RegisterScreen. Each rule is shown in red when not met and green when satisfied. Rules: at least 8 characters, one uppercase letter, one lowercase letter, one number, one special character, no spaces, no emojis. The register button is only enabled when all rules pass.
@@ -125,20 +123,11 @@ When applying to an offer, the student can toggle "Agregar al calendario" in the
 ### k. **[NEW S3]** In-Memory Offer Cache
 The OfferCache Singleton stores the last successful GET /offers response in memory with a 5-minute TTL. On subsequent loads within the TTL window, offers are served from memory without a network call. If the network fails and the TTL has expired, the last known cached list is served as a stale fallback. Only if the cache is completely empty does the app fall back to the MockOfferRepository.
 
-### l. **[NEW S3]** Three-Tier Application Cache (LRU + Room + OkHttp)
-Applications data is served through a three-tier cache architecture implemented by Nicolás Torres. Tier 1 is an in-memory LRU cache (`ApplicationsCache`, max 20 items, 15-minute TTL) built on `LinkedHashMap` with `accessOrder = true`. Tier 2 is a Room database (`AppDatabase`) that persists full application records across app restarts. Tier 3 is an OkHttp disk cache (10 MB) applied to the `bq/top-offers` endpoint with a `Cache-Control: public, max-age=3600` header. On every screen load the ViewModel checks the LRU cache first, then Room, then the network — falling back gracefully at each level if unavailable.
-
-### m. **[NEW S3]** Offline-Aware Applications Screen with Retry Backoff
-`MyApplicationsScreen` detects connectivity loss via `ConnectivityMonitor` and falls back to Room-cached applications automatically. Network calls use a `retryWithBackoff` utility (3 attempts, exponential delays: 1 s → 2 s → 4 s). An amber offline banner is shown to the user when data is served from local storage. Implemented by Nicolás Torres.
-
-### n. **[NEW S3]** Reactive Search with Flow debounce/flatMapLatest
-`MyApplicationsScreen` includes a live search field that filters applications by offer title or career. The search pipeline uses `_searchQuery.debounce(500).distinctUntilChanged().flatMapLatest { ... }` so that rapid keystrokes do not trigger redundant filtering passes and stale results are automatically cancelled. Implemented by Nicolás Torres.
-
-### o. **[NEW S3]** BQ12 — Calendar Adoption Indicator
+### l. **[NEW S3]** BQ12 — Calendar Adoption Indicator
 Answers the business question: "Which of the student's applied offers have been added to their calendar?" Displayed in OfferDetailScreen as a visual badge: green if the offer was successfully added to the calendar, yellow if sync is pending. State is persisted in SharedPreferences via CalendarSyncManager and loaded on every screen open.
 
-### p. **[NEW S3]** BQ3 (Student) — Performance Breakdown Dashboard
-Answers the business question: "What is the student's average rating by evaluation dimension?" The `MyApplicationsScreen` shows a "MI DESEMPEÑO" card when completed-and-rated applications exist. It displays four average scores (overall, punctuality, quality, attitude) with color coding (green ≥ 4.5, yellow ≥ 3.5, red < 3.5). Computed via a Room query (`getRatingBreakdown`) entirely offline. Implemented by Nicolás Torres.
+### m. **[NEW S3]** BQ3 (Student) — Performance Breakdown Dashboard (Nicolás Torres)
+Answers the business question: "What is the student's average rating by evaluation dimension?" The `MyApplicationsScreen` shows a "MI DESEMPEÑO" card when completed-and-rated applications exist. It displays four average scores (overall, punctuality, quality, attitude) with color coding (green ≥ 4.5, yellow ≥ 3.5, red < 3.5). Computed entirely offline via a Room SQL query (`getRatingBreakdown`) that aggregates only completed applications with a non-null rating.
 
 ---
 
@@ -193,9 +182,7 @@ The table below summarizes the connectivity strategy per feature:
 
 ## Kotlin — Student App
 
-The Kotlin Student App is designed with an offline-aware architecture focused on the student's core flows: browsing offers, applying, and calendar synchronization. Read operations (offer listing, application history) use multi-tier caches as the primary fallback. Write operations (calendar events) are queued locally and synced when connectivity is restored.
-
-The table below summarizes the connectivity strategy per feature:
+The Kotlin Student App is designed with an offline-aware architecture focused on the student's core flows: browsing offers, applying, and calendar synchronization. Read operations use local caches as the primary fallback. Write operations (calendar events) are queued locally and synced when connectivity is restored.
 
 | Feature | Connectivity Scenario | Strategy |
 | --- | --- | --- |
@@ -205,9 +192,9 @@ The table below summarizes the connectivity strategy per feature:
 | Apply to Offer | Student applies while offline | **Requires network**: POST /applications requires connectivity. If the call fails, an error message is shown. The application is not queued locally. |
 | Calendar Sync | Student applies with calendar toggle enabled, device offline or no calendar found | **Offline queue**: The calendar event is serialized to JSON and stored in SharedPreferences under pending_calendar_events. CalendarSyncManager.syncPendingEvents() is called when the app detects connectivity restoration via ConnectivityManager. |
 | Offer Detail | Student opens detail screen offline | **Cache-first**: Offer data is served from OfferCache if available. The screen renders normally with cached data. |
-| My Applications | Student opens applications screen offline | **Network-first with 5-level fallback**: The ViewModel attempts to fetch from the API (with retry backoff). On failure, it falls back to Room-cached data. An offline banner is shown. If Room is also empty, a descriptive error is displayed. Implemented by Nicolás Torres. |
-| Student Profile / Edit Profile | Student opens profile screen offline | **DataStore-first**: Profile data cached in DataStore is served immediately. An offline banner is shown. PUT /users/me changes are queued until connectivity is restored. Implemented by Nicolás Torres. |
-| Change Password | Student changes password offline | **Requires network**: PATCH /users/me/password requires connectivity. I/O dispatched via withContext(Dispatchers.IO). Implemented by Nicolás Torres. |
+| My Applications | Student opens applications screen offline | **Network-first with Room fallback**: The ViewModel fetches from the API (retrying up to 3 times with exponential backoff on timeout). On failure, it serves Room-cached data with an amber offline banner. If Room is also empty, a descriptive error is shown. Implemented by Nicolás Torres. |
+| Student Profile | Student opens profile screen offline | **DataStore fallback**: Profile data saved on the last successful load is served from DataStore. An offline banner is shown. Implemented by Nicolás Torres. |
+| Change Password | Student changes password offline | **Requires network**: PATCH /users/me/password requires connectivity. Implemented by Nicolás Torres. |
 
 ### Connectivity Scenarios
 
@@ -231,15 +218,15 @@ The table below summarizes the connectivity strategy per feature:
 
 | Scenario Name | Student opens My Applications with no internet connection |
 | --- | --- |
-| **Quality Attributes** | Availability, resilience, data durability |
+| **Quality Attributes** | Availability, resilience |
 | **App Status & Context** | The student opens MyApplicationsScreen while offline. The GET /applications network call fails. |
-| **Systemic Reaction** | ApplicationsViewModel.load() catches the network exception and calls fallbackToLocal(). If Room has cached data, UiState.SuccessOffline is emitted and the screen renders the application list with an amber "Sin conexión — mostrando datos guardados" banner. If Room is empty, UiState.Error is emitted with a descriptive message. The student can search, filter, and view offline data normally. Implemented by Nicolás Torres. |
+| **Systemic Reaction** | ApplicationsViewModel catches the exception and queries Room for cached data. If records exist, the screen renders normally with an amber "Sin conexión — mostrando datos guardados" banner. If Room is empty, a descriptive error message is shown. Implemented by Nicolás Torres. |
 
-| Scenario Name | API call fails with timeout on My Applications |
+| Scenario Name | API call times out on My Applications |
 | --- | --- |
 | **Quality Attributes** | Resilience, fault tolerance |
-| **App Status & Context** | Network is available but the API is slow or overloaded. The GET /applications call times out. |
-| **Systemic Reaction** | retryWithBackoff() retries the call up to 3 times with exponential delays (1 s, 2 s, 4 s). If all attempts fail, fallbackToLocal() serves Room data. The student is not shown a raw error until all retry attempts are exhausted. Implemented by Nicolás Torres. |
+| **App Status & Context** | Network is available but the API is slow. The GET /applications call times out. |
+| **Systemic Reaction** | retryWithBackoff() retries the call up to 3 times with delays of 1 s, 2 s, and 4 s. If all attempts fail, the ViewModel falls back to Room-cached data. The student sees no error unless all retries are exhausted and the local cache is also empty. Implemented by Nicolás Torres. |
 
 ---
 
@@ -338,9 +325,9 @@ Future enqueuePendingOperation(PendingOperation op) async {
 
 ## Kotlin — Student App
 
-The Kotlin Student App uses a **three-tier local storage architecture** (Nicolás Torres) combined with the SharedPreferences-based calendar queue (Isabella Lozano).
+The Kotlin Student App uses a layered local storage approach. Each technology handles a different type of data.
 
-### Tier 1: In-Memory Cache — OfferCache Singleton
+### In-Memory Cache — OfferCache Singleton (Isabella Lozano)
 
 Used for caching the offers list during an active session.
 
@@ -350,144 +337,56 @@ Used for caching the offers list during an active session.
 
 The OfferCache Singleton stores a `List<OfferModel>` with a `lastFetchedAt` timestamp. If the age of the cache is less than 5 minutes, the repository returns it directly without a network call. After TTL expiry, the next load fetches fresh data and updates the cache. Cache is invalidated manually when the user triggers a forced refresh.
 
-### Tier 1b: In-Memory LRU Cache — ApplicationsCache (Nicolás Torres)
+### Room Database — Application Cache (Nicolás Torres)
 
-Used for fast access to individual application records during an active session.
+Every successful GET /applications response is saved to a Room database (`AppDatabase`). This allows `MyApplicationsScreen` to display the student's application history even without connectivity.
 
-**Archivo:** `data/local/cache/ApplicationsCache.kt`
+**Entity:** `ApplicationEntity` stores the full application record including offer details, GPA, status, and rating sub-scores. The `cachedAt` field records when the row was last written.
+
+**DAO:** `ApplicationDao` exposes both reactive (`Flow<List<ApplicationEntity>>`) and one-shot (`suspend fun getAll()`) queries. The `getRatingBreakdown()` query computes the BQ3 averages directly in SQL:
 
 ```kotlin
-class ApplicationsCache {
-    private val ttlMs = 15 * 60 * 1000L  // 15 minutos
+@Query("""
+    SELECT AVG(rating) as avgOverall, AVG(ratingPunctuality) as avgPunctuality,
+           AVG(ratingQuality) as avgQuality, AVG(ratingAttitude) as avgAttitude,
+           COUNT(*) as ratedCount
+    FROM applications WHERE isCompleted = 1 AND rating IS NOT NULL
+""")
+suspend fun getRatingBreakdown(): RatingBreakdown?
+```
 
-    private val cache = object : LinkedHashMap<String, Pair<MyApplicationItemDto, Long>>(
-        16, 0.75f, true  // accessOrder = true → LRU behavior
-    ) {
-        override fun removeEldestEntry(
-            eldest: Map.Entry<String, Pair<MyApplicationItemDto, Long>>
-        ) = size > 20  // evicta el menos reciente cuando supera 20 items
-    }
+New data is written with `OnConflictStrategy.REPLACE`, so the local cache always reflects the latest server state after a successful fetch.
 
-    fun get(id: String): MyApplicationItemDto? {
-        val entry = cache[id] ?: return null
-        val (item, timestamp) = entry
-        return if (System.currentTimeMillis() - timestamp < ttlMs) item
-               else { cache.remove(id); null }   // TTL expirado → evictar
-    }
+### LRU Memory Cache — ApplicationsCache (Nicolás Torres)
 
-    fun put(id: String, item: MyApplicationItemDto) {
-        cache[id] = Pair(item, System.currentTimeMillis())
-    }
+A `LinkedHashMap`-based in-memory cache for individual application detail records, with a 20-item capacity and a 15-minute TTL. When the student opens a recently loaded application detail, the record is served from memory in microseconds without hitting Room or the network.
 
-    fun putAll(items: List<MyApplicationItemDto>) = items.forEach { put(it.id.toString(), it) }
-    fun invalidate() = cache.clear()
+```kotlin
+private val cache = object : LinkedHashMap<String, Pair<MyApplicationItemDto, Long>>(
+    16, 0.75f, true  // accessOrder = true → LRU eviction
+) {
+    override fun removeEldestEntry(...) = size > 20
 }
 ```
 
-`LinkedHashMap` with `accessOrder = true` maintains items ordered by last access. Overriding `removeEldestEntry` causes the map to auto-evict the least-recently-used item when it exceeds the limit. The 15-minute TTL ensures stale data is not served indefinitely from memory.
+### DataStore Preferences — User Profile (Nicolás Torres)
 
-### Tier 2: Room Database — AppDatabase (Nicolás Torres)
-
-Used to persist application records across app restarts, supporting full offline access to the My Applications screen.
-
-**Archivo:** `data/local/db/ApplicationEntity.kt`
+Profile data (name, email, department, language, dark mode) is saved to DataStore on every successful load or edit. When the profile screen opens without connectivity, it reads from DataStore instead of showing an error. DataStore is preferred over SharedPreferences here because it is type-safe and supports `Flow` for reactive reads.
 
 ```kotlin
-@Entity(tableName = "applications")
-data class ApplicationEntity(
-    @PrimaryKey val id: String,
-    val offerId: String,
-    val status: String,
-    val createdAt: String,
-    val offerTitle: String?,
-    val offerValueCop: Double?,
-    val offerDurationHours: Double?,
-    val offerDateTime: String?,
-    val offerIsOnSite: Boolean?,
-    val career: String?,
-    val semester: Int?,
-    val gpa: Float?,
-    val availability: String?,
-    val motivationLetter: String?,
-    val applicantName: String?,
-    val isCompleted: Boolean,
-    val completedAt: String?,
-    val rating: Float?,
-    val ratingFeedback: String?,
-    val ratingPunctuality: Float?,
-    val ratingQuality: Float?,
-    val ratingAttitude: Float?,
-    val cachedAt: Long = System.currentTimeMillis()
-)
-```
-
-**Archivo:** `data/local/db/ApplicationDao.kt`
-
-```kotlin
-@Dao
-interface ApplicationDao {
-    @Query("SELECT * FROM applications ORDER BY createdAt DESC")
-    fun observeAll(): Flow<List<ApplicationEntity>>      // reactive
-
-    @Query("SELECT * FROM applications WHERE status = :status ORDER BY createdAt DESC")
-    fun observeByStatus(status: String): Flow<List<ApplicationEntity>>
-
-    @Query("SELECT * FROM applications ORDER BY createdAt DESC")
-    suspend fun getAll(): List<ApplicationEntity>
-
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertAll(apps: List<ApplicationEntity>)
-
-    // BQ3: rating breakdown by dimension
-    @Query("""
-        SELECT AVG(rating) as avgOverall, AVG(ratingPunctuality) as avgPunctuality,
-               AVG(ratingQuality) as avgQuality, AVG(ratingAttitude) as avgAttitude,
-               COUNT(*) as ratedCount
-        FROM applications WHERE isCompleted = 1 AND rating IS NOT NULL
-    """)
-    suspend fun getRatingBreakdown(): RatingBreakdown?
-}
-```
-
-Room was chosen over raw SQLite because it generates compile-time type-safe access code, integrates with `Flow` for reactivity, and handles threading transparently with `suspend` functions.
-
-### Tier 3: DataStore Preferences — UserPreferencesDataStore (Nicolás Torres)
-
-Used for persisting user profile data across app restarts, replacing SharedPreferences for profile-related data.
-
-**Archivo:** `data/local/datastore/UserPreferencesDataStore.kt`
-
-```kotlin
-class UserPreferencesDataStore(private val context: Context) {
-    companion object {
-        val KEY_LANGUAGE   = stringPreferencesKey("language")
-        val KEY_DARK_MODE  = booleanPreferencesKey("dark_mode")
-        val KEY_USER_NAME  = stringPreferencesKey("user_name")
-        val KEY_DEPARTMENT = stringPreferencesKey("department")
-        val KEY_EMAIL      = stringPreferencesKey("email")
-    }
-
-    val languageFlow: Flow<String> = context.dataStore.data
-        .map { prefs -> prefs[KEY_LANGUAGE] ?: "es" }
-
-    suspend fun saveUserPreferences(
-        name: String, email: String, department: String,
-        language: String, isDarkMode: Boolean
-    ) {
-        context.dataStore.edit { prefs ->
-            prefs[KEY_USER_NAME]  = name
-            prefs[KEY_EMAIL]      = email
-            prefs[KEY_DEPARTMENT] = department
-            prefs[KEY_LANGUAGE]   = language
-            prefs[KEY_DARK_MODE]  = isDarkMode
-        }
+suspend fun saveUserPreferences(name: String, email: String, department: String,
+                                 language: String, isDarkMode: Boolean) {
+    context.dataStore.edit { prefs ->
+        prefs[KEY_USER_NAME]  = name
+        prefs[KEY_EMAIL]      = email
+        prefs[KEY_DEPARTMENT] = department
+        prefs[KEY_LANGUAGE]   = language
+        prefs[KEY_DARK_MODE]  = isDarkMode
     }
 }
 ```
 
-DataStore replaces SharedPreferences for user preferences because it is type-safe, supports `Flow` for reactive reads, and writes are `suspend` (non-blocking on the main thread). SharedPreferences is retained only for JWT tokens (TokenManager).
-
-### Tier 4: SharedPreferences (JSON Persistence) — Calendar Queue (Isabella Lozano)
+### SharedPreferences — Calendar Queue & Auth Tokens (Isabella Lozano)
 
 Used for persisting data that must survive app restarts.
 
@@ -509,12 +408,9 @@ data class PendingCalendarEvent(
 )
 ```
 
-Serialized to JSON using org.json (Android built-in) and stored under pending_calendar_events. Processed in order by syncPendingEvents().
-
 ### CRUD Operations — Calendar Queue
 
 ```kotlin
-// Save calendar event to queue
 fun enqueuePendingEvent(context: Context, event: PendingCalendarEvent) {
     val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
     val existing = getPendingEvents(context).toMutableList()
@@ -522,14 +418,12 @@ fun enqueuePendingEvent(context: Context, event: PendingCalendarEvent) {
     prefs.edit().putString(KEY_PENDING_EVENTS, serializeEvents(existing)).apply()
 }
 
-// Load pending events from queue
 fun getPendingEvents(context: Context): List<PendingCalendarEvent> {
     val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
     val json = prefs.getString(KEY_PENDING_EVENTS, null) ?: return emptyList()
     return deserializeEvents(json)
 }
 
-// Mark offer as synced
 fun markAsSynced(context: Context, offerId: String) {
     val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
     val synced = prefs.getStringSet(KEY_SYNCED_OFFER_IDS, emptySet())?.toMutableSet() ?: mutableSetOf()
@@ -542,11 +436,11 @@ fun markAsSynced(context: Context, offerId: String) {
 
 | Type | Technology | Purpose | Implemented By |
 | --- | --- | --- | --- |
-| Offer list cache | OfferCache Singleton (RAM) | Fast offline offer browsing within session | Isabella Lozano |
-| Application LRU cache | ApplicationsCache (RAM, LinkedHashMap) | Fast per-record access, 15-min TTL | Nicolás Torres |
-| Application persistence | Room AppDatabase | Offline My Applications screen across restarts | Nicolás Torres |
-| User profile persistence | DataStore Preferences | Offline profile screen, reactive reads | Nicolás Torres |
-| Calendar event queue | SharedPreferences (JSON) | Pending calendar inserts across app restarts | Isabella Lozano |
+| Offer list cache | OfferCache (RAM) | Fast offer browsing within session | Isabella Lozano |
+| Application list cache | Room AppDatabase | Offline My Applications across restarts | Nicolás Torres |
+| Application detail cache | ApplicationsCache (LRU, RAM) | Fast per-record access, 15-min TTL | Nicolás Torres |
+| User profile | DataStore Preferences | Offline profile screen, reactive reads | Nicolás Torres |
+| Calendar event queue | SharedPreferences (JSON) | Pending calendar inserts across restarts | Isabella Lozano |
 | Synced offer tracking | SharedPreferences (StringSet) | BQ12 indicator persistence | Isabella Lozano |
 | Auth token | SharedPreferences | JWT persistence for biometric re-auth | Isabella Lozano |
 
@@ -614,133 +508,54 @@ Each analytics endpoint has its own cache key in shared_preferences. The cache i
 
 ## Kotlin — Student App
 
-The Kotlin app implements two caching strategies: a **network-first with in-memory fallback** strategy for offer data (Isabella Lozano), and a **three-tier cache architecture with OkHttp HTTP caching** for application data (Nicolás Torres).
+The Kotlin app combines two caching strategies: a **network-first with in-memory fallback** for offers (Isabella Lozano), and a **three-layer cache** for applications (Nicolás Torres).
 
 ### In-Memory Cache — OfferCache Singleton (Isabella Lozano)
 
-The cache-check sequence in `ApiOfferRepository.getAllSuspend()` is:
+The cache-check sequence in `ApiOfferRepository.getAllSuspend()`:
 
 1. Check `OfferCache.isValid()` — if the cache is fresh (< 5 min), return it immediately without a network call.
 2. If stale or empty, fetch from the FastAPI backend via Retrofit.
-3. On success, call `OfferCache.set(offers)` to update the cache and timestamp.
-4. On network failure, check if `OfferCache.get()` is non-empty (stale fallback) — if so, return stale data. Otherwise fall back to MockOfferRepository.
+3. On success, update the cache. On failure, return stale data if available, otherwise fall back to MockOfferRepository.
 
 ```kotlin
-// Cache check in ApiOfferRepository
 suspend fun getAllSuspend(): List<OfferModel> {
-    // Level 1: Fresh in-memory cache
-    if (OfferCache.isValid()) {
-        return OfferCache.get()
-    }
+    if (OfferCache.isValid()) return OfferCache.get()
     return try {
-        // Level 2: Network fetch
         val offers = api.getAllOffers().map { ... }
-        OfferCache.set(offers) // update cache
+        OfferCache.set(offers)
         offers
     } catch (e: Exception) {
-        // Level 3: Stale cache fallback
         if (OfferCache.get().isNotEmpty()) OfferCache.get()
-        // Level 4: Mock fallback
         else MockOfferRepository().getAll()
     }
 }
-
-// Cache invalidation
-object OfferCache {
-    private const val CACHE_TTL_MS = 5 * 60 * 1000L
-    fun isValid(): Boolean =
-        cachedOffers != null &&
-        System.currentTimeMillis() - lastFetchedAt < CACHE_TTL_MS
-    fun invalidate() { cachedOffers = null; lastFetchedAt = 0L }
-}
 ```
 
-### Two-Level Fallback Strategy — Offers (Isabella Lozano)
+### Three-Layer Cache — Applications (Nicolás Torres)
 
-| Level | Condition | Data Source |
-| --- | --- | --- |
-| 1 (Fresh cache) | Cache age < 5 min | OfferCache (RAM) |
-| 2 (Network) | Cache expired or empty | FastAPI GET /offers |
-| 3 (Stale cache) | Network failed, cache non-empty | OfferCache (RAM, stale) |
-| 4 (Mock) | Network failed, cache empty | MockOfferRepository |
+Application data flows through three layers, each faster but smaller than the one below it:
 
-### Three-Tier Cache Architecture — Applications (Nicolás Torres)
+| Layer | Technology | Speed | TTL | Purpose |
+| --- | --- | --- | --- | --- |
+| 1 — Memory | LRU LinkedHashMap (20 items) | ~μs | 15 min | Fast access to recently viewed records |
+| 2 — Database | Room AppDatabase | ~ms | Until next fetch | Full list persistence across restarts |
+| 3 — Network | Retrofit + FastAPI | ~s | — | Source of truth |
 
-Application data is served through a three-layer cache. Each layer is faster but smaller than the one below it.
+On every load: check LRU → if miss, check Room → if miss, fetch network → save to Room and LRU. On network failure: serve from Room with an offline banner.
 
-```
-Capa 1 — Memoria (μs)
-  └─ ApplicationsCache.kt
-  └─ LinkedHashMap LRU, max 20 items, TTL 15 min
-  └─ Invalidación: TTL automático + manual en logout
-
-Capa 2 — Base de datos (ms)
-  └─ Room AppDatabase
-  └─ Flow<List<ApplicationEntity>> reactivo
-  └─ Invalidación: al recibir nuevos datos del API (REPLACE)
-
-Capa 3 — Red / HTTP Cache (s)
-  └─ OkHttp Cache (10 MB en disco)
-  └─ Cache-Control: public, max-age=3600 para BQ endpoint
-  └─ Invalidación: por max-age del header
-```
-
-**OkHttp HTTP Cache — Tier 3**
-
-**Archivo:** `data/network/RetrofitClient.kt`
+**OkHttp HTTP Cache** is additionally applied to the `bq/top-offers` endpoint with `Cache-Control: public, max-age=3600`, since that data changes infrequently and a one-hour staleness window is acceptable. All other endpoints bypass the HTTP cache.
 
 ```kotlin
-object RetrofitClient {
-    private var httpCache: Cache? = null
-
-    fun init(context: Context) {
-        httpCache = Cache(
-            directory = File(context.cacheDir, "http_cache"),
-            maxSize = 10L * 1024L * 1024L  // 10 MB
-        )
-    }
-
-    // Adds Cache-Control to BigQuery endpoint (data does not change frequently)
-    private val cacheControlInterceptor = Interceptor { chain ->
-        val response = chain.proceed(chain.request())
-        if (chain.request().url.encodedPath.contains("bq/top-offers")) {
-            response.newBuilder()
-                .header("Cache-Control", "public, max-age=3600")
-                .build()
-        } else response
-    }
-
-    private val httpClient: OkHttpClient by lazy {
-        OkHttpClient.Builder()
-            .cache(httpCache)
-            .addNetworkInterceptor(cacheControlInterceptor)
-            .connectTimeout(15, TimeUnit.SECONDS)
-            .readTimeout(15, TimeUnit.SECONDS)
+private val cacheControlInterceptor = Interceptor { chain ->
+    val response = chain.proceed(chain.request())
+    if (chain.request().url.encodedPath.contains("bq/top-offers")) {
+        response.newBuilder()
+            .header("Cache-Control", "public, max-age=3600")
             .build()
-    }
+    } else response
 }
 ```
-
-Only the `bq/top-offers` endpoint is HTTP-cached because BigQuery data is recalculated periodically and one hour of staleness is acceptable. User application endpoints are not HTTP-cached to guarantee they always reflect the real backend state.
-
-**Complete Data Access Flow — Application Detail Screen**
-
-```
-1. Buscar en LRU cache (ApplicationsCache) → HIT: retorna en μs
-2. MISS → leer de Room → HIT: retorna en ms, poblar LRU
-3. MISS → fetch API → guardar en Room + LRU → retorna en s
-4. Error de red → si Room tiene datos → mostrar con banner offline
-```
-
-### Five-Level Fallback Strategy — Applications (Nicolás Torres)
-
-| Level | Condition | Behavior |
-| --- | --- | --- |
-| 1 | Network OK + API Success | Save to Room + LRU, display data |
-| 2 | Network OK + API Timeout | Retry 3× with 1 s, 2 s, 4 s backoff |
-| 3 | Network OK + API Error (5xx) | Fallback to Room |
-| 4 | No network + Room has data | Display data with offline banner |
-| 5 | No network + Room empty | Descriptive error message |
 
 ---
 
@@ -835,218 +650,98 @@ Future flushPendingOperations() async {
 
 ## Kotlin — Student App
 
-The Kotlin app uses Kotlin Coroutines with `viewModelScope` for all asynchronous operations. Multiple concurrency patterns are combined across the app's two main feature sets.
+The Kotlin app uses Kotlin Coroutines with `viewModelScope` for all asynchronous operations. Three concurrency patterns are combined across the student features.
 
-### Basic Level: `withContext(Dispatchers.IO)` — ProfileViewModel (Nicolás Torres)
+### `withContext(Dispatchers.IO)` — Profile (Nicolás Torres)
 
-All network and DataStore calls in `ProfileViewModel` explicitly delegate to `Dispatchers.IO`. The main thread never touches the network.
-
-**Archivo:** `ui/profile/ProfileViewModel.kt`
+All network and DataStore calls in `ProfileViewModel` are dispatched to `Dispatchers.IO` using `withContext`. The main thread never performs I/O.
 
 ```kotlin
 fun loadProfile() {
-    val token = TokenManager.getAccessToken() ?: return
-    viewModelScope.launch {                           // runs on Main
+    viewModelScope.launch {
         _isLoading.value = true
         try {
-            val result = withContext(Dispatchers.IO) { // delegates I/O to thread pool
-                api.getMe("Bearer $token")
-            }
-            _user.value = result                      // updates UI on Main
-            withContext(Dispatchers.IO) {
-                userPrefs.saveUserPreferences(...)    // persists to DataStore (I/O)
-            }
+            val result = withContext(Dispatchers.IO) { api.getMe("Bearer $token") }
+            _user.value = result
+            withContext(Dispatchers.IO) { userPrefs.saveUserPreferences(...) }
         } catch (_: Exception) { ... }
         _isLoading.value = false
     }
 }
 ```
 
-The same pattern applies in `updateProfile()` and `changePassword()`. `viewModelScope` is used instead of `GlobalScope` because it is bound to the ViewModel lifecycle — if the user navigates away, all coroutines are automatically cancelled, preventing memory leaks and redundant work.
+`viewModelScope` is used instead of `GlobalScope` so coroutines are automatically cancelled when the user navigates away, preventing memory leaks.
 
-### Intermediate Level: `async/await` Parallel — ApplicationsViewModel (Nicolás Torres)
+### `async/await` Parallel — Applications + Top Offers (Nicolás Torres)
 
-`ApplicationsViewModel.load()` launches two coroutines in parallel within a `coroutineScope`. The inputs are `token` and `statusFilter`; the outputs are applications and top-offers data, joined together.
-
-**Archivo:** `ui/applications/ApplicationsViewModel.kt`
+`ApplicationsViewModel.load()` fetches applications and top-offers data concurrently using two `async` coroutines inside a `coroutineScope`. Total elapsed time is `max(t_apps, t_topOffers)` instead of `t_apps + t_topOffers`. If either coroutine fails, structured concurrency ensures the other is cancelled automatically.
 
 ```kotlin
 val (response, topOffersList) = coroutineScope {
-    val appsDeferred = async(Dispatchers.IO) {    // child coroutine 1
-        retryWithBackoff {
-            RetrofitClient.api.getMyApplications(
-                token = "Bearer $token",
-                status = statusFilter,
-                detailed = true
-            )
-        }
-    }
-    val topOffersDeferred = async(Dispatchers.IO) { // child coroutine 2
-        RetrofitClient.api.getTopOffers()
-    }
-    Pair(appsDeferred.await(), topOffersDeferred.await()) // wait for both
+    val appsDeferred      = async(Dispatchers.IO) { retryWithBackoff { api.getMyApplications(...) } }
+    val topOffersDeferred = async(Dispatchers.IO) { api.getTopOffers() }
+    Pair(appsDeferred.await(), topOffersDeferred.await())
 }
 ```
 
-Both coroutines start simultaneously. `coroutineScope` guarantees structured concurrency: if either fails, the other is cancelled. Total elapsed time is `max(t_apps, t_topOffers)` instead of `t_apps + t_topOffers`.
-
-### Advanced Level: `Flow + debounce + flatMapLatest` — Reactive Search (Nicolás Torres)
-
-Live search field in `MyApplicationsScreen` that filters applications in real time. The input is `_searchQuery` (a `StateFlow` updated from the UI on the main thread); the output is `_filteredApplications` observed by the UI.
-
-**Archivo:** `ui/applications/ApplicationsViewModel.kt`
+Network calls use `retryWithBackoff` for resilience against transient failures (1 s → 2 s → 4 s, 3 attempts):
 
 ```kotlin
-init {
-    viewModelScope.launch {
-        _searchQuery
-            .debounce(500)           // waits 500 ms of pause before filtering
-            .distinctUntilChanged()  // skips if query hasn't changed
-            .flatMapLatest { query ->   // cancels previous filter, launches new one
-                _uiState.map { state ->
-                    val apps = when (state) {
-                        is UiState.Success -> state.response.applications
-                        is UiState.SuccessOffline -> state.applications
-                        else -> emptyList()
-                    }
-                    if (query.isEmpty()) apps
-                    else apps.filter { app ->
-                        app.offer.title.contains(query, ignoreCase = true) ||
-                        app.career?.contains(query, ignoreCase = true) == true
-                    }
-                }
-            }
-            .collect { _filteredApplications.value = it }
-    }
-}
-```
-
-`flatMapLatest` cancels any in-progress filtering pass as soon as the user types another character, preventing stale or out-of-order results.
-
-### Parallel Coroutines — Calendar Sync (Isabella Lozano)
-
-When the student applies to an offer with the calendar toggle enabled, two coroutines run in parallel on `Dispatchers.IO`:
-
-- **Coroutine 1**: POST /applications to the FastAPI backend
-- **Coroutine 2**: Insert calendar event via Android CalendarContract
-
-```kotlin
-val backendJob = async(Dispatchers.IO) {
-    RetrofitClient.api.applyToOffer("Bearer $token", request)
-}
-val calendarJob = async(Dispatchers.IO) {
-    if (addToCalendar) CalendarSyncManager.addOfferToCalendar(...)
-    else false
-}
-backendJob.await()
-val calendarSuccess = calendarJob.await()
-```
-
-### Connectivity Monitoring — Flow-based (Nicolás Torres)
-
-**Archivo:** `ui/utils/ConnectivityMonitor.kt`
-
-```kotlin
-fun Context.observeConnectivity(): Flow<Boolean> = callbackFlow {
-    val manager = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-    val callback = object : ConnectivityManager.NetworkCallback() {
-        override fun onAvailable(network: Network) { trySend(true) }
-        override fun onLost(network: Network)      { trySend(false) }
-    }
-    val request = NetworkRequest.Builder()
-        .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-        .build()
-    manager.registerNetworkCallback(request, callback)
-    val caps = manager.getNetworkCapabilities(manager.activeNetwork)
-    trySend(caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true)
-    awaitClose { manager.unregisterNetworkCallback(callback) }
-}.distinctUntilChanged()
-```
-
-### Retry with Exponential Backoff (Nicolás Torres)
-
-**Archivo:** `ui/applications/ApplicationsViewModel.kt`
-
-```kotlin
-private suspend fun <T> retryWithBackoff(
-    times: Int = 3,
-    initialDelayMs: Long = 1000L,
-    block: suspend () -> T
-): T {
+private suspend fun <T> retryWithBackoff(times: Int = 3, initialDelayMs: Long = 1000L,
+                                          block: suspend () -> T): T {
     var lastException: Exception? = null
     repeat(times) { attempt ->
         try { return block() }
         catch (e: Exception) {
             lastException = e
-            if (attempt < times - 1) delay(initialDelayMs * (1L shl attempt)) // 1s, 2s, 4s
+            if (attempt < times - 1) delay(initialDelayMs * (1L shl attempt))
         }
     }
     throw lastException!!
 }
 ```
 
-### Network-First with Room Fallback (Nicolás Torres)
+### `Flow + debounce + flatMapLatest` — Reactive Search (Nicolás Torres)
+
+The search bar in `MyApplicationsScreen` uses a reactive pipeline so rapid keystrokes do not trigger redundant filter passes. `flatMapLatest` cancels any in-progress filtering as soon as the query changes.
 
 ```kotlin
-fun load(statusFilter: String? = null) {
-    viewModelScope.launch {
-        _uiState.value = UiState.Loading
-        try {
-            val (response, topOffersList) = coroutineScope {
-                val appsDeferred      = async(Dispatchers.IO) { retryWithBackoff { api.getMyApplications(...) } }
-                val topOffersDeferred = async(Dispatchers.IO) { api.getTopOffers() }
-                Pair(appsDeferred.await(), topOffersDeferred.await())
-            }
-            withContext(Dispatchers.IO) { dao.insertAll(response.applications.map { it.toEntity() }) }
-            _isOffline.value = false
-            _uiState.value = UiState.Success(response)
-        } catch (e: HttpException) {
-            if (e.code() == 401) _navigateToLogin.tryEmit(Unit)
-            else fallbackToLocal(statusFilter)
-        } catch (e: Exception) {
-            fallbackToLocal(statusFilter)
+_searchQuery
+    .debounce(500)
+    .distinctUntilChanged()
+    .flatMapLatest { query ->
+        _uiState.map { state ->
+            val apps = /* extract list from current state */
+            if (query.isEmpty()) apps
+            else apps.filter { it.offer.title.contains(query, ignoreCase = true) }
         }
     }
-}
-
-private suspend fun fallbackToLocal(statusFilter: String?) {
-    val cached = withContext(Dispatchers.IO) {
-        if (statusFilter != null) dao.getByStatus(statusFilter) else dao.getAll()
-    }
-    if (cached.isNotEmpty()) {
-        _isOffline.value = true
-        _uiState.value = UiState.SuccessOffline(cached.map { it.toDto() }, stats)
-    } else {
-        _uiState.value = UiState.Error("Sin conexión y sin datos guardados localmente")
-    }
-}
+    .collect { _filteredApplications.value = it }
 ```
 
-### StateFlow — Reactive UI (Nicolás Torres)
+### `async/await` Parallel — Calendar Sync (Isabella Lozano)
+
+When the student applies to an offer with the calendar toggle enabled, two coroutines run in parallel on `Dispatchers.IO`: one for the backend POST and one for the calendar insert.
 
 ```kotlin
-// ViewModel exposes state via StateFlow
-private val _state = MutableStateFlow(OfferDetailUiState())
-val state: StateFlow<OfferDetailUiState> = _state.asStateFlow()
-
-// Compose screen collects state reactively
-val state by detailViewModel.state.collectAsState()
+val backendJob  = async(Dispatchers.IO) { RetrofitClient.api.applyToOffer("Bearer $token", request) }
+val calendarJob = async(Dispatchers.IO) { if (addToCalendar) CalendarSyncManager.addOfferToCalendar(...) else false }
+backendJob.await()
+val calendarSuccess = calendarJob.await()
 ```
 
 ### Threading Model Summary
 
-| Pattern | Implementation | Purpose | Implemented By |
+| Pattern | Used In | Purpose | Implemented By |
 | --- | --- | --- | --- |
-| `withContext(Dispatchers.IO)` | All API calls in ProfileViewModel | Non-blocking I/O, main thread safety | Nicolás Torres |
-| `async/await` parallel | Applications + top-offers concurrent fetch | Reduces latency to max(t1, t2) | Nicolás Torres |
-| `Flow debounce + flatMapLatest` | Live search in MyApplicationsScreen | Cancel stale filter passes | Nicolás Torres |
-| `async/await` parallel | Calendar sync + backend apply | Non-blocking concurrent I/O | Isabella Lozano |
-| `viewModelScope.launch` | All ViewModel operations | Lifecycle-safe coroutine scope | Both |
-| `Dispatchers.IO` | Network calls, Room, SharedPreferences | Off-main-thread I/O | Both |
-| `StateFlow + collectAsState` | UI layer | Reactive, lifecycle-safe rendering | Nicolás Torres |
-| `callbackFlow` | Connectivity monitoring | Real-time network state as a Flow | Nicolás Torres |
-| Structured concurrency | Coroutines inside `viewModelScope` | Automatic cancellation on ViewModel clear | Both |
-| `retryWithBackoff` | API calls in ApplicationsViewModel | Resilient network calls | Nicolás Torres |
+| `withContext(Dispatchers.IO)` | ProfileViewModel | Non-blocking network + DataStore I/O | Nicolás Torres |
+| `async/await` parallel | ApplicationsViewModel | Concurrent applications + top-offers fetch | Nicolás Torres |
+| `retryWithBackoff` | ApplicationsViewModel | Resilient API calls with exponential delays | Nicolás Torres |
+| `Flow debounce + flatMapLatest` | MyApplicationsScreen search | Cancel stale filter passes on rapid input | Nicolás Torres |
+| `async/await` parallel | Calendar sync | Concurrent backend + calendar insert | Isabella Lozano |
+| `viewModelScope.launch` | All ViewModels | Lifecycle-safe coroutine scope | Both |
+| `Dispatchers.IO` | All network + storage calls | Off-main-thread I/O | Both |
+| `StateFlow + collectAsState` | UI layer | Reactive, lifecycle-safe rendering | Both |
 
 ---
 

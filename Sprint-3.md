@@ -452,6 +452,7 @@ fun markAsSynced(context: Context, offerId: String) {
 | Synced offer tracking | SharedPreferences (StringSet) | BQ12 indicator persistence | Isabella Lozano |
 | Auth token | SharedPreferences | JWT persistence for biometric re-auth | Isabella Lozano |
 | Room offer cache | Room GoatlyDatabase | Persistent offer caching across restarts | Isabella Lozano |
+| Auth token + biometric session | SharedPreferences (TokenManager) | JWT persistence for biometric re-auth; cleared on logout | Andrés Cárdenas |
 
 ---
 

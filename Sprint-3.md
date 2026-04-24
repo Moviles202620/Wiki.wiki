@@ -124,8 +124,8 @@ When applying to an offer, the student can toggle "Agregar al calendario" in the
 ### k. **[NEW S3]** In-Memory Offer Cache
 The OfferCache Singleton stores the last successful GET /offers response in memory with a 5-minute TTL. On subsequent loads within the TTL window, offers are served from memory without a network call. If the network fails and the TTL has expired, the last known cached list is served as a stale fallback. Only if the cache is completely empty does the app fall back to the MockOfferRepository.
 
-### l. **[NEW S3]** BQ12 — Calendar Adoption Indicator
-Answers the business question: "Which of the student's applied offers have been added to their calendar?" Displayed in OfferDetailScreen as a visual badge: green if the offer was successfully added to the calendar, yellow if sync is pending. State is persisted in SharedPreferences via CalendarSyncManager and loaded on every screen open.
+### l. **[NEW S3]** BQ12 — Average GPA of Applicants per Offer (Isabella Lozano)
+Answers the business question: "What is the average GPA of students who have applied to this offer?" Displayed in OfferDetailScreen as a COMPETENCIA card showing the average GPA (X.XX / 5.0) and total number of applicants. Data fetched from GET /analytics/gpa-by-offer via Retrofit, filtered by the current offer ID. The card only appears when the offer has at least one applicant with a recorded GPA.
 
 ### m. **[NEW S3]** BQ3 (Student) — Performance Breakdown Dashboard (Nicolás Torres)
 Answers the business question: "What is the student's average rating by evaluation dimension?" The `MyApplicationsScreen` shows a "MI DESEMPEÑO" card when completed-and-rated applications exist. It displays four average scores (overall, punctuality, quality, attitude) with color coding (green ≥ 4.5, yellow ≥ 3.5, red < 3.5). Computed entirely offline via a Room SQL query (`getRatingBreakdown`) that aggregates only completed applications with a non-null rating.
@@ -740,6 +740,15 @@ val backendJob  = async(Dispatchers.IO) { RetrofitClient.api.applyToOffer("Beare
 val calendarJob = async(Dispatchers.IO) { if (addToCalendar) CalendarSyncManager.addOfferToCalendar(...) else false }
 backendJob.await()
 val calendarSuccess = calendarJob.await()
+// Coroutine 3 — UI update on Main thread
+withContext(Dispatchers.Main) {
+    _state.value = _state.value.copy(
+        hasApplied = true,
+        isAddedToCalendar = addToCalendar && calendarSuccess,
+        isCalendarPending = addToCalendar && !calendarSuccess
+    )
+    onSuccess()
+}
 ```
 
 ### Threading Model Summary
@@ -754,6 +763,7 @@ val calendarSuccess = calendarJob.await()
 | `viewModelScope.launch` | All ViewModels | Lifecycle-safe coroutine scope | Both |
 | `Dispatchers.IO` | All network + storage calls | Off-main-thread I/O | Both |
 | `StateFlow + collectAsState` | UI layer | Reactive, lifecycle-safe rendering | Both |
+| `withContext(Dispatchers.Main)` | Calendar sync — UI update | State update on main thread after parallel IO coroutines | Isabella Lozano |
 
 ---
 

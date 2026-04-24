@@ -761,6 +761,8 @@ withContext(Dispatchers.Main) {
 | `Dispatchers.IO` | All network + storage calls | Off-main-thread I/O | Both |
 | `StateFlow + collectAsState` | UI layer | Reactive, lifecycle-safe rendering | Both |
 | `withContext(Dispatchers.Main)` | Calendar sync — UI update | State update on main thread after parallel IO coroutines | Isabella Lozano |
+| `async/await` parallel (3 coroutines) | ApplicationsViewModel | Concurrent apps + top-offers + avg-semester fetch | Andrés Cárdenas |
+| `restoreSession` on `Dispatchers.IO` | MainActivity / AuthViewModel | Non-blocking session restore after biometric auth | Andrés Cárdenas |
 
 ---
 

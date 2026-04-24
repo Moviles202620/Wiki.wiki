@@ -136,6 +136,12 @@ Offers fetched from GET /offers are persisted to a Room database (GoatlyDatabase
 ### o. **[NEW S3]** Offline Session Restore (Isabella Lozano)
 When the app is reopened without internet, TokenManager.getUserProfile() restores the user's profile from SharedPreferences instead of calling GET /users/me. This prevents the session from being cleared due to a network failure, allowing the student to continue using the app with cached data.
 
+### p. **[NEW S3]** Biometric Double Authentication (Andrés Cárdenas)
+Returning students are prompted with `BiometricPrompt` on app launch if a valid JWT is stored in `SharedPreferences`. On success, `restoreSession()` calls `GET /users/me` on `Dispatchers.IO` to restore the user account before navigating to the home screen — ensuring the UI always has a fully loaded user. If biometric auth is cancelled or the token is invalid, the token is cleared and the standard login screen is shown. On explicit logout, `TokenManager.clear()` removes the token so the next launch requires full email/password login.
+
+### q. **[NEW S3]** BQ13 — Average Applications per Semester (Andrés Cárdenas)
+Answers the business question: *"How many applications does each student submit on average per semester?"* Displayed in `MyApplicationsScreen` as a new "APLICACIONES POR SEMESTRE" card. Data is fetched via `GET /applications/bq/avg-per-semester` in a third parallel `async` coroutine inside `ApplicationsViewModel.load()`, running concurrently with the applications and top-offers fetches. Each row shows the semester number, number of students, and average applications per student.
+
 ---
 
 # Eventual Connectivity Strategies

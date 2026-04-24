@@ -130,13 +130,10 @@ Answers the business question: "What is the average GPA of students who have app
 ### m. **[NEW S3]** BQ3 (Student) — Performance Breakdown Dashboard (Nicolás Torres)
 Answers the business question: "What is the student's average rating by evaluation dimension?" The `MyApplicationsScreen` shows a "MI DESEMPEÑO" card when completed-and-rated applications exist. It displays four average scores (overall, punctuality, quality, attitude) with color coding (green ≥ 4.5, yellow ≥ 3.5, red < 3.5). Computed entirely offline via a Room SQL query (`getRatingBreakdown`) that aggregates only completed applications with a non-null rating.
 
-### n. **[NEW S3]** BQ12 — Average GPA of Applicants per Offer (Isabella Lozano)
-Answers the business question: "What is the average GPA of students who have applied to this offer?" Displayed in OfferDetailScreen as a COMPETENCIA card showing the average GPA (X.XX / 5.0) and total number of applicants. Data fetched from GET /analytics/gpa-by-offer via Retrofit, filtered by the current offer ID. The card only appears when the offer has at least one applicant with a recorded GPA.
-
-### o. **[NEW S3]** Room Database for Offer Caching (Isabella Lozano)
+### n. **[NEW S3]** Room Database for Offer Caching (Isabella Lozano)
 Offers fetched from GET /offers are persisted to a Room database (GoatlyDatabase) after every successful network call. If the network fails and the in-memory cache is expired or empty, the app serves the last known offer list from Room. This provides a two-level fallback: in-memory cache (5-min TTL) → Room database → MockOfferRepository.
 
-### p. **[NEW S3]** Offline Session Restore (Isabella Lozano)
+### o. **[NEW S3]** Offline Session Restore (Isabella Lozano)
 When the app is reopened without internet, TokenManager.getUserProfile() restores the user's profile from SharedPreferences instead of calling GET /users/me. This prevents the session from being cleared due to a network failure, allowing the student to continue using the app with cached data.
 
 ---

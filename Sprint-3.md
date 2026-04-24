@@ -16,6 +16,7 @@
 | **BQ11** | What is the most common rejection reason for applications per job offer? | Type 2 | Identifying recurring rejection patterns helps staff understand whether offers attract the right profiles. The system aggregates rejection reasons stored in application status change records, grouped by offer. | | Flutter |
 | **BQ12** | Which of the student's applied offers have been added to their calendar? | Type 2 | This question surfaces which offers a student has actively saved to their personal calendar, indicating higher engagement. Derived from local device state (CalendarSyncManager + SharedPreferences) and displayed in the OfferDetailScreen. | Isabella Lozano | Kotlin |
 | **BQ3** | What is the student's average rating broken down by evaluation dimension (overall, punctuality, quality, attitude)? | Type 2 | Allows the student to understand which performance dimension they excel at or need to improve. Computed locally from Room to ensure full offline functionality. | Nicolás Torres | Kotlin |
+| **BQ13** | How many applications does each student submit on average per semester? | Type 2 | This engagement metric helps the institution understand student behavior per academic stage. A very low average may indicate poor discoverability; a very high average may suggest students are applying indiscriminately. Computed via GROUP BY semester on the applications table. | Andrés Cárdenas | Kotlin |
 ---
 
 # Implemented Features

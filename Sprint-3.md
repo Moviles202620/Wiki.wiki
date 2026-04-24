@@ -130,6 +130,15 @@ Answers the business question: "Which of the student's applied offers have been 
 ### m. **[NEW S3]** BQ3 (Student) — Performance Breakdown Dashboard (Nicolás Torres)
 Answers the business question: "What is the student's average rating by evaluation dimension?" The `MyApplicationsScreen` shows a "MI DESEMPEÑO" card when completed-and-rated applications exist. It displays four average scores (overall, punctuality, quality, attitude) with color coding (green ≥ 4.5, yellow ≥ 3.5, red < 3.5). Computed entirely offline via a Room SQL query (`getRatingBreakdown`) that aggregates only completed applications with a non-null rating.
 
+### n. **[NEW S3]** BQ12 — Average GPA of Applicants per Offer (Isabella Lozano)
+Answers the business question: "What is the average GPA of students who have applied to this offer?" Displayed in OfferDetailScreen as a COMPETENCIA card showing the average GPA (X.XX / 5.0) and total number of applicants. Data fetched from GET /analytics/gpa-by-offer via Retrofit, filtered by the current offer ID. The card only appears when the offer has at least one applicant with a recorded GPA.
+
+### o. **[NEW S3]** Room Database for Offer Caching (Isabella Lozano)
+Offers fetched from GET /offers are persisted to a Room database (GoatlyDatabase) after every successful network call. If the network fails and the in-memory cache is expired or empty, the app serves the last known offer list from Room. This provides a two-level fallback: in-memory cache (5-min TTL) → Room database → MockOfferRepository.
+
+### p. **[NEW S3]** Offline Session Restore (Isabella Lozano)
+When the app is reopened without internet, TokenManager.getUserProfile() restores the user's profile from SharedPreferences instead of calling GET /users/me. This prevents the session from being cleared due to a network failure, allowing the student to continue using the app with cached data.
+
 ---
 
 # Eventual Connectivity Strategies
@@ -196,6 +205,7 @@ The Kotlin Student App is designed with an offline-aware architecture focused on
 | My Applications | Student opens applications screen offline | **Network-first with Room fallback**: The ViewModel fetches from the API (retrying up to 3 times with exponential backoff on timeout). On failure, it serves Room-cached data with an amber offline banner. If Room is also empty, a descriptive error is shown. Implemented by Nicolás Torres. |
 | Student Profile | Student opens profile screen offline | **DataStore fallback**: Profile data saved on the last successful load is served from DataStore. An offline banner is shown. Implemented by Nicolás Torres. |
 | Change Password | Student changes password offline | **Requires network**: PATCH /users/me/password requires connectivity. Implemented by Nicolás Torres. |
+| Session Restore (no network on reopen) | App reopened without internet after previous login | **Local profile fallback**: TokenManager.getUserProfile() reads the cached user profile from SharedPreferences. The session is restored without a network call. The student can browse cached offers normally. |
 
 ### Connectivity Scenarios
 
@@ -444,6 +454,7 @@ fun markAsSynced(context: Context, offerId: String) {
 | Calendar event queue | SharedPreferences (JSON) | Pending calendar inserts across restarts | Isabella Lozano |
 | Synced offer tracking | SharedPreferences (StringSet) | BQ12 indicator persistence | Isabella Lozano |
 | Auth token | SharedPreferences | JWT persistence for biometric re-auth | Isabella Lozano |
+| Room offer cache | Room GoatlyDatabase | Persistent offer caching across restarts | Isabella Lozano |
 
 ---
 

@@ -733,6 +733,34 @@ _searchQuery
 
 When the student applies to an offer with the calendar toggle enabled, two coroutines run in parallel on `Dispatchers.IO`: one for the backend POST and one for the calendar insert.
 
+### `async/await` Triple Parallel — BQ13 + Applications + Top Offers (Andrés Cárdenas)
+
+`ApplicationsViewModel.load()` was extended to fetch three endpoints concurrently. The third coroutine fetches the BQ13 analytics endpoint in parallel with the other two, so total elapsed time is `max(t_apps, t_topOffers, t_avgSemester)`.
+
+```kotlin
+val (response, topOffersList, avgSemesterList) = coroutineScope {
+    val appsDeferred         = async(Dispatchers.IO) { retryWithBackoff { api.getMyApplications(...) } }
+    val topOffersDeferred    = async(Dispatchers.IO) { api.getTopOffers() }
+    val avgSemesterDeferred  = async(Dispatchers.IO) { api.getAvgApplicationsPerSemester() }
+    Triple(appsDeferred.await(), topOffersDeferred.await(), avgSemesterDeferred.await())
+}
+```
+
+### `restoreSession` with `Dispatchers.IO` — Biometric Login (Andrés Cárdenas)
+
+After a successful biometric authentication, `restoreSession()` dispatches the `GET /users/me` call to `Dispatchers.IO` inside a `viewModelScope.launch`. The `showApp()` call is placed inside the `onDone` callback, guaranteeing the UI navigates to the shell only after the user object is fully loaded — eliminating the race condition where the home screen would render with a null user.
+
+```kotlin
+authViewModel.restoreSession {
+    if (authViewModel.user.value != null) {
+        profileViewModel.loadProfile()
+        showApp(startDestination = Routes.SHELL)
+    } else {
+        showApp(startDestination = Routes.LOGIN)
+    }
+}
+```
+
 ```kotlin
 val backendJob  = async(Dispatchers.IO) { RetrofitClient.api.applyToOffer("Bearer $token", request) }
 val calendarJob = async(Dispatchers.IO) { if (addToCalendar) CalendarSyncManager.addOfferToCalendar(...) else false }

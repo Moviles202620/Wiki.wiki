@@ -317,15 +317,20 @@ Future enqueuePendingOperation(PendingOperation op) async {
 }
 ```
 
-### Storage Summary
+## Storage Summary
 
-| Type | Technology | Purpose |
-| --- | --- | --- |
-| Offer & applicant cache | shared_preferences (JSON) | Offline browsing of existing data |
-| Analytics cache | shared_preferences (JSON) | Offline dashboard rendering |
-| Pending operations queue | shared_preferences (JSON) | Eventual write sync |
-| Auth tokens | flutter_secure_storage | Secure credential persistence for biometric re-auth |
-| User preferences | shared_preferences (JSON) | Dark mode, language across sessions |
+| Type | Technology | Purpose | Implemented By |
+|---|---|---|---|
+| JWT access + refresh token | flutter_secure_storage (Android Keystore) | Encrypted token persistence for biometric offline unlock; cleared on logout | Santiago Reyes |
+| Offers list cache | SharedPreferences (JSON) | Offline offer browsing across restarts; restored by AppState on cold start | Santiago Reyes |
+| Applications list cache | SharedPreferences (JSON) | Offline applications list across restarts; restored by AppState on cold start | Santiago Reyes |
+| Analytics payload cache (BQ7) | SharedPreferences (JSON + timestamp) | Cache-first load for time-to-first-application screen; survives app restarts | Santiago Reyes |
+| Pending operations queue | SharedPreferences (JSON array) | Offline write queue (POST/PATCH/PUT/DELETE); flushed by SyncService on reconnect | Santiago Reyes |
+| User profile preferences | Backend (GET/PUT /users/me) + Provider | Dark mode and language persisted server-side; synced to UI on login and profile update | David Hernandez |
+| Analytics payload cache (BQ3) | SharedPreferences (JSON + timestamp) | Cache-first load for acceptance rate dashboard; survives app restarts | David Hernandez |
+| Analytics payload cache (BQ2) | SharedPreferences (JSON + timestamp) | Cache-first load for GPA per offer dashboard; serves stale data when offline | Guillermo Hernández |
+| Analytics payload cache (Top Applicants) | SharedPreferences (JSON + timestamp) | Cache-first load for leaderboard screen; serves stale data when offline | Guillermo Hernández |
+| Analytics payload cache (BQ10) | SharedPreferences (JSON + timestamp) | Cache-first load for applications-per-semester screen; survives app restarts | Guillermo Hernández |
 
 ---
 

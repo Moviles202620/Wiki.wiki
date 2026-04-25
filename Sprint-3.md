@@ -71,17 +71,11 @@ Offers previously fetched are persisted locally using shared_preferences + JSON 
 ### p. **[NEW S3]** BQ7 — Time-to-First-Application Dashboard
 New analytics screen showing, per offer, the average number of days between publication and the first application received. Data served by GET /analytics/time-to-first-application.
 
-### q. **[NEW S3]** BQ8 — Career Conversion Rate Dashboard
-New analytics screen showing offer-to-application conversion rates by academic program. Data served by GET /analytics/career-conversion-rate.
-
 ### r. **[NEW S3]** BQ9 — High-GPA Applicant Percentage per Offer
 New analytics card integrated into the GPA dashboard showing the percentage of applicants with GPA ≥ 4.0 per offer. Data served by GET /analytics/high-gpa-percentage.
 
 ### s. **[NEW S3]** BQ10 — Applications per Student per Semester
 New analytics screen showing average application volume per student grouped by semester. Data served by GET /analytics/applications-per-student.
-
-### t. **[NEW S3]** BQ11 — Most Common Rejection Reason per Offer
-New analytics screen surfacing the most frequent rejection reason per offer. Computed from the backend rejection reason field.
 
 ---
 

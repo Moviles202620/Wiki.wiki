@@ -803,4 +803,4 @@ withContext(Dispatchers.Main) {
 
 # Ethics Video
 
-[[Link to the Ethics Video](https://claude.ai/chat/915c11e9-2c40-4291-b6ad-1ff4359d3a8c#)](#) 
+[Link to the Ethics Video](http)] 

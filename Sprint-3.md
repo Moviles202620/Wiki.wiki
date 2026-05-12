@@ -77,6 +77,13 @@ New analytics card integrated into the GPA dashboard showing the percentage of a
 ### s. **[NEW S3]** BQ10 — Applications per Student per Semester
 New analytics screen showing average application volume per student grouped by semester. Data served by GET /analytics/applications-per-student.
 
+### t. **[NEW S3]** LRU In-Memory Cache for Analytics (Guillermo Hernández)
+A `LinkedHashMap`-based LRU cache with capacity 10 sits as the fastest cache tier for all analytics screens. Analytics payloads served from RAM in microseconds on repeat visits within the same session.
+
+### u. **[NEW S3]** Search History with SQLite (Guillermo Hernández)
+Successful application searches are persisted to a local SQLite database via sqflite. When offline, the app serves the last cached result for the same query. A "Búsquedas recientes" section shows the last 10 queries on the search screen. Entries older than 7 days are pruned automatically on app start.
+
+
 ---
 
 ## Kotlin — Student App

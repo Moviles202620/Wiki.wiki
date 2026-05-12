@@ -555,6 +555,42 @@ Each analytics endpoint has its own cache key in shared_preferences. The cache i
 3. **Graceful degradation** — If both cache and network are unavailable, an empty-state screen with a retry button is shown.
 4. **Force refresh** — A pull-to-refresh gesture bypasses the cache and forces a direct server fetch.
 
+
+### In-Memory LRU Cache — Analytics (Guillermo Hernández)
+
+A `LinkedHashMap`-based LRU cache with a capacity of 10 entries sits as the fastest tier in the analytics cache stack. On every `loadAnalytics()` call, the LRU is checked first — if the key exists, the entry is moved to the most-recently-used position and returned immediately without any disk I/O.
+
+```dart
+class LruCache<K, V> {
+  final int capacity;
+  final _map = LinkedHashMap<K, V>();
+
+  V? get(K key) {
+    if (!_map.containsKey(key)) return null;
+    final value = _map.remove(key) as V;
+    _map[key] = value; // move to MRU position
+    return value;
+  }
+
+  void put(K key, V value) {
+    if (_map.containsKey(key)) _map.remove(key);
+    if (_map.length >= capacity) _map.remove(_map.keys.first); // evict LRU
+    _map[key] = value;
+  }
+}
+```
+
+**Full cache stack for analytics (Guillermo's screens):**
+
+| Layer | Technology | Latency | Persistence |
+|---|---|---|---|
+| 1 | LRU (LinkedHashMap, cap=10) | ~μs | Session only |
+| 2 | Hive Box | ~ms | Across restarts |
+| 3 | SharedPreferences | ~ms | Across restarts |
+| 4 | FastAPI backend | ~s | Source of truth |
+
+
+
 ---
 
 ## Kotlin — Student App

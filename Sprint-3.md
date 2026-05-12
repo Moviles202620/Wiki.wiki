@@ -324,6 +324,37 @@ Future enqueuePendingOperation(PendingOperation op) async {
 }
 ```
 
+### Tier 3: Hive (BD Llave/Valor)
+
+Used as a faster persistent alternative to SharedPreferences for analytics payloads. Hive stores data as binary key-value pairs on disk, with synchronous reads that avoid the async overhead of SharedPreferences.
+
+| Box | Content | Format |
+|---|---|---|
+| analytics_box | Analytics payload per BQ endpoint | Map (binary) |
+| analytics_ts_box | Timestamp per analytics endpoint | ISO 8601 string |
+
+**Read flow:** LRU (RAM) → Hive (disk, synchronous) → SharedPreferences → Network
+
+### Tier 4: sqflite — SQLite Relational Database
+
+Used to persist search history from the Application Search screen. Allows offline access to recent searches and their results across app restarts.
+
+**Table: search_history**
+
+| Column | Type | Description |
+|---|---|---|
+| id | INTEGER PK | Auto-incremented row ID |
+| query | TEXT | Search term entered by the user |
+| results | TEXT | JSON-encoded list of ApplicationSearchModel |
+| searched_at | TEXT | ISO 8601 timestamp of the search |
+
+**Operations:**
+- `saveSearch(query, resultsJson)` — INSERT on every successful backend search
+- `findCachedQuery(query)` — SELECT to serve cached results when offline
+- `getRecentSearches()` — SELECT last 10 searches for history UI
+- `pruneOld()` — DELETE entries older than 7 days on app start
+
+
 ## Storage Summary
 
 | Type | Technology | Purpose | Implemented By |

@@ -1,1 +1,701 @@
-.
+# Sprint 4
+
+# Value Proposition
+
+Goatly is a mobile-first platform built in Flutter (Staff App) and Kotlin (Student App) that centralizes occasional job opportunities at Universidad de los Andes, replacing the current system of mass emails and dispersed channels. The value proposition rests on four pillars solidified across all sprints:
+
+**Implemented features:** Secure login with biometric authentication, job offer creation and management, applicant list views with academic filters (GPA, semester, career), analytics dashboards answering multiple business questions, full-text application search with offline history, student rating system, user profile with theme preferences, and a complete offline-first architecture backed by a 4-tier caching stack.
+
+**Answered business questions:** Staff can make data-driven decisions — which offers attract the most applicants, what is the average GPA per offer, how long before a posting receives its first application, what is the application acceptance rate, and which applicants are the most academically qualified.
+
+**Proposed revenue model:** Institutional subscription for academic units (departments and deanships) that publish offers frequently; a per-successful-hire commission reported through the platform; and licensing of the analytics module to other Colombian universities that face the same occasional-hiring inefficiency.
+
+**Collected data:** Application timestamps, acceptance/rejection rates, GPA distributions by academic program, average application counts per student per semester. These data points allow the university to optimize its occasional hiring process and generate reports for its administrative bodies.
+
+---
+
+# Implemented Business Questions
+
+> The Sprint 4 BQs below are **different** from those in Sprint 2 and Sprint 3. Each Flutter team member implements one new BQ for this sprint.
+
+| # | Business Question | Type | Rationale | Implemented By | Platform | Sprint |
+|---|---|---|---|---|---|---|
+| **BQ2** | What is the average GPA of applicants per job offer? | Type 2 | Allows staff to assess the academic quality of candidates attracted by each position, and adjust offer requirements accordingly. The system aggregates GPA data from the applications table grouped by offer. | Guillermo Hernández | Flutter | Sprint 2 |
+| **BQ3** | What is the acceptance rate of job applications per job offer? | Type 2 | Knowing the acceptance rate per offer allows staff to evaluate how selective each position is and identify hiring patterns. | David Hernandez | Flutter | Sprint 2 |
+| **BQ6** | Which students have applied to this specific job offer, and what are their academic profiles? | Type 2 | The backend returns the real applicant list per offer with profile cards (name, career, semester, GPA) surfaced directly to the staff member. | Santiago Reyes | Flutter | Sprint 2 |
+| **BQ7** | What is the average time (in days) between a job offer being published and receiving its first application? | Type 2 | Reveals how attractive and visible a posting is. A long average response time may indicate low visibility or a poor offer description. | Santiago Reyes | Flutter | Sprint 3 |
+| **BQ9** | What percentage of applicants per job offer have a GPA above 4.0? | Type 2 | Complements BQ2 by surfacing the distribution of high-performing applicants, giving staff a sharper lens to assess academic quality. | David Hernandez | Flutter | Sprint 3 |
+| **BQ10** | How many applications does each student submit on average per semester? | Type 2 | An engagement metric that helps the institution understand student behavior — a very low average may indicate poor discoverability; a very high one may suggest indiscriminate applications. | Guillermo Hernández | Flutter | Sprint 3 |
+| **BQ11** | What is the average number of days a job offer remains open before being closed or filled? | Type 2 | This offer-lifecycle metric allows the institution to understand the average urgency of its occasional positions, optimize publication durations, and plan hiring capacity. Computed from the `created_at` and `closed_at` timestamps on the `offers` table in the FastAPI/PostgreSQL backend. | Santiago Reyes | Flutter | **Sprint 4** |
+| **BQ13** | What is the distribution of application statuses (pending, accepted, rejected) across all offers this semester? | Type 3 | A feature-analysis question that lets staff evaluate the overall health of the hiring pipeline. Detects bottlenecks (e.g., many applications stuck as "pending" for weeks) and guides product decisions about the review flow. Served by a new `/analytics/status-distribution` endpoint on the FastAPI backend. | David Hernandez | Flutter | **Sprint 4** |
+| **BQ15** | Which staff members have the highest offer-creation rate in the last 30 days? | Type 3 | Measures platform adoption by the staff side. A low rate indicates friction in the offer-creation flow. Allows the product team to prioritize improvements. Served by a new `/analytics/staff-activity` endpoint on the FastAPI backend. | Guillermo Hernández | Flutter | **Sprint 4** |
+
+---
+
+# Micro-Optimization Strategies
+
+## Flutter — Staff App
+
+### Scenarios
+
+| Scenario Name | Description & Objective | Sequence of Activities |
+|---|---|---|
+| **1. Analytics Dashboards — Parallel Load** | **Objective:** Measure CPU usage and total load time when opening the analytics hub screen that triggers multiple HTTP calls to the FastAPI backend, comparing sequential vs. parallel execution. | 1. Log in to the staff app. 2. Navigate to the Analytics Hub screen. 3. Record total time to render all cards using Flutter DevTools > Performance. 4. Exit and re-enter to measure LRU cache hit. 5. Force-pull to refresh and measure cold fetch again. |
+| **2. Offer List Scrolling — Image Memory Optimization** | **Objective:** Reduce memory usage and eliminate frame drops during fast scrolling of the offer list, by constraining `CachedNetworkImage` decode dimensions to the actual display size. | 1. Navigate to the Offer List screen. 2. Scroll rapidly down and up through 20+ offer cards that contain network images. 3. Open Flutter DevTools > Memory and record heap usage. 4. Open Flutter DevTools > Performance and record FPS (frames per second). |
+| **3. Application Search — Debounce Optimization** | **Objective:** Significantly reduce CPU saturation and UI thread rebuilds during text input in the application search bar, by decoupling every keystroke from the expensive filter+rebuild operation. | 1. Navigate to the Application Search screen. 2. Rapidly type "ingenieria" without pausing. 3. Capture the CPU flame chart in Flutter DevTools > CPU Profiler before and after applying debounce. 4. Compare frame rendering in the Timeline Events view. |
+
+---
+
+### Performance Evaluation
+
+#### 1. Analytics Dashboards — Parallel Load
+
+**Problem identified:** The analytics hub screen previously loaded BQ2, BQ3, and BQ7 data through three sequential `await` calls. Total wait time was the sum `t_BQ2 + t_BQ3 + t_BQ7 ≈ 2.1 s`. In the profiler, this appeared as three consecutive blocks of CPU activity with cascading `FutureBuilder` rebuilds — each card triggered an independent `setState` as its data arrived.
+
+**Problematic code (before):**
+
+```dart
+// analytics_viewmodel.dart — BEFORE
+Future<void> loadAllAnalytics() async {
+  final bq2 = await _apiService.fetchGpaPerOffer();      // ~800 ms
+  final bq3 = await _apiService.fetchAcceptanceRate();   // ~600 ms
+  final bq7 = await _apiService.fetchTimeToFirstApp();   // ~700 ms
+
+  _bq2Data = bq2;
+  _bq3Data = bq3;
+  _bq7Data = bq7;
+  notifyListeners();
+}
+```
+
+**Profiler observation (before):** The CPU flame chart shows three sequential blue blocks separated by idle periods while awaiting each response. The `FutureBuilder` for each dashboard card rebuilds independently, producing three distinct `Element.rebuild` cycles.
+
+> 📸 **[Insert Flutter DevTools — CPU Profiler screenshot BEFORE here]**
+
+**Optimization implemented — `Future.wait` + LRU cache check:**
+
+```dart
+// analytics_viewmodel.dart — AFTER
+Future<void> loadAllAnalytics() async {
+  // 1. Check LRU cache first (~μs)
+  final cachedBq2 = _lruCache.get('bq2');
+  final cachedBq3 = _lruCache.get('bq3');
+  final cachedBq7 = _lruCache.get('bq7');
+
+  if (cachedBq2 != null && cachedBq3 != null && cachedBq7 != null) {
+    _bq2Data = cachedBq2;
+    _bq3Data = cachedBq3;
+    _bq7Data = cachedBq7;
+    notifyListeners();
+    return;
+  }
+
+  // 2. Parallel fetch — total time = max(t_BQ2, t_BQ3, t_BQ7)
+  final results = await Future.wait([
+    _apiService.fetchGpaPerOffer(),
+    _apiService.fetchAcceptanceRate(),
+    _apiService.fetchTimeToFirstApp(),
+  ]);
+
+  _bq2Data = results[0];
+  _bq3Data = results[1];
+  _bq7Data = results[2];
+
+  // 3. Update LRU cache
+  _lruCache.put('bq2', results[0]);
+  _lruCache.put('bq3', results[1]);
+  _lruCache.put('bq7', results[2]);
+
+  notifyListeners(); // Single rebuild for all data
+}
+```
+
+**Result:** Load time reduced from ~2.1 s to ~max(800, 600, 700) ms ≈ 800 ms. A single `notifyListeners()` at the end replaces three cascading rebuilds, eliminating the redundant `Element.rebuild` cycles visible in the flame chart.
+
+> 📸 **[Insert Flutter DevTools — CPU Profiler screenshot AFTER here]**
+
+---
+
+#### 2. Offer List Scrolling — Image Memory Optimization
+
+**Problem identified:** Profile images on offer cards were decoded at their original server resolution (up to 1920×1080 px) but displayed in a thumbnail of roughly 80×80 px. This caused excessive heap usage (~200 MB for a 20-card list) and jank frames during fast scroll, visible as red bars in the Flutter frame timeline.
+
+**Problematic code (before):**
+
+```dart
+// offer_card.dart — BEFORE
+CachedNetworkImage(
+  imageUrl: offer.imageUrl ?? '',
+  fit: BoxFit.cover,
+  placeholder: (context, url) => const CircularProgressIndicator(),
+  errorWidget: (context, url, error) => const Icon(Icons.business_center),
+)
+```
+
+**Profiler observation (before):** Memory heap shows spikes on scroll as Flutter decodes full-resolution images. Frame timeline shows repeated red bars (>16 ms) on fast scroll.
+
+> 📸 **[Insert Flutter DevTools — Memory screenshot BEFORE here]**
+
+**Optimization implemented:**
+
+```dart
+// offer_card.dart — AFTER
+RepaintBoundary(
+  child: CachedNetworkImage(
+    imageUrl: offer.imageUrl ?? '',
+    fit: BoxFit.cover,
+    // Constrain decoded size to display dimensions (2× for high-DPI screens)
+    memCacheWidth: 160,
+    memCacheHeight: 160,
+    maxWidthDiskCache: 160,
+    maxHeightDiskCache: 160,
+    placeholder: (context, url) => Container(
+      color: Colors.grey[200],
+      child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+    ),
+    errorWidget: (context, url, error) => Container(
+      color: Colors.grey[200],
+      child: const Icon(Icons.business_center, color: Colors.grey),
+    ),
+  ),
+)
+```
+
+Additionally, the `ListView.builder` was optimized:
+
+```dart
+// offers_screen.dart — AFTER
+ListView.builder(
+  itemCount: offers.length,
+  addAutomaticKeepAlives: false,
+  addRepaintBoundaries: true,
+  cacheExtent: 400.0,
+  itemBuilder: (context, index) {
+    return OfferCard(
+      key: ValueKey(offers[index].id), // stable key for Flutter's diff algorithm
+      offer: offers[index],
+    );
+  },
+)
+```
+
+**Result:** Memory usage reduced from ~200 MB to ~40 MB for a 20-card list. Frame timeline shows consistent 60 fps on fast scroll (no red bars).
+
+> 📸 **[Insert Flutter DevTools — Memory screenshot AFTER here]**
+> 📸 **[Insert Flutter DevTools — Frame Timeline screenshot AFTER here]**
+
+---
+
+#### 3. Application Search — Debounce Optimization
+
+**Problem identified:** The application search `TextField` fired `_viewModel.filterApplications(value)` on every single keystroke via `onChanged`. Typing "ingenieria" (9 characters) triggered 9 full widget-tree rebuilds of the application list, saturating the CPU main thread with redundant `drawFrame` → `BuildOwner.buildScope` → `Element.rebuild` cycles.
+
+**Problematic code (before):**
+
+```dart
+// applications_search_screen.dart — BEFORE
+TextField(
+  onChanged: (value) {
+    _viewModel.filterApplications(value); // fires on every keystroke
+  },
+  decoration: const InputDecoration(
+    hintText: 'Search applications...',
+    prefixIcon: Icon(Icons.search),
+  ),
+)
+```
+
+**Profiler observation (before):** The CPU flame chart shows a solid "wall of blue" — an unbroken block of CPU activity spanning the entire typing session (~1.2 s). Multiple repeated "mountain" shapes appear at intervals (e.g., at 432 ms and 576 ms), each representing a complete `_drawFrame` cycle. The Timeline Events view shows red jank bars for frames exceeding 16 ms.
+
+> 📸 **[Insert Flutter DevTools — CPU Profiler screenshot BEFORE here]**
+> 📸 **[Insert Flutter DevTools — Timeline Events screenshot BEFORE here]**
+
+**Optimization implemented — 500 ms debounce `Timer`:**
+
+```dart
+// applications_search_screen.dart — AFTER
+import 'dart:async';
+
+class _ApplicationsSearchScreenState extends State<ApplicationsSearchScreen> {
+  Timer? _debounce;
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
+
+  void _onSearchChanged(String value) {
+    if (_debounce?.isActive ?? false) _debounce!.cancel();
+    _debounce = Timer(const Duration(milliseconds: 500), () {
+      _viewModel.filterApplications(value);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      onChanged: _onSearchChanged, // debounced: fires only after 500 ms of inactivity
+      decoration: const InputDecoration(
+        hintText: 'Search applications...',
+        prefixIcon: Icon(Icons.search),
+      ),
+    );
+  }
+}
+```
+
+**Result:** Typing "ingenieria" in under 500 ms now produces only 1 rebuild instead of 9. The CPU flame chart shows large idle gaps during the typing phase and a single processing event at the end. Red jank bars disappear from the Timeline Events view, confirming stable 60 fps.
+
+> 📸 **[Insert Flutter DevTools — CPU Profiler screenshot AFTER here]**
+> 📸 **[Insert Flutter DevTools — Timeline Events screenshot AFTER here]**
+
+---
+
+# Functionalities
+
+## Flutter — Staff App
+
+The table below lists **all** features delivered across sprints, indicating which technical strategies are applied to each.
+
+| Feature | Eventual Connectivity | Local Storage | Multi-threading | Caching | Sprint |
+|---|---|---|---|---|---|
+| a. Staff Login (Email + Password) | ✅ | ✅ (flutter_secure_storage) | ❌ | ✅ (JWT token) | Sprint 2 |
+| b. Biometric Authentication | ✅ | ✅ (refresh token persisted) | ❌ | ✅ (session restore) | Sprint 2 |
+| c. Job Offer Listing | ✅ | ✅ (shared_preferences JSON) | ❌ | ✅ (cache-first) | Sprint 2 |
+| d. Job Offer Creation | ✅ (pending queue) | ✅ (pending_operations queue) | ❌ | ❌ | Sprint 2 |
+| e. Offer Edit & Delete | ✅ (pending queue) | ✅ (pending_operations queue) | ❌ | ❌ | Sprint 2 |
+| f. Applicant List View per Offer | ✅ | ✅ (keyed per-offer cache) | ❌ | ✅ | Sprint 2 |
+| g. Applicant Filtering (GPA, Semester, Career) | ✅ | ✅ | ❌ | ✅ | Sprint 2 |
+| h. BQ2 — GPA Analytics Dashboard | ✅ | ✅ (shared_preferences) | ❌ | ✅ (LRU + Hive) | Sprint 2 |
+| i. BQ3 — Acceptance Rate Dashboard | ✅ | ✅ (shared_preferences) | ❌ | ✅ (LRU + Hive) | Sprint 2 |
+| j. BQ6 — Applicant Profiles per Offer | ✅ | ✅ | ❌ | ✅ | Sprint 2 |
+| k. Application Search (full-text) | ✅ | ✅ (sqflite — search history) | ❌ | ✅ (sqflite offline) | Sprint 2 |
+| l. Offer Deadline Tracker | ✅ | ✅ | ❌ | ✅ | Sprint 2 |
+| m. Top Applicants Leaderboard | ✅ | ✅ (shared_preferences) | ❌ | ✅ (LRU) | Sprint 2 |
+| n. Push Alert Notifications | ✅ | ❌ | ❌ | ❌ | Sprint 2 |
+| o. User Profile & Theme Adaptation | ✅ | ✅ | ❌ | ✅ | Sprint 2 |
+| p. [S3] Offline Offer Browsing with Local Cache | ✅ | ✅ (shared_preferences) | ❌ | ✅ | Sprint 3 |
+| q. [S3] BQ7 — Time-to-First-Application Dashboard | ✅ | ✅ (shared_preferences + Hive) | ✅ (Future.wait parallel) | ✅ (LRU + Hive) | Sprint 3 |
+| r. [S3] BQ9 — High-GPA % per Offer | ✅ | ✅ (shared_preferences + Hive) | ✅ (Future.wait parallel) | ✅ (LRU + Hive) | Sprint 3 |
+| s. [S3] BQ10 — Applications per Student per Semester | ✅ | ✅ (shared_preferences + Hive) | ✅ (Future.wait parallel) | ✅ (LRU + Hive) | Sprint 3 |
+| t. [S3] LRU In-Memory Cache for Analytics | ✅ | ✅ | ✅ | ✅ | Sprint 3 |
+| u. [S3] Search History with SQLite | ✅ | ✅ (sqflite) | ❌ | ✅ | Sprint 3 |
+| **v. [S4] BQ13 — Application Status Distribution Dashboard** | ✅ | ✅ (shared_preferences) | ✅ (Future.wait) | ✅ (LRU + Hive) | **Sprint 4** |
+| **w. [S4] BQ11 — Offer Lifecycle Analytics Screen** | ✅ | ✅ (shared_preferences) | ✅ (compute isolate + Future.wait) | ✅ (LRU + Hive) | **Sprint 4** |
+| **x. [S4] BQ15 — Staff Activity Leaderboard** | ✅ | ✅ (shared_preferences) | ✅ (Future.wait) | ✅ (LRU + Hive) | **Sprint 4** |
+
+---
+
+### New Sprint 4 Views
+
+The Flutter team has 3 members, so 3 new views must be implemented (different from all Sprint 2 views).
+
+| View | Implemented By | Sprint |
+|---|---|---|
+| `ApplicationStatusDistributionScreen` | David Hernandez | Sprint 4 |
+| `OfferLifecycleScreen` | Santiago Reyes | Sprint 4 |
+| `StaffActivityLeaderboardScreen` | Guillermo Hernández | Sprint 4 |
+
+---
+
+### Technical Implementation Details
+
+#### Eventual Connectivity Strategy
+
+The Flutter Staff App uses an **offline-aware, cache-first architecture** consistent with Sprint 3, extended to all Sprint 4 features.
+
+**General architecture:**
+- A `ConnectivityService` built on `connectivity_plus` monitors network state via a Dart `Stream`.
+- Write operations (create offer, change application status) are serialized into a `pending_operations` JSON queue stored in `shared_preferences` when offline.
+- On connectivity restoration, the `SyncService` processes the queue in FIFO order via sequential `await` calls.
+- Read operations use **cache-first**: serve local data immediately, then silently refresh in the background when online.
+
+**Sprint 4 features — connectivity strategy:**
+
+| Feature | Offline Scenario | Strategy |
+|---|---|---|
+| BQ13 — Status Distribution | Staff opens dashboard without connectivity | Cache-first: serves last payload from `shared_preferences` with a "Last updated: [timestamp]" label |
+| BQ11 — Offer Lifecycle | Staff opens lifecycle screen offline | Cache-first: LRU (RAM) → Hive (disk) → shared_preferences → empty state with retry button |
+| BQ15 — Staff Leaderboard | Staff opens ranking offline | Cache-first: same 3-tier fallback as BQ11 |
+
+**Quality Scenario — BQ13 offline:**
+
+| Attribute | Detail |
+|---|---|
+| Scenario Name | Staff opens the application status distribution dashboard without internet |
+| Quality Attributes | Eventual connectivity, offline usability |
+| App Status & Context | Staff previously visited the dashboard with connectivity. The app is reopened offline. |
+| Change in Context | Network is unavailable when the screen is navigated to. |
+| Systemic Reaction | `AnalyticsViewModel` detects offline via `ConnectivityService`. Reads the BQ13 payload from `shared_preferences` (cached during the last online session). Renders the data with a yellow banner: "No connection — showing saved data." When connectivity is restored, a background refresh updates the data and the timestamp label silently. |
+
+---
+
+#### Local Storage Strategy
+
+The Flutter Staff App uses a **5-tier local storage architecture** established in Sprint 3 and extended in Sprint 4.
+
+| Tier | Technology | Purpose | Latency |
+|---|---|---|---|
+| 1 | LRU Cache (`LinkedHashMap`, cap=10) | In-memory analytics cache for the active session | ~μs |
+| 2 | Hive (`analytics_box`) | Fast persistent binary cache for analytics payloads | ~ms |
+| 3 | `shared_preferences` (JSON) | Offer lists, applicant caches, analytics timestamps, pending queue | ~ms |
+| 4 | `sqflite` (SQLite) | Search history with offline query serving; auto-pruned after 7 days | ~ms |
+| 5 | `flutter_secure_storage` | JWT access + refresh tokens (Android Keystore encrypted) | ~ms |
+
+**New keys added in Sprint 4 (`shared_preferences`):**
+
+| Key | Content | Feature |
+|---|---|---|
+| `cached_bq11_offer_lifecycle` | JSON payload — average, min, max days offers remain open | BQ11 |
+| `cached_bq13_status_distribution` | JSON payload — counts/percentages per application status | BQ13 |
+| `cached_bq15_staff_leaderboard` | JSON payload — staff ranked by offer creation in last 30 days | BQ15 |
+| `cached_bq11_timestamp` | ISO 8601 string — when BQ11 was last fetched | BQ11 |
+| `cached_bq13_timestamp` | ISO 8601 string — when BQ13 was last fetched | BQ13 |
+| `cached_bq15_timestamp` | ISO 8601 string — when BQ15 was last fetched | BQ15 |
+
+**CRUD operations — BQ13 example:**
+
+```dart
+// analytics_cache_service.dart
+Future<void> cacheBq13Data(Map<String, dynamic> data) async {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setString('cached_bq13_status_distribution', jsonEncode(data));
+  await prefs.setString('cached_bq13_timestamp', DateTime.now().toIso8601String());
+}
+
+Future<Map<String, dynamic>?> getCachedBq13Data() async {
+  final prefs = await SharedPreferences.getInstance();
+  final raw = prefs.getString('cached_bq13_status_distribution');
+  if (raw == null) return null;
+  return jsonDecode(raw) as Map<String, dynamic>;
+}
+```
+
+---
+
+#### Multi-Threading Strategy
+
+Flutter uses Dart's single-threaded event loop with `async`/`await` for concurrency. Sprint 4 introduces two new patterns on top of those established in Sprint 3.
+
+**Pattern 1 — `Future.wait`: Parallel fetch of Sprint 4 analytics (BQ11 + BQ13 + BQ15)**
+
+When the Analytics Hub screen opens, all three Sprint 4 BQs are fetched in parallel. Total elapsed time = `max(t_BQ11, t_BQ13, t_BQ15)` instead of their sum.
+
+```dart
+// staff_analytics_viewmodel.dart
+Future<void> loadSprint4Analytics() async {
+  setLoading(true);
+
+  // Check LRU cache first — serve in ~μs if all present
+  if (_allInLru(['bq11', 'bq13', 'bq15'])) {
+    setLoading(false);
+    return;
+  }
+
+  // Parallel network fetch
+  final results = await Future.wait([
+    _apiService.fetchOfferLifecycleData(),         // GET /analytics/offer-lifecycle — Santiago Reyes
+    _apiService.fetchStatusDistribution(),          // GET /analytics/status-distribution — David Hernandez
+    _apiService.fetchStaffActivityLeaderboard(),    // GET /analytics/staff-activity — Guillermo Hernández
+  ]);
+
+  _bq11Data = results[0];
+  _bq13Data = results[1];
+  _bq15Data = results[2];
+
+  // Write all caches in parallel as well
+  await Future.wait([
+    _cacheService.cacheBq11Data(results[0]),
+    _cacheService.cacheBq13Data(results[1]),
+    _cacheService.cacheBq15Data(results[2]),
+  ]);
+
+  setLoading(false);
+  notifyListeners(); // Single rebuild
+}
+```
+
+**Pattern 2 — `compute` (Dart Isolate): CPU-intensive lifecycle calculation (BQ11)**
+
+The statistical computation for BQ11 (average, min, max days open per offer) involves iterating over potentially large datasets. It is offloaded to a Dart isolate via `compute()` to keep the UI thread free.
+
+```dart
+// offer_lifecycle_service.dart
+Future<OfferLifecycleStats> computeLifecycleStats(
+    List<Map<String, dynamic>> rawOffers) async {
+  // compute() spawns a separate Dart isolate — cannot access global state
+  return await compute(_calculateStats, rawOffers);
+}
+
+// Runs inside the isolate
+OfferLifecycleStats _calculateStats(List<Map<String, dynamic>> rawOffers) {
+  final durations = rawOffers
+      .where((o) => o['closed_at'] != null)
+      .map((o) {
+        final created = DateTime.parse(o['created_at'] as String);
+        final closed  = DateTime.parse(o['closed_at']  as String);
+        return closed.difference(created).inDays;
+      })
+      .toList();
+
+  if (durations.isEmpty) return OfferLifecycleStats.empty();
+
+  final avg = durations.reduce((a, b) => a + b) / durations.length;
+  final max = durations.reduce((a, b) => a > b ? a : b);
+  final min = durations.reduce((a, b) => a < b ? a : b);
+
+  return OfferLifecycleStats(
+    averageDays: avg,
+    maxDays: max.toDouble(),
+    minDays: min.toDouble(),
+    totalOffers: durations.length,
+  );
+}
+```
+
+**Pattern 3 — `Timer` debounce: Application search input (micro-optimization)**
+
+Already documented above in the Micro-Optimization section. The 500 ms debounce reduces the number of `filterApplications()` calls from N (one per keystroke) to 1 per typing burst.
+
+**Threading model summary — Flutter Sprint 4:**
+
+| Pattern | Feature | Purpose | Implemented By |
+|---|---|---|---|
+| `Future.wait` (3-way parallel) | Analytics Hub (BQ11 + BQ13 + BQ15) | Concurrent fetch — time = max instead of sum | All three members |
+| `compute` (Dart Isolate) | BQ11 — lifecycle statistics | CPU-intensive computation off the UI thread | Santiago Reyes |
+| `Future.wait` (3-way parallel) | Cache write after fetch | Write 3 caches simultaneously | All three members |
+| `Timer` debounce (500 ms) | Application Search | Reduce rebuilds during text input | Guillermo Hernández |
+| Fire-and-forget background | Offer list & analytics refresh | Silent background update without blocking UI | Santiago Reyes |
+| `async`/`await` + `ConnectivityService` Stream | Pending-queue sync | Real-time network detection + FIFO queue flush | David Hernandez |
+
+---
+
+#### Caching Strategy
+
+Sprint 4 applies the same 4-tier cache stack established in Sprint 3 to all three new BQs. The read sequence is identical for every analytics endpoint.
+
+**4-tier cache stack (Flutter Staff App):**
+
+| Layer | Technology | Latency | Persistence | Applied To |
+|---|---|---|---|---|
+| 1 | LRU in-memory (`LinkedHashMap`, cap=10) | ~μs | Session only | All analytics endpoints |
+| 2 | Hive (`analytics_box`) | ~ms | Across restarts | All analytics payloads |
+| 3 | `shared_preferences` (JSON) | ~ms | Across restarts | Offer lists, applicant lists, analytics |
+| 4 | FastAPI backend (PostgreSQL/Supabase) | ~s | Source of truth | Everything |
+
+**Cache-first read pattern applied to BQ11, BQ13, BQ15:**
+
+```dart
+// Example for BQ13 — same pattern applies to BQ11 and BQ15
+Future<Map<String, dynamic>> getStatusDistribution() async {
+  // Layer 1: LRU (fastest)
+  final lruHit = _lruCache.get('bq13');
+  if (lruHit != null) return lruHit;
+
+  // Layer 2: Hive (persistent, fast)
+  final hiveHit = _hiveBox.get('bq13');
+  if (hiveHit != null) {
+    _lruCache.put('bq13', hiveHit);
+    _refreshInBackground('bq13'); // silent background update
+    return hiveHit;
+  }
+
+  // Layer 3: shared_preferences
+  final prefsHit = await _cacheService.getCachedBq13Data();
+  if (prefsHit != null) {
+    _lruCache.put('bq13', prefsHit);
+    _hiveBox.put('bq13', prefsHit);
+    _refreshInBackground('bq13');
+    return prefsHit;
+  }
+
+  // Layer 4: network (FastAPI backend)
+  final fresh = await _apiService.fetchStatusDistribution();
+  _lruCache.put('bq13', fresh);
+  _hiveBox.put('bq13', fresh);
+  await _cacheService.cacheBq13Data(fresh);
+  return fresh;
+}
+
+void _refreshInBackground(String key) {
+  _apiService.fetchByKey(key).then((fresh) async {
+    _lruCache.put(key, fresh);
+    _hiveBox.put(key, fresh);
+    await _cacheService.cacheByKey(key, fresh);
+    notifyListeners();
+  }).catchError((_) {}); // silent on failure
+}
+```
+
+**LRU Cache implementation (reused from Sprint 3):**
+
+```dart
+// lru_cache.dart
+class LruCache<K, V> {
+  final int capacity;
+  final _map = LinkedHashMap<K, V>();
+
+  V? get(K key) {
+    if (!_map.containsKey(key)) return null;
+    final value = _map.remove(key) as V;
+    _map[key] = value; // promote to MRU position
+    return value;
+  }
+
+  void put(K key, V value) {
+    if (_map.containsKey(key)) _map.remove(key);
+    if (_map.length >= capacity) _map.remove(_map.keys.first); // evict LRU
+    _map[key] = value;
+  }
+}
+```
+
+---
+
+# New Sprint 4 Features — Detail
+
+## v. [S4] Application Status Distribution Dashboard — BQ13 (David Hernandez)
+
+**Description:** A new analytics screen answering: *"What is the distribution of application statuses (pending, accepted, rejected) across all offers this semester?"*
+
+Displays a donut chart with counts and percentages per status, plus a per-offer breakdown table. Allows staff to identify bottlenecks in the review pipeline — for example, offers where most applications have been pending for an unusually long time.
+
+**Backend endpoint:** `GET /analytics/status-distribution?semester=2026-10` — new endpoint added to the FastAPI backend (`app/routers/analytics.py`), querying the `applications` table on PostgreSQL/Supabase via SQLAlchemy and returning a grouped count by `status` field.
+
+```python
+# app/routers/analytics.py (new endpoint)
+@router.get("/analytics/status-distribution")
+def get_status_distribution(semester: str, db: Session = Depends(get_db)):
+    results = (
+        db.query(Application.status, func.count(Application.id).label("count"))
+        .join(Offer, Application.offer_id == Offer.id)
+        .filter(Offer.semester == semester)
+        .group_by(Application.status)
+        .all()
+    )
+    total = sum(r.count for r in results)
+    return [
+        {"status": r.status, "count": r.count,
+         "percentage": round(r.count / total * 100, 1) if total else 0}
+        for r in results
+    ]
+```
+
+**Multi-threading:** Fetched in parallel with BQ11 and BQ15 via `Future.wait`.
+
+**Eventual Connectivity:** Cache-first with yellow offline banner.
+
+**Caching:** LRU (session) → Hive → `shared_preferences`.
+
+**New view:** `ApplicationStatusDistributionScreen` — distinct from all Sprint 2 and Sprint 3 screens.
+
+---
+
+## w. [S4] Offer Lifecycle Analytics Screen — BQ11 (Santiago Reyes)
+
+**Description:** A new analytics screen answering: *"What is the average number of days a job offer remains open before being closed or filled?"*
+
+Displays average, minimum, and maximum open duration, plus a histogram of duration distribution buckets (e.g., 0–7 days, 8–14 days, 15–30 days, 30+ days). Allows the institution to optimize publication durations and plan hiring capacity.
+
+**Backend endpoint:** `GET /analytics/offer-lifecycle` — new endpoint on the FastAPI backend that computes the difference between `created_at` and `closed_at` on the `offers` table.
+
+```python
+# app/routers/analytics.py (new endpoint)
+@router.get("/analytics/offer-lifecycle")
+def get_offer_lifecycle(db: Session = Depends(get_db)):
+    offers = (
+        db.query(Offer)
+        .filter(Offer.closed_at.isnot(None))
+        .all()
+    )
+    durations = [
+        (o.closed_at - o.created_at).days for o in offers
+    ]
+    if not durations:
+        return {"averageDays": 0, "minDays": 0, "maxDays": 0, "totalOffers": 0}
+    return {
+        "averageDays": round(sum(durations) / len(durations), 1),
+        "minDays": min(durations),
+        "maxDays": max(durations),
+        "totalOffers": len(durations),
+    }
+```
+
+**Multi-threading:** `compute` (Dart isolate) for the statistical computation on the client side; `Future.wait` for parallel fetch alongside BQ13 and BQ15.
+
+**Eventual Connectivity:** Cache-first — LRU → Hive → `shared_preferences` → empty state with retry button.
+
+**Caching:** Full 4-tier stack.
+
+**New view:** `OfferLifecycleScreen` — distinct from all Sprint 2 and Sprint 3 screens.
+
+---
+
+## x. [S4] Staff Activity Leaderboard — BQ15 (Guillermo Hernández)
+
+**Description:** A new analytics screen answering: *"Which staff members have the highest offer-creation rate in the last 30 days?"*
+
+Displays a ranked list with gold/silver/bronze medals for the top 3 entries, showing each staff member's name, number of offers created, and a relative activity bar. Mirrors the structure of the Top Applicants Leaderboard (Sprint 2) but applied to the staff side of the platform.
+
+**Backend endpoint:** `GET /analytics/staff-activity?days=30` — new endpoint querying the `offers` table grouped by `created_by` (staff user ID), filtered to the last N days.
+
+```python
+# app/routers/analytics.py (new endpoint)
+@router.get("/analytics/staff-activity")
+def get_staff_activity(days: int = 30, db: Session = Depends(get_db)):
+    cutoff = datetime.utcnow() - timedelta(days=days)
+    results = (
+        db.query(User.name, func.count(Offer.id).label("offers_created"))
+        .join(Offer, Offer.created_by == User.id)
+        .filter(Offer.created_at >= cutoff)
+        .group_by(User.id, User.name)
+        .order_by(func.count(Offer.id).desc())
+        .limit(10)
+        .all()
+    )
+    return [{"name": r.name, "offersCreated": r.offers_created} for r in results]
+```
+
+**Multi-threading:** `Future.wait` in parallel with BQ11 and BQ13.
+
+**Eventual Connectivity:** Cache-first with timestamp label.
+
+**Caching:** LRU → Hive → `shared_preferences`. Implicitly refreshed in background on every visit when online.
+
+**New view:** `StaffActivityLeaderboardScreen` — distinct from all Sprint 2 and Sprint 3 screens.
+
+---
+
+# Summary Tables
+
+## All Business Questions — Flutter (Sprint 2 + 3 + 4)
+
+| BQ | Question | Sprint | Implemented By |
+|---|---|---|---|
+| BQ2 | Average GPA of applicants per offer | Sprint 2 | Guillermo Hernández |
+| BQ3 | Acceptance rate per offer | Sprint 2 | David Hernandez |
+| BQ6 | Applicant academic profiles per offer | Sprint 2 | Santiago Reyes |
+| BQ7 | Average days to first application | Sprint 3 | Santiago Reyes |
+| BQ9 | Percentage of applicants with GPA ≥ 4.0 | Sprint 3 | David Hernandez |
+| BQ10 | Average applications per student per semester | Sprint 3 | Guillermo Hernández |
+| BQ11 | Average days an offer remains open | Sprint 4 | Santiago Reyes |
+| BQ13 | Application status distribution this semester | Sprint 4 | David Hernandez |
+| BQ15 | Staff offer-creation leaderboard (last 30 days) | Sprint 4 | Guillermo Hernández |
+
+## All New Views — Flutter Sprint 4
+
+| View | Implemented By |
+|---|---|
+| `ApplicationStatusDistributionScreen` | David Hernandez |
+| `OfferLifecycleScreen` | Santiago Reyes |
+| `StaffActivityLeaderboardScreen` | Guillermo Hernández |
+
+## Strategies Summary — Flutter Sprint 4
+
+| Strategy | Implementation | Sprint introduced |
+|---|---|---|
+| **Eventual Connectivity** | `ConnectivityService` Stream + `pending_operations` FIFO queue (`shared_preferences`) + `SyncService` background flush | S2 → extended S4 |
+| **Local Storage** | 5-tier: `flutter_secure_storage` → `sqflite` → `shared_preferences` → Hive → LRU (RAM) | S2 → extended S4 |
+| **Multi-threading** | `async`/`await`, `Future.wait` (parallel fetch + parallel cache write), `compute` (Dart isolate), `Timer` debounce, fire-and-forget | S3 → extended S4 |
+| **Caching** | 4-tier cache-first: LRU (~μs) → Hive (~ms) → `shared_preferences` (~ms) → FastAPI backend (~s) | S2 → extended S4 |

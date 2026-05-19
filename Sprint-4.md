@@ -1,3 +1,5 @@
+# Sprint 4
+
 # Value Proposition
 
 Goatly is a mobile-first platform built in Flutter (Staff App) and Kotlin (Student App) that centralizes occasional job opportunities at Universidad de los Andes, replacing the current system of mass emails and dispersed channels. The value proposition rests on four pillars solidified across all sprints:
@@ -14,7 +16,7 @@ Goatly is a mobile-first platform built in Flutter (Staff App) and Kotlin (Stude
 
 # Implemented Business Questions
 
-> The Sprint 4 BQs below are **different** from those in Sprint 2 and Sprint 3. Each Flutter team member implements one new BQ for this sprint.
+> The Sprint 4 BQs below are **different** from those in Sprint 2 and Sprint 3. Each team member implements one new BQ for this sprint.
 
 | # | Business Question | Type | Rationale | Implemented By | Platform | Sprint |
 |---|---|---|---|---|---|---|
@@ -27,6 +29,15 @@ Goatly is a mobile-first platform built in Flutter (Staff App) and Kotlin (Stude
 | **BQ11** | What is the average number of days a job offer remains open before being closed or filled? | Type 2 | This offer-lifecycle metric allows the institution to understand the average urgency of its occasional positions, optimize publication durations, and plan hiring capacity. Computed from the `created_at` and `closed_at` timestamps on the `offers` table in the FastAPI/PostgreSQL backend. | Santiago Reyes | Flutter | **Sprint 4** |
 | **BQ13** | What is the distribution of application statuses (pending, accepted, rejected) across all offers this semester? | Type 3 | A feature-analysis question that lets staff evaluate the overall health of the hiring pipeline. Detects bottlenecks (e.g., many applications stuck as "pending" for weeks) and guides product decisions about the review flow. Served by a new `/analytics/status-distribution` endpoint on the FastAPI backend. | David Hernandez | Flutter | **Sprint 4** |
 | **BQ15** | Which staff members have the highest offer-creation rate in the last 30 days? | Type 3 | Measures platform adoption by the staff side. A low rate indicates friction in the offer-creation flow. Allows the product team to prioritize improvements. Served by a new `/analytics/staff-activity` endpoint on the FastAPI backend. | Guillermo Hernández | Flutter | **Sprint 4** |
+| | | | | | Kotlin | Sprint 2 |
+| | | | | | Kotlin | Sprint 2 |
+| | | | | | Kotlin | Sprint 2 |
+| | | | | | Kotlin | Sprint 3 |
+| | | | | | Kotlin | Sprint 3 |
+| | | | | | Kotlin | Sprint 3 |
+| | | | | | Kotlin | **Sprint 4** |
+| | | | | | Kotlin | **Sprint 4** |
+| | | | | | Kotlin | **Sprint 4** |
 
 ---
 
@@ -142,7 +153,6 @@ RepaintBoundary(
   child: CachedNetworkImage(
     imageUrl: offer.imageUrl ?? '',
     fit: BoxFit.cover,
-    // Constrain decoded size to display dimensions (2× for high-DPI screens)
     memCacheWidth: 160,
     memCacheHeight: 160,
     maxWidthDiskCache: 160,
@@ -170,7 +180,7 @@ ListView.builder(
   cacheExtent: 400.0,
   itemBuilder: (context, index) {
     return OfferCard(
-      key: ValueKey(offers[index].id), // stable key for Flutter's diff algorithm
+      key: ValueKey(offers[index].id),
       offer: offers[index],
     );
   },
@@ -233,7 +243,7 @@ class _ApplicationsSearchScreenState extends State<ApplicationsSearchScreen> {
   @override
   Widget build(BuildContext context) {
     return TextField(
-      onChanged: _onSearchChanged, // debounced: fires only after 500 ms of inactivity
+      onChanged: _onSearchChanged,
       decoration: const InputDecoration(
         hintText: 'Search applications...',
         prefixIcon: Icon(Icons.search),
@@ -247,6 +257,104 @@ class _ApplicationsSearchScreenState extends State<ApplicationsSearchScreen> {
 
 > 📸 **[Insert Flutter DevTools — CPU Profiler screenshot AFTER here]**
 > 📸 **[Insert Flutter DevTools — Timeline Events screenshot AFTER here]**
+
+---
+
+## Kotlin — Student App
+
+### Scenarios
+
+| Scenario Name | Description & Objective | Sequence of Activities |
+|---|---|---|
+| **1. [Scenario name]** | **Objective:** | 1. 2. 3. |
+| **2. [Scenario name]** | **Objective:** | 1. 2. 3. |
+| **3. [Scenario name]** | **Objective:** | 1. 2. 3. |
+
+---
+
+### Performance Evaluation
+
+#### 1. [Scenario name]
+
+**Problem identified:**
+
+**Problematic code (before):**
+
+```kotlin
+// [file name] — BEFORE
+
+```
+
+**Profiler observation (before):**
+
+> 📸 **[Insert Android Studio Profiler screenshot BEFORE here]**
+
+**Optimization implemented:**
+
+```kotlin
+// [file name] — AFTER
+
+```
+
+**Result:**
+
+> 📸 **[Insert Android Studio Profiler screenshot AFTER here]**
+
+---
+
+#### 2. [Scenario name]
+
+**Problem identified:**
+
+**Problematic code (before):**
+
+```kotlin
+// [file name] — BEFORE
+
+```
+
+**Profiler observation (before):**
+
+> 📸 **[Insert Android Studio Profiler screenshot BEFORE here]**
+
+**Optimization implemented:**
+
+```kotlin
+// [file name] — AFTER
+
+```
+
+**Result:**
+
+> 📸 **[Insert Android Studio Profiler screenshot AFTER here]**
+
+---
+
+#### 3. [Scenario name]
+
+**Problem identified:**
+
+**Problematic code (before):**
+
+```kotlin
+// [file name] — BEFORE
+
+```
+
+**Profiler observation (before):**
+
+> 📸 **[Insert Android Studio Profiler screenshot BEFORE here]**
+
+**Optimization implemented:**
+
+```kotlin
+// [file name] — AFTER
+
+```
+
+**Result:**
+
+> 📸 **[Insert Android Studio Profiler screenshot AFTER here]**
 
 ---
 
@@ -378,31 +486,26 @@ Flutter uses Dart's single-threaded event loop with `async`/`await` for concurre
 
 **Pattern 1 — `Future.wait`: Parallel fetch of Sprint 4 analytics (BQ11 + BQ13 + BQ15)**
 
-When the Analytics Hub screen opens, all three Sprint 4 BQs are fetched in parallel. Total elapsed time = `max(t_BQ11, t_BQ13, t_BQ15)` instead of their sum.
-
 ```dart
 // staff_analytics_viewmodel.dart
 Future<void> loadSprint4Analytics() async {
   setLoading(true);
 
-  // Check LRU cache first — serve in ~μs if all present
   if (_allInLru(['bq11', 'bq13', 'bq15'])) {
     setLoading(false);
     return;
   }
 
-  // Parallel network fetch
   final results = await Future.wait([
-    _apiService.fetchOfferLifecycleData(),         // GET /analytics/offer-lifecycle — Santiago Reyes
-    _apiService.fetchStatusDistribution(),          // GET /analytics/status-distribution — David Hernandez
-    _apiService.fetchStaffActivityLeaderboard(),    // GET /analytics/staff-activity — Guillermo Hernández
+    _apiService.fetchOfferLifecycleData(),
+    _apiService.fetchStatusDistribution(),
+    _apiService.fetchStaffActivityLeaderboard(),
   ]);
 
   _bq11Data = results[0];
   _bq13Data = results[1];
   _bq15Data = results[2];
 
-  // Write all caches in parallel as well
   await Future.wait([
     _cacheService.cacheBq11Data(results[0]),
     _cacheService.cacheBq13Data(results[1]),
@@ -410,23 +513,19 @@ Future<void> loadSprint4Analytics() async {
   ]);
 
   setLoading(false);
-  notifyListeners(); // Single rebuild
+  notifyListeners();
 }
 ```
 
 **Pattern 2 — `compute` (Dart Isolate): CPU-intensive lifecycle calculation (BQ11)**
 
-The statistical computation for BQ11 (average, min, max days open per offer) involves iterating over potentially large datasets. It is offloaded to a Dart isolate via `compute()` to keep the UI thread free.
-
 ```dart
 // offer_lifecycle_service.dart
 Future<OfferLifecycleStats> computeLifecycleStats(
     List<Map<String, dynamic>> rawOffers) async {
-  // compute() spawns a separate Dart isolate — cannot access global state
   return await compute(_calculateStats, rawOffers);
 }
 
-// Runs inside the isolate
 OfferLifecycleStats _calculateStats(List<Map<String, dynamic>> rawOffers) {
   final durations = rawOffers
       .where((o) => o['closed_at'] != null)
@@ -471,7 +570,7 @@ Already documented above in the Micro-Optimization section. The 500 ms debounce 
 
 #### Caching Strategy
 
-Sprint 4 applies the same 4-tier cache stack established in Sprint 3 to all three new BQs. The read sequence is identical for every analytics endpoint.
+Sprint 4 applies the same 4-tier cache stack established in Sprint 3 to all three new BQs.
 
 **4-tier cache stack (Flutter Staff App):**
 
@@ -487,19 +586,16 @@ Sprint 4 applies the same 4-tier cache stack established in Sprint 3 to all thre
 ```dart
 // Example for BQ13 — same pattern applies to BQ11 and BQ15
 Future<Map<String, dynamic>> getStatusDistribution() async {
-  // Layer 1: LRU (fastest)
   final lruHit = _lruCache.get('bq13');
   if (lruHit != null) return lruHit;
 
-  // Layer 2: Hive (persistent, fast)
   final hiveHit = _hiveBox.get('bq13');
   if (hiveHit != null) {
     _lruCache.put('bq13', hiveHit);
-    _refreshInBackground('bq13'); // silent background update
+    _refreshInBackground('bq13');
     return hiveHit;
   }
 
-  // Layer 3: shared_preferences
   final prefsHit = await _cacheService.getCachedBq13Data();
   if (prefsHit != null) {
     _lruCache.put('bq13', prefsHit);
@@ -508,7 +604,6 @@ Future<Map<String, dynamic>> getStatusDistribution() async {
     return prefsHit;
   }
 
-  // Layer 4: network (FastAPI backend)
   final fresh = await _apiService.fetchStatusDistribution();
   _lruCache.put('bq13', fresh);
   _hiveBox.put('bq13', fresh);
@@ -522,7 +617,7 @@ void _refreshInBackground(String key) {
     _hiveBox.put(key, fresh);
     await _cacheService.cacheByKey(key, fresh);
     notifyListeners();
-  }).catchError((_) {}); // silent on failure
+  }).catchError((_) {});
 }
 ```
 
@@ -537,13 +632,13 @@ class LruCache<K, V> {
   V? get(K key) {
     if (!_map.containsKey(key)) return null;
     final value = _map.remove(key) as V;
-    _map[key] = value; // promote to MRU position
+    _map[key] = value;
     return value;
   }
 
   void put(K key, V value) {
     if (_map.containsKey(key)) _map.remove(key);
-    if (_map.length >= capacity) _map.remove(_map.keys.first); // evict LRU
+    if (_map.length >= capacity) _map.remove(_map.keys.first);
     _map[key] = value;
   }
 }
@@ -551,18 +646,244 @@ class LruCache<K, V> {
 
 ---
 
+## Kotlin — Student App
+
+### Scenarios
+
+| Scenario Name | Description & Objective | Sequence of Activities |
+|---|---|---|
+| **1. [Scenario name]** | **Objective:** | 1. 2. 3. |
+| **2. [Scenario name]** | **Objective:** | 1. 2. 3. |
+| **3. [Scenario name]** | **Objective:** | 1. 2. 3. |
+
+---
+
+### Performance Evaluation
+
+#### 1. [Scenario name]
+
+**Problem identified:**
+
+**Problematic code (before):**
+
+```kotlin
+// [file name] — BEFORE
+
+```
+
+**Profiler observation (before):**
+
+> 📸 **[Insert Android Studio Profiler screenshot BEFORE here]**
+
+**Optimization implemented:**
+
+```kotlin
+// [file name] — AFTER
+
+```
+
+**Result:**
+
+> 📸 **[Insert Android Studio Profiler screenshot AFTER here]**
+
+---
+
+#### 2. [Scenario name]
+
+**Problem identified:**
+
+**Problematic code (before):**
+
+```kotlin
+// [file name] — BEFORE
+
+```
+
+**Profiler observation (before):**
+
+> 📸 **[Insert Android Studio Profiler screenshot BEFORE here]**
+
+**Optimization implemented:**
+
+```kotlin
+// [file name] — AFTER
+
+```
+
+**Result:**
+
+> 📸 **[Insert Android Studio Profiler screenshot AFTER here]**
+
+---
+
+#### 3. [Scenario name]
+
+**Problem identified:**
+
+**Problematic code (before):**
+
+```kotlin
+// [file name] — BEFORE
+
+```
+
+**Profiler observation (before):**
+
+> 📸 **[Insert Android Studio Profiler screenshot BEFORE here]**
+
+**Optimization implemented:**
+
+```kotlin
+// [file name] — AFTER
+
+```
+
+**Result:**
+
+> 📸 **[Insert Android Studio Profiler screenshot AFTER here]**
+
+---
+
+# Functionalities
+
+## Kotlin — Student App
+
+The table below lists **all** features delivered across sprints, indicating which technical strategies are applied to each.
+
+| Feature | Eventual Connectivity | Local Storage | Multi-threading | Caching | Sprint |
+|---|---|---|---|---|---|
+| | | | | | Sprint 2 |
+| | | | | | Sprint 2 |
+| | | | | | Sprint 2 |
+| | | | | | Sprint 3 |
+| | | | | | Sprint 3 |
+| | | | | | Sprint 3 |
+| **[S4]** | | | | | **Sprint 4** |
+| **[S4]** | | | | | **Sprint 4** |
+| **[S4]** | | | | | **Sprint 4** |
+
+---
+
+### New Sprint 4 Views
+
+| View | Implemented By | Sprint |
+|---|---|---|
+| | | Sprint 4 |
+| | | Sprint 4 |
+| | | Sprint 4 |
+
+---
+
+### Technical Implementation Details
+
+#### Eventual Connectivity Strategy
+
+**General architecture:**
+
+**Sprint 4 features — connectivity strategy:**
+
+| Feature | Offline Scenario | Strategy |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+
+**Quality Scenario:**
+
+| Attribute | Detail |
+|---|---|
+| Scenario Name | |
+| Quality Attributes | |
+| App Status & Context | |
+| Change in Context | |
+| Systemic Reaction | |
+
+---
+
+#### Local Storage Strategy
+
+| Tier | Technology | Purpose | Latency |
+|---|---|---|---|
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+
+**New keys / tables added in Sprint 4:**
+
+| Key / Table | Content | Feature |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+
+**CRUD operations — example:**
+
+```kotlin
+// [file name]
+
+```
+
+---
+
+#### Multi-Threading Strategy
+
+**Pattern 1 — [name]:**
+
+```kotlin
+// [file name]
+
+```
+
+**Pattern 2 — [name]:**
+
+```kotlin
+// [file name]
+
+```
+
+**Threading model summary — Kotlin Sprint 4:**
+
+| Pattern | Feature | Purpose | Implemented By |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |
+
+---
+
+#### Caching Strategy
+
+**Cache stack (Kotlin Student App):**
+
+| Layer | Technology | Latency | Persistence | Applied To |
+|---|---|---|---|---|
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+
+**Cache-first read pattern:**
+
+```kotlin
+// [file name]
+
+```
+
+---
+
 # New Sprint 4 Features — Detail
 
-## v. [S4] Application Status Distribution Dashboard — BQ13 (David Hernandez)
+## Flutter — Staff App
+
+### v. [S4] Application Status Distribution Dashboard — BQ13 (David Hernandez)
 
 **Description:** A new analytics screen answering: *"What is the distribution of application statuses (pending, accepted, rejected) across all offers this semester?"*
 
 Displays a donut chart with counts and percentages per status, plus a per-offer breakdown table. Allows staff to identify bottlenecks in the review pipeline — for example, offers where most applications have been pending for an unusually long time.
 
-**Backend endpoint:** `GET /analytics/status-distribution?semester=2026-10` — new endpoint added to the FastAPI backend (`app/routers/analytics.py`), querying the `applications` table on PostgreSQL/Supabase via SQLAlchemy and returning a grouped count by `status` field.
+**Backend endpoint:** `GET /analytics/status-distribution?semester=2026-10`
 
 ```python
-# app/routers/analytics.py (new endpoint)
+# app/routers/analytics.py
 @router.get("/analytics/status-distribution")
 def get_status_distribution(semester: str, db: Session = Depends(get_db)):
     results = (
@@ -590,16 +911,16 @@ def get_status_distribution(semester: str, db: Session = Depends(get_db)):
 
 ---
 
-## w. [S4] Offer Lifecycle Analytics Screen — BQ11 (Santiago Reyes)
+### w. [S4] Offer Lifecycle Analytics Screen — BQ11 (Santiago Reyes)
 
 **Description:** A new analytics screen answering: *"What is the average number of days a job offer remains open before being closed or filled?"*
 
-Displays average, minimum, and maximum open duration, plus a histogram of duration distribution buckets (e.g., 0–7 days, 8–14 days, 15–30 days, 30+ days). Allows the institution to optimize publication durations and plan hiring capacity.
+Displays average, minimum, and maximum open duration, plus a histogram of duration distribution buckets (0–7 days, 8–14 days, 15–30 days, 30+ days). Allows the institution to optimize publication durations and plan hiring capacity.
 
-**Backend endpoint:** `GET /analytics/offer-lifecycle` — new endpoint on the FastAPI backend that computes the difference between `created_at` and `closed_at` on the `offers` table.
+**Backend endpoint:** `GET /analytics/offer-lifecycle`
 
 ```python
-# app/routers/analytics.py (new endpoint)
+# app/routers/analytics.py
 @router.get("/analytics/offer-lifecycle")
 def get_offer_lifecycle(db: Session = Depends(get_db)):
     offers = (
@@ -607,9 +928,7 @@ def get_offer_lifecycle(db: Session = Depends(get_db)):
         .filter(Offer.closed_at.isnot(None))
         .all()
     )
-    durations = [
-        (o.closed_at - o.created_at).days for o in offers
-    ]
+    durations = [(o.closed_at - o.created_at).days for o in offers]
     if not durations:
         return {"averageDays": 0, "minDays": 0, "maxDays": 0, "totalOffers": 0}
     return {
@@ -630,16 +949,16 @@ def get_offer_lifecycle(db: Session = Depends(get_db)):
 
 ---
 
-## x. [S4] Staff Activity Leaderboard — BQ15 (Guillermo Hernández)
+### x. [S4] Staff Activity Leaderboard — BQ15 (Guillermo Hernández)
 
 **Description:** A new analytics screen answering: *"Which staff members have the highest offer-creation rate in the last 30 days?"*
 
 Displays a ranked list with gold/silver/bronze medals for the top 3 entries, showing each staff member's name, number of offers created, and a relative activity bar. Mirrors the structure of the Top Applicants Leaderboard (Sprint 2) but applied to the staff side of the platform.
 
-**Backend endpoint:** `GET /analytics/staff-activity?days=30` — new endpoint querying the `offers` table grouped by `created_by` (staff user ID), filtered to the last N days.
+**Backend endpoint:** `GET /analytics/staff-activity?days=30`
 
 ```python
-# app/routers/analytics.py (new endpoint)
+# app/routers/analytics.py
 @router.get("/analytics/staff-activity")
 def get_staff_activity(days: int = 30, db: Session = Depends(get_db)):
     cutoff = datetime.utcnow() - timedelta(days=days)
@@ -659,9 +978,74 @@ def get_staff_activity(days: int = 30, db: Session = Depends(get_db)):
 
 **Eventual Connectivity:** Cache-first with timestamp label.
 
-**Caching:** LRU → Hive → `shared_preferences`. Implicitly refreshed in background on every visit when online.
+**Caching:** LRU → Hive → `shared_preferences`.
 
 **New view:** `StaffActivityLeaderboardScreen` — distinct from all Sprint 2 and Sprint 3 screens.
+
+---
+
+## Kotlin — Student App
+
+### [S4] [Feature name] — [BQ number] ([Assigned member])
+
+**Description:**
+
+**Backend endpoint:** `GET /[endpoint]`
+
+```python
+# app/routers/analytics.py (new endpoint)
+
+```
+
+**Multi-threading:**
+
+**Eventual Connectivity:**
+
+**Caching:**
+
+**New view:** `[ScreenName]`
+
+---
+
+### [S4] [Feature name] — [BQ number] ([Assigned member])
+
+**Description:**
+
+**Backend endpoint:** `GET /[endpoint]`
+
+```python
+# app/routers/analytics.py (new endpoint)
+
+```
+
+**Multi-threading:**
+
+**Eventual Connectivity:**
+
+**Caching:**
+
+**New view:** `[ScreenName]`
+
+---
+
+### [S4] [Feature name] — [BQ number] ([Assigned member])
+
+**Description:**
+
+**Backend endpoint:** `GET /[endpoint]`
+
+```python
+# app/routers/analytics.py (new endpoint)
+
+```
+
+**Multi-threading:**
+
+**Eventual Connectivity:**
+
+**Caching:**
+
+**New view:** `[ScreenName]`
 
 ---
 
@@ -681,6 +1065,20 @@ def get_staff_activity(days: int = 30, db: Session = Depends(get_db)):
 | BQ13 | Application status distribution this semester | Sprint 4 | David Hernandez |
 | BQ15 | Staff offer-creation leaderboard (last 30 days) | Sprint 4 | Guillermo Hernández |
 
+## All Business Questions — Kotlin (Sprint 2 + 3 + 4)
+
+| BQ | Question | Sprint | Implemented By |
+|---|---|---|---|
+| | | Sprint 2 | |
+| | | Sprint 2 | |
+| | | Sprint 2 | |
+| | | Sprint 3 | |
+| | | Sprint 3 | |
+| | | Sprint 3 | |
+| | | Sprint 4 | |
+| | | Sprint 4 | |
+| | | Sprint 4 | |
+
 ## All New Views — Flutter Sprint 4
 
 | View | Implemented By |
@@ -688,6 +1086,14 @@ def get_staff_activity(days: int = 30, db: Session = Depends(get_db)):
 | `ApplicationStatusDistributionScreen` | David Hernandez |
 | `OfferLifecycleScreen` | Santiago Reyes |
 | `StaffActivityLeaderboardScreen` | Guillermo Hernández |
+
+## All New Views — Kotlin Sprint 4
+
+| View | Implemented By |
+|---|---|
+| | |
+| | |
+| | |
 
 ## Strategies Summary — Flutter Sprint 4
 
@@ -697,3 +1103,12 @@ def get_staff_activity(days: int = 30, db: Session = Depends(get_db)):
 | **Local Storage** | 5-tier: `flutter_secure_storage` → `sqflite` → `shared_preferences` → Hive → LRU (RAM) | S2 → extended S4 |
 | **Multi-threading** | `async`/`await`, `Future.wait` (parallel fetch + parallel cache write), `compute` (Dart isolate), `Timer` debounce, fire-and-forget | S3 → extended S4 |
 | **Caching** | 4-tier cache-first: LRU (~μs) → Hive (~ms) → `shared_preferences` (~ms) → FastAPI backend (~s) | S2 → extended S4 |
+
+## Strategies Summary — Kotlin Sprint 4
+
+| Strategy | Implementation | Sprint introduced |
+|---|---|---|
+| **Eventual Connectivity** | | |
+| **Local Storage** | | |
+| **Multi-threading** | | |
+| **Caching** | | |

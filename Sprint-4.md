@@ -35,6 +35,9 @@ Goatly is a mobile-first platform built in Flutter (Staff App) and Kotlin (Stude
 | | | | | | Kotlin | Sprint 3 |
 | | | | | | Kotlin | Sprint 3 |
 | | | | | | Kotlin | Sprint 3 |
+| **BQ12** | What is the average GPA of students who have applied to this offer? | Type 2 | Allows the student to assess the academic competitiveness of a specific job offer before applying. Fetched from GET /analytics/gpa-by-offer and displayed in OfferDetailScreen. | Isabella Lozano | Kotlin | Sprint 3 |
+| **BQ13** | What is the student's average rating broken down by evaluation dimension (overall, punctuality, quality, attitude)? | Type 2 | Allows students to understand performance strengths and areas for improvement. Computed entirely offline via Room SQL aggregation on completed and rated applications. | Nicolás Torres | Kotlin | Sprint 3 |
+| **BQ14** | How many applications does each student submit on average per semester? | Type 2 | An engagement metric showing student behavior per academic stage. Fetched via GET /applications/bq/avg-per-semester in parallel with other data loads. | Andrés Cárdenas | Kotlin | Sprint 3 |
 | **BQ4** | What are my earnings broken down by category, and how am I progressing towards my savings goal? | Type 2 | Allows students to analyze their earnings by job category and track savings goals for financial planning. Data aggregated from applications table grouped by offer category and stored in DataStore. | Nicolás Torres | Kotlin | **Sprint 4** |
 | | | | | | Kotlin | **Sprint 4** |
 | | | | | | Kotlin | **Sprint 4** |
@@ -769,14 +772,25 @@ The table below lists **all** features delivered across sprints, indicating whic
 
 | Feature | Eventual Connectivity | Local Storage | Multi-threading | Caching | Sprint |
 |---|---|---|---|---|---|
-| a. [S2] Student Login (Email + Password) | | | | | Sprint 2 |
-| b. [S2] Biometric Authentication | | | | | Sprint 2 |
-| c. [S2] Job Offer Listing | | | | | Sprint 2 |
-| d. [S3] Job Applications History | | | | | Sprint 3 |
-| e. [S3] Application Filters (Status, Salary) | | | | | Sprint 3 |
-| f. [S3] Offline Application Browsing | | | | | Sprint 3 |
-| **g. [S4] Occasional Job Analytics Dashboard (BQ4)** | ✅ | ✅ (Room + DataStore) | ✅ (async/await + Dispatchers.IO) | ✅ (5-min TTL + Room) | **Sprint 4** |
-| **h. [S4] Job Calendar with Timeline & Conflict Detection** | ✅ | ✅ (Room) | ✅ (async/await + Dispatchers.IO) | ✅ (5-min TTL + Room) | **Sprint 4** |
+| a. Student Login (Email + Password) | ✅ | ✅ (SharedPreferences JWT) | ❌ | ✅ | Sprint 2 |
+| b. Student Registration with Career Dropdown | ✅ | ✅ (SharedPreferences) | ❌ | ❌ | Sprint 2 |
+| c. Job Offer Listing with Dynamic Filters | ✅ | ✅ (in-memory OfferCache) | ❌ | ✅ (5-min TTL) | Sprint 2 |
+| d. Offer Detail with Map & GPS Tracking | ✅ | ✅ | ❌ | ✅ | Sprint 2 |
+| e. Apply to Offer with Form Dialog | ✅ | ✅ | ✅ (async/await calendar sync) | ❌ | Sprint 2 |
+| f. Biometric Authentication | ✅ | ✅ (JWT in SharedPreferences) | ❌ | ✅ | Sprint 2 |
+| g. [S3] My Applications — Offline History | ✅ | ✅ (Room + DataStore) | ✅ (async/await parallel) | ✅ (in-memory LRU) | Sprint 3 |
+| h. [S3] Student Profile & Edit Profile | ✅ | ✅ (DataStore) | ✅ (withContext Dispatchers.IO) | ✅ | Sprint 3 |
+| i. [S3] Password Strength Indicator | ❌ | ❌ | ❌ | ❌ | Sprint 3 |
+| j. [S3] Calendar Sync with Queue | ✅ | ✅ (SharedPreferences queue) | ✅ (async/await parallel) | ❌ | Sprint 3 |
+| k. [S3] In-Memory Offer Cache | ❌ | ✅ (OfferCache Singleton) | ❌ | ✅ (5-min TTL) | Sprint 3 |
+| l. [S3] BQ12 — Average GPA per Offer | ✅ | ✅ (Room) | ✅ (async/await) | ✅ | Sprint 3 |
+| m. [S3] BQ13 — Performance Breakdown (Rating) | ✅ | ✅ (Room computed) | ❌ | ✅ | Sprint 3 |
+| n. [S3] Room Database for Offer Cache | ❌ | ✅ (Room GoatlyDatabase) | ❌ | ✅ | Sprint 3 |
+| o. [S3] Offline Session Restore | ✅ | ✅ (SharedPreferences) | ❌ | ✅ | Sprint 3 |
+| p. [S3] Biometric Double Authentication | ✅ | ✅ (SharedPreferences + JWT) | ✅ (Dispatchers.IO) | ✅ | Sprint 3 |
+| q. [S3] BQ14 — Applications per Semester | ✅ | ✅ (Room) | ✅ (async/await triple parallel) | ✅ | Sprint 3 |
+| **r. [S4] Occasional Job Analytics Dashboard (BQ4)** | ✅ | ✅ (Room + DataStore) | ✅ (async/await + Dispatchers.IO) | ✅ (5-min TTL + Room) | **Sprint 4** |
+| **s. [S4] Job Calendar with Timeline & Conflict Detection** | ✅ | ✅ (Room) | ✅ (async/await + Dispatchers.IO) | ✅ (5-min TTL + Room) | **Sprint 4** |
 | **[S4]** | | | | | **Sprint 4** |
 
 ---
@@ -1282,12 +1296,12 @@ def get_student_calendar(userId: str, startDate: str, endDate: str, db: Session 
 
 | BQ | Question | Sprint | Implemented By |
 |---|---|---|---|
-| | [S2] Student login & profile | Sprint 2 | |
-| | [S2] Job offer browsing & filtering | Sprint 2 | |
-| | [S2] Application submission & tracking | Sprint 2 | |
-| | [S3] Offline application history | Sprint 3 | |
-| | [S3] Advanced filters (status, salary range) | Sprint 3 | |
-| | [S3] Biometric re-authentication | Sprint 3 | |
+| | [S2] Student login & profile management | Sprint 2 | |
+| | [S2] Job offer browsing with GPS mapping | Sprint 2 | |
+| | [S2] Application submission & form validation | Sprint 2 | |
+| **BQ12** | Average GPA of students who applied to this offer | Sprint 3 | Isabella Lozano |
+| **BQ13** | Student average rating breakdown by dimension | Sprint 3 | Nicolás Torres |
+| **BQ14** | Applications per student per semester | Sprint 3 | Andrés Cárdenas |
 | **BQ4** | Earnings breakdown by category & savings goal tracking | Sprint 4 | Nicolás Torres |
 | | [S4] [Question] | Sprint 4 | [Teammate] |
 | | [S4] [Question] | Sprint 4 | [Teammate] |

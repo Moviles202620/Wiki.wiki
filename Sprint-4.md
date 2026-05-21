@@ -292,7 +292,8 @@ items(apps) { app ->
 **Profiler observation (before):**
 
 > 
-<img width="922" height="143" alt="image" src="https://github.com/user-attachments/assets/f9ce87c6-21fa-4949-83e0-609a2393ccea" />
+<img width="871" height="153" alt="image" src="https://github.com/user-attachments/assets/d9f97b15-8cda-4e70-ace5-152ef027a149" />
+
 
 >
 > CPU Profiler (Timeline tab) shows repeated high-amplitude spikes reaching ~21% CPU usage. When toggling filter buttons rapidly, the flame chart displays a dense wall of orange and red blocks in the Compose Layout and Draw threads, indicating continuous recomposition cycles. Frame timeline exhibits jank bars (red frames exceeding 16ms threshold) occurring at approximately 100-150ms intervals during active filtering.
@@ -309,7 +310,8 @@ items(apps, key = { app -> app.id }) { app ->
 **Result:**
 
 > 
-<img width="906" height="78" alt="image" src="https://github.com/user-attachments/assets/c2618ba4-9578-4723-af87-ce725a628536" />
+<img width="922" height="143" alt="image" src="https://github.com/user-attachments/assets/2578de15-9226-4f7d-967d-bb73db8cf725" />
+
 
 >
 > CPU usage reduced from ~21% to ~10% during rapid filter toggling (52% reduction). Frame timeline jank bars decreased significantly; sustained 60 FPS achieved during filter transitions. Compose Layout thread flamechart shows 60-70% fewer recomposition calls. Stable item keying allows Compose to recognize that ApplicationCard instances with matching `app.id` values should preserve internal state and skip unnecessary rebuilds.

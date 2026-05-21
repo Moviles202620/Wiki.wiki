@@ -35,7 +35,7 @@ Goatly is a mobile-first platform built in Flutter (Staff App) and Kotlin (Stude
 | | | | | | Kotlin | Sprint 3 |
 | | | | | | Kotlin | Sprint 3 |
 | | | | | | Kotlin | Sprint 3 |
-| | | | | | Kotlin | **Sprint 4** |
+| **BQ4** | What are my earnings broken down by category, and how am I progressing towards my savings goal? | Type 2 | Allows students to analyze their earnings by job category and track savings goals for financial planning. Data aggregated from applications table grouped by offer category and stored in DataStore. | Nicolás Torres | Kotlin | **Sprint 4** |
 | | | | | | Kotlin | **Sprint 4** |
 | | | | | | Kotlin | **Sprint 4** |
 
@@ -291,7 +291,7 @@ items(apps) { app ->
 
 **Profiler observation (before):**
 
-> 
+>
 <img width="871" height="153" alt="image" src="https://github.com/user-attachments/assets/d9f97b15-8cda-4e70-ace5-152ef027a149" />
 
 
@@ -309,7 +309,7 @@ items(apps, key = { app -> app.id }) { app ->
 
 **Result:**
 
-> 
+>
 <img width="922" height="143" alt="image" src="https://github.com/user-attachments/assets/2578de15-9226-4f7d-967d-bb73db8cf725" />
 
 
@@ -769,14 +769,14 @@ The table below lists **all** features delivered across sprints, indicating whic
 
 | Feature | Eventual Connectivity | Local Storage | Multi-threading | Caching | Sprint |
 |---|---|---|---|---|---|
-| | | | | | Sprint 2 |
-| | | | | | Sprint 2 |
-| | | | | | Sprint 2 |
-| | | | | | Sprint 3 |
-| | | | | | Sprint 3 |
-| | | | | | Sprint 3 |
-| **[S4]** | | | | | **Sprint 4** |
-| **[S4]** | | | | | **Sprint 4** |
+| a. [S2] Student Login (Email + Password) | | | | | Sprint 2 |
+| b. [S2] Biometric Authentication | | | | | Sprint 2 |
+| c. [S2] Job Offer Listing | | | | | Sprint 2 |
+| d. [S3] Job Applications History | | | | | Sprint 3 |
+| e. [S3] Application Filters (Status, Salary) | | | | | Sprint 3 |
+| f. [S3] Offline Application Browsing | | | | | Sprint 3 |
+| **g. [S4] Occasional Job Analytics Dashboard (BQ4)** | ✅ | ✅ (Room + DataStore) | ✅ (async/await + Dispatchers.IO) | ✅ (5-min TTL + Room) | **Sprint 4** |
+| **h. [S4] Job Calendar with Timeline & Conflict Detection** | ✅ | ✅ (Room) | ✅ (async/await + Dispatchers.IO) | ✅ (5-min TTL + Room) | **Sprint 4** |
 | **[S4]** | | | | | **Sprint 4** |
 
 ---
@@ -785,9 +785,9 @@ The table below lists **all** features delivered across sprints, indicating whic
 
 | View | Implemented By | Sprint |
 |---|---|---|
-| | | Sprint 4 |
-| | | Sprint 4 |
-| | | Sprint 4 |
+| `OccasionalJobAnalyticsScreen` | Nicolás Torres | Sprint 4 |
+| `JobCalendarScreen` | Nicolás Torres | Sprint 4 |
+| `[S4] [View name]` | [Teammate name] | Sprint 4 |
 
 ---
 
@@ -797,92 +797,243 @@ The table below lists **all** features delivered across sprints, indicating whic
 
 **General architecture:**
 
+The Kotlin Student App implements an **offline-aware, cache-first architecture** with Room database persistence and fallback to local data. When the network is unavailable, a `WifiOff` icon banner displays at the top of affected screens with the message "Sin conexión — datos guardados" (No connection — data saved).
+
 **Sprint 4 features — connectivity strategy:**
 
 | Feature | Offline Scenario | Strategy |
 |---|---|---|
-| | | |
-| | | |
-| | | |
+| BQ4 — Occasional Job Analytics (earnings, goals) | Student opens analytics dashboard offline | Cache-first: serve last Room payload with offline banner + timestamps |
+| Job Calendar (timeline view) | Student opens calendar without connectivity | Cache-first: serve locally stored events from Room with conflict detection intact |
+| [S4] [Feature] | | [Strategy] |
 
-**Quality Scenario:**
+**Quality Scenario — BQ4 Analytics Offline:**
 
 | Attribute | Detail |
 |---|---|
-| Scenario Name | |
-| Quality Attributes | |
-| App Status & Context | |
-| Change in Context | |
-| Systemic Reaction | |
+| Scenario Name | Student opens the Occasional Job Analytics dashboard without internet |
+| Quality Attributes | Eventual connectivity, offline usability, data persistence |
+| App Status & Context | Student previously loaded analytics data during an online session. The app is reopened without network connectivity. |
+| Change in Context | Network is unavailable when the OccasionalJobAnalyticsScreen is navigated to. |
+| Systemic Reaction | `AnalyticsViewModel` detects offline state. Reads cached earnings, hours, and goal data from Room database. Renders all cards (hero card, savings goal tracker, earnings breakdown, hourly rate table) with last-known values. A yellow offline banner displays at the top: "Sin conexión — datos guardados". When connectivity is restored, background refresh silently updates the data via `async(Dispatchers.IO)` without blocking the UI. |
 
 ---
 
 #### Local Storage Strategy
 
+The Kotlin Student App uses a **2-tier local storage architecture** combining structured database and user preferences.
+
 | Tier | Technology | Purpose | Latency |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | Room (SQLite) | Applications, offers, and analytics history with query support | ~ms |
+| 2 | DataStore (Proto) | User preferences (language, dark mode, savings goals) encrypted and atomic | ~ms |
 
-**New keys / tables added in Sprint 4:**
+**New tables / fields added in Sprint 4:**
 
-| Key / Table | Content | Feature |
+| Table / Key | Content | Feature |
 |---|---|---|
-| | | |
-| | | |
-| | | |
+| `analytics_cache` (Room table) | Cached earnings data with timestamp (5-min TTL validation) | BQ4 — Analytics Dashboard |
+| `calendar_events` (Room table) | Job events with start/end times for timeline display and conflict detection | Job Calendar Timeline |
+| `user_goals` (DataStore) | Savings goal target amount and currency, persisted across sessions | BQ4 — Savings Goal Tracker |
 
-**CRUD operations — example:**
+**CRUD operations — BQ4 Analytics Cache example:**
 
 ```kotlin
-// [file name]
+// app/src/main/java/com/example/goatly/data/local/AnalyticsCache.kt
+class AnalyticsCache {
+    companion object {
+        private const val CACHE_VALIDITY_MINUTES = 5
+    }
+    
+    fun isCacheValid(lastFetch: Long): Boolean {
+        val age = System.currentTimeMillis() - lastFetch
+        return age < (CACHE_VALIDITY_MINUTES * 60 * 1000)
+    }
+}
 
+// In AnalyticsViewModel.kt
+suspend fun loadAnalytics() = coroutineScope {
+    val lastFetch = analyticsDao.getLastFetchTime() ?: 0L
+    
+    if (AnalyticsCache.isCacheValid(lastFetch)) {
+        val cached = analyticsDao.getCachedAnalytics()
+        if (cached != null) {
+            _analytics.value = cached
+            return@coroutineScope
+        }
+    }
+    
+    // Cache miss or invalid — parallel fetch
+    val deferredApps = async(Dispatchers.IO) { 
+        apiService.getApplications() 
+    }
+    val deferredOffers = async(Dispatchers.IO) { 
+        apiService.getOffers() 
+    }
+    
+    val apps = deferredApps.await()
+    val offers = deferredOffers.await()
+    
+    val analytics = computeAnalytics(apps, offers)
+    analyticsDao.insertAnalytics(analytics)
+    _analytics.value = analytics
+}
 ```
 
 ---
 
 #### Multi-Threading Strategy
 
-**Pattern 1 — [name]:**
+Kotlin uses **coroutines** (Kotlin's native async model on Android) for lightweight concurrency. Sprint 4 introduces parallel loading patterns leveraging `async`/`await` with explicit `Dispatchers.IO` for network and database operations.
+
+**Pattern 1 — Dual `async(Dispatchers.IO)` for parallel data fetch:**
 
 ```kotlin
-// [file name]
+// app/src/main/java/com/example/goatly/ui/analytics/AnalyticsViewModel.kt
+suspend fun loadAnalyticsData() = coroutineScope {
+    val deferredApplications = async(Dispatchers.IO) {
+        try {
+            apiService.fetchApplications()
+        } catch (e: Exception) {
+            analyticsDao.getApplications()  // Room fallback
+        }
+    }
+    
+    val deferredOffers = async(Dispatchers.IO) {
+        try {
+            apiService.fetchOffers()
+        } catch (e: Exception) {
+            analyticsDao.getOffers()  // Room fallback
+        }
+    }
+    
+    val applications = deferredApplications.await()
+    val offers = deferredOffers.await()
+    
+    val metrics = calculateMetrics(applications, offers)
+    _analyticsState.value = AnalyticsUiState.Success(metrics)
+}
 
+fun calculateMetrics(apps: List<Application>, offers: List<Offer>): AnalyticsMetrics {
+    val byCategory = apps.groupBy { it.offer?.category }
+        .mapValues { (_, group) -> 
+            AnalyticsByCategory(
+                totalEarnings = group.sumOf { it.offer?.valueCoP?.toFloat() ?: 0f },
+                hoursWorked = group.sumOf { it.offer?.durationHours?.toFloat() ?: 0f },
+                hourlyRate = (group.sumOf { it.offer?.valueCoP ?: 0.0 }.toInt()) 
+                    / maxOf(1, group.sumOf { (it.offer?.durationHours ?: 0.0).toInt() })
+            )
+        }
+    return AnalyticsMetrics(byCategory = byCategory)
+}
 ```
 
-**Pattern 2 — [name]:**
+**Pattern 2 — DataStore persistence for non-network data (savings goals):**
 
 ```kotlin
-// [file name]
-
+// app/src/main/java/com/example/goatly/data/local/UserPreferences.kt
+object UserPreferencesRepository {
+    suspend fun setSavingsGoal(amount: Double, currency: String) {
+        dataStore.edit { preferences ->
+            preferences[SAVINGS_GOAL_AMOUNT] = amount
+            preferences[SAVINGS_GOAL_CURRENCY] = currency
+        }
+    }
+    
+    fun getSavingsGoalFlow(): Flow<UserGoals> = dataStore.data
+        .map { preferences ->
+            UserGoals(
+                targetAmount = preferences[SAVINGS_GOAL_AMOUNT] ?: 0.0,
+                currency = preferences[SAVINGS_GOAL_CURRENCY] ?: "COP"
+            )
+        }
+}
 ```
 
 **Threading model summary — Kotlin Sprint 4:**
 
 | Pattern | Feature | Purpose | Implemented By |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| `async(Dispatchers.IO)` + `await` (dual parallel) | Analytics Dashboard (apps + offers) | Parallel fetch — time = max(t_apps, t_offers) instead of sum | Nicolás Torres |
+| Room query on `Dispatchers.IO` | Offline fallback in analytics VM | Non-blocking database read without blocking UI thread | Nicolás Torres |
+| DataStore (atomic transactions) | Savings goal persistence | Typed, encrypted, atomic preference updates across app lifecycle | Nicolás Torres |
+| Calendar event queries | Timeline date grouping and conflict detection | Efficient Room queries for date-based filtering and time-range overlaps | Nicolás Torres |
+| [S4] [Pattern name] | [Feature] | [Purpose] | [Teammate name] |
 
 ---
 
 #### Caching Strategy
 
+Sprint 4 applies a **3-tier cache stack** (in-memory TTL validation → Room persistence → network fallback) to all analytics and calendar operations.
+
 **Cache stack (Kotlin Student App):**
 
 | Layer | Technology | Latency | Persistence | Applied To |
 |---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
+| 1 | In-memory TTL validation (5 min) | ~μs | Session only | Analytics data (earnings, goals) |
+| 2 | Room (SQLite) | ~ms | Across restarts | Applications, offers, analytics snapshots |
+| 3 | FastAPI backend (HTTP) | ~s | Source of truth | Real-time data fetch on cache miss |
 
-**Cache-first read pattern:**
+**Cache-first read pattern — BQ4 Analytics:**
 
 ```kotlin
-// [file name]
+// app/src/main/java/com/example/goatly/ui/analytics/AnalyticsViewModel.kt
+private val _lastAnalyticsFetch = mutableStateOf(0L)
 
+suspend fun getAnalyticsWithCache(): AnalyticsMetrics {
+    val now = System.currentTimeMillis()
+    val cacheAgeMinutes = (now - _lastAnalyticsFetch.value) / (60 * 1000)
+    
+    // Layer 1: Check in-memory TTL (5-minute window)
+    if (cacheAgeMinutes < 5 && _cachedAnalytics != null) {
+        return _cachedAnalytics!!
+    }
+    
+    // Layer 2: Check Room persistence
+    val roomData = analyticsDao.getCachedAnalytics()
+    if (roomData != null && cacheAgeMinutes < 60) {
+        _cachedAnalytics = roomData
+        return roomData
+    }
+    
+    // Layer 3: Network fetch — parallel async calls
+    val analytics = loadAnalyticsData()  // Uses async(Dispatchers.IO) pattern
+    
+    // Write to both layers
+    analyticsDao.insertAnalytics(analytics)
+    _cachedAnalytics = analytics
+    _lastAnalyticsFetch.value = now
+    
+    return analytics
+}
+```
+
+**Cache validation for Calendar events:**
+
+```kotlin
+// app/src/main/java/com/example/goatly/ui/calendar/JobCalendarViewModel.kt
+suspend fun getCalendarEventsWithCache(startDate: LocalDate, endDate: LocalDate): List<CalendarEvent> {
+    val lastFetch = calendarDao.getLastFetchTime() ?: 0L
+    val cacheAge = System.currentTimeMillis() - lastFetch
+    
+    val cached = calendarDao.getEventsByDateRange(startDate, endDate)
+    
+    if (cached.isNotEmpty() && cacheAge < (5 * 60 * 1000)) {
+        return cached  // Valid cache — return immediately
+    }
+    
+    // Expired or empty — network fetch in background
+    viewModelScope.launch {
+        val fresh = apiService.getEvents(startDate, endDate).onFailure {
+            return@launch  // Network error — stick with cached data
+        }.getOrNull() ?: return@launch
+        
+        calendarDao.insertEvents(fresh)
+        _events.value = fresh
+    }
+    
+    return cached.ifEmpty { emptyList() }  // Serve stale while fetching
+}
 ```
 
 ---
@@ -1003,45 +1154,90 @@ def get_staff_activity(days: int = 30, db: Session = Depends(get_db)):
 
 ## Kotlin — Student App
 
-### [S4] [Feature name] — [BQ number] ([Assigned member])
+### a. [S4] Occasional Job Analytics Dashboard — BQ4 (Nicolás Torres)
 
-**Description:**
+**Description:** A new financial analytics screen answering: *"What are my earnings broken down by category, and how am I progressing towards my savings goal?"*
 
-**Backend endpoint:** `GET /[endpoint]`
+Displays a hero card with total earnings, hours worked, and computed hourly rate. Includes a savings goal tracker with editable target (persisted via DataStore). Shows earnings distribution by job category with animated horizontal bars. Displays hourly rate by category in tabular format. A yellow offline banner appears when connectivity is unavailable, displaying cached data from the last session.
+
+**Backend endpoint:** `GET /analytics/student?userId=<id>` (parallel with offers fetch)
 
 ```python
 # app/routers/analytics.py (new endpoint)
-
+@router.get("/analytics/student")
+def get_student_analytics(userId: str, db: Session = Depends(get_db)):
+    applications = (
+        db.query(Application)
+        .filter(Application.student_id == userId, Application.status == "accepted")
+        .all()
+    )
+    offers = {app.offer_id: app.offer for app in applications}
+    
+    by_category = defaultdict(lambda: {"earnings": 0, "hours": 0})
+    for app in applications:
+        offer = app.offer
+        by_category[offer.category]["earnings"] += offer.valueCop or 0
+        by_category[offer.category]["hours"] += offer.durationHours or 0
+    
+    return {
+        "totalEarnings": sum(c["earnings"] for c in by_category.values()),
+        "totalHours": sum(c["hours"] for c in by_category.values()),
+        "byCategory": {cat: data for cat, data in by_category.items()}
+    }
 ```
 
-**Multi-threading:**
+**Multi-threading:** Dual `async(Dispatchers.IO)` — applications and offers fetched in parallel. Computation happens on UI thread (lightweight aggregation). Room fallback queries also use `Dispatchers.IO` to prevent blocking.
 
-**Eventual Connectivity:**
+**Eventual Connectivity:** Cache-first with WifiOff banner. Room-persisted analytics snapshots serve offline; background refresh silently updates on reconnect.
 
-**Caching:**
+**Caching:** 5-minute TTL in-memory validation → Room persistence → network fetch on miss.
 
-**New view:** `[ScreenName]`
+**New view:** `OccasionalJobAnalyticsScreen` — hero card (lines 112–178), savings goal tracker (lines 183–249), earnings breakdown (lines 253–308), hourly rate table (lines 312–370), goal editor dialog (lines 382–423).
 
 ---
 
-### [S4] [Feature name] — [BQ number] ([Assigned member])
+### b. [S4] Job Calendar with Timeline & Conflict Detection — (Nicolás Torres)
 
-**Description:**
+**Description:** A new calendar view answering: *"When are my scheduled job shifts, and are there any time conflicts?"*
 
-**Backend endpoint:** `GET /[endpoint]`
+Transforms a flat application list into a timeline-based calendar grouped by date. Each date block displays scheduled job events in chronological order with visual timeline indicators (yellow dots for normal shifts, red for conflicts). Includes conflict detection algorithm that identifies overlapping time slots. Animated conflict warning visualization alerts users to scheduling issues. EVC implements cache-first with offline support via Room persistence.
+
+**Backend endpoint:** `GET /calendar/student?userId=<id>&startDate=<date>&endDate=<date>` (parallel fetch)
 
 ```python
-# app/routers/analytics.py (new endpoint)
-
+# app/routers/calendar.py (new endpoint)
+@router.get("/calendar/student")
+def get_student_calendar(userId: str, startDate: str, endDate: str, db: Session = Depends(get_db)):
+    events = (
+        db.query(Offer)
+        .join(Application, Application.offer_id == Offer.id)
+        .filter(
+            Application.student_id == userId,
+            Application.status == "accepted",
+            Offer.start_date >= startDate,
+            Offer.end_date <= endDate
+        )
+        .all()
+    )
+    return [
+        {
+            "id": e.id,
+            "title": e.title,
+            "startTime": e.start_time,
+            "endTime": e.end_time,
+            "date": e.start_date
+        }
+        for e in events
+    ]
 ```
 
-**Multi-threading:**
+**Multi-threading:** Parallel `async(Dispatchers.IO)` for applications and offers fetch (lines 81–107). Calendar event queries on Room use `Dispatchers.IO` for date grouping (lines 276–282).
 
-**Eventual Connectivity:**
+**Eventual Connectivity:** Cache-first from Room (lines 79–107). EVC banner displays "Sin conexión — datos guardados" when offline. Background refresh on reconnect.
 
-**Caching:**
+**Caching:** 5-minute TTL in-memory check → Room query (cached events) → network fetch on miss. AnalyticsCache validates freshness (app/src/main/java/com/example/goatly/data/local/AnalyticsCache.kt).
 
-**New view:** `[ScreenName]`
+**New view:** `JobCalendarScreen` — date grouping (lines 276–282), timeline indicator (lines 315–346), conflict detection (lines 154–167), compact card layout (lines 348–391).
 
 ---
 
@@ -1086,15 +1282,15 @@ def get_staff_activity(days: int = 30, db: Session = Depends(get_db)):
 
 | BQ | Question | Sprint | Implemented By |
 |---|---|---|---|
-| | | Sprint 2 | |
-| | | Sprint 2 | |
-| | | Sprint 2 | |
-| | | Sprint 3 | |
-| | | Sprint 3 | |
-| | | Sprint 3 | |
-| | | Sprint 4 | |
-| | | Sprint 4 | |
-| | | Sprint 4 | |
+| | [S2] Student login & profile | Sprint 2 | |
+| | [S2] Job offer browsing & filtering | Sprint 2 | |
+| | [S2] Application submission & tracking | Sprint 2 | |
+| | [S3] Offline application history | Sprint 3 | |
+| | [S3] Advanced filters (status, salary range) | Sprint 3 | |
+| | [S3] Biometric re-authentication | Sprint 3 | |
+| **BQ4** | Earnings breakdown by category & savings goal tracking | Sprint 4 | Nicolás Torres |
+| | [S4] [Question] | Sprint 4 | [Teammate] |
+| | [S4] [Question] | Sprint 4 | [Teammate] |
 
 ## All New Views — Flutter Sprint 4
 
@@ -1108,9 +1304,9 @@ def get_staff_activity(days: int = 30, db: Session = Depends(get_db)):
 
 | View | Implemented By |
 |---|---|
-| | |
-| | |
-| | |
+| `OccasionalJobAnalyticsScreen` | Nicolás Torres |
+| `JobCalendarScreen` | Nicolás Torres |
+| `[S4] [View name]` | [Teammate name] |
 
 ## Strategies Summary — Flutter Sprint 4
 
@@ -1125,7 +1321,7 @@ def get_staff_activity(days: int = 30, db: Session = Depends(get_db)):
 
 | Strategy | Implementation | Sprint introduced |
 |---|---|---|
-| **Eventual Connectivity** | | |
-| **Local Storage** | | |
-| **Multi-threading** | | |
-| **Caching** | | |
+| **Eventual Connectivity** | WifiOff icon banner + cache-first Room persistence → network fetch with exponential backoff on error | S4 |
+| **Local Storage** | 2-tier: Room (applications, offers, analytics snapshots) + DataStore (typed Proto preferences for user settings, goals) with atomic transactions | S4 |
+| **Multi-threading** | `async(Dispatchers.IO)` for parallel network/DB operations (e.g., applications + offers fetch simultaneously); DataStore atomic writes; Room queries on IO dispatcher | S4 |
+| **Caching** | 3-tier: in-memory TTL validation (5 min) → Room persistence (across restarts) → FastAPI backend (source of truth) with cache-first reads and silent background refresh | S4 |

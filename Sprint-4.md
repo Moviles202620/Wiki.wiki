@@ -521,23 +521,23 @@ The Flutter Staff App uses a **5-tier local storage architecture** established i
 | `cached_bq15_offer_lifecycle` | JSON payload — average, min, max days offers remain open | BQ11 |
 | `cached_bq16_status_distribution` | JSON payload — counts/percentages per application status | BQ13 |
 | `cached_bq17_staff_leaderboard` | JSON payload — staff ranked by offer creation in last 30 days | BQ15 |
-| `cached_bq17_timestamp` | ISO 8601 string — when BQ11 was last fetched | BQ11 |
-| `cached_bq16_timestamp` | ISO 8601 string — when BQ13 was last fetched | BQ13 |
-| `cached_bq17_timestamp` | ISO 8601 string — when BQ15 was last fetched | BQ15 |
+| `cached_bq15_timestamp` | ISO 8601 string — when BQ15 was last fetched | BQ15 |
+| `cached_bq16_timestamp` | ISO 8601 string — when BQ16 was last fetched | BQ16 |
+| `cached_bq17_timestamp` | ISO 8601 string — when BQ17 was last fetched | BQ17 |
 
 **CRUD operations — BQ13 example:**
 
 ```dart
 // analytics_cache_service.dart
-Future<void> cacheBq13Data(Map<String, dynamic> data) async {
+Future<void> cacheBq16Data(Map<String, dynamic> data) async {
   final prefs = await SharedPreferences.getInstance();
-  await prefs.setString('cached_bq13_status_distribution', jsonEncode(data));
-  await prefs.setString('cached_bq13_timestamp', DateTime.now().toIso8601String());
+  await prefs.setString('cached_bq16_status_distribution', jsonEncode(data));
+  await prefs.setString('cached_bq16_timestamp', DateTime.now().toIso8601String());
 }
 
-Future<Map<String, dynamic>?> getCachedBq13Data() async {
+Future<Map<String, dynamic>?> getCachedBq16Data() async {
   final prefs = await SharedPreferences.getInstance();
-  final raw = prefs.getString('cached_bq13_status_distribution');
+  final raw = prefs.getString('cached_bq16_status_distribution');
   if (raw == null) return null;
   return jsonDecode(raw) as Map<String, dynamic>;
 }
@@ -625,7 +625,7 @@ Already documented above in the Micro-Optimization section. The 500 ms debounce 
 | Pattern | Feature | Purpose | Implemented By |
 |---|---|---|---|
 | `Future.wait` (3-way parallel) | Analytics Hub (BQ15 + BQ16 + BQ17) | Concurrent fetch — time = max instead of sum | All three members |
-| `compute` (Dart Isolate) | BQ11 — lifecycle statistics | CPU-intensive computation off the UI thread | Santiago Reyes |
+| `compute` (Dart Isolate) | BQ15 — lifecycle statistics | CPU-intensive computation off the UI thread | Santiago Reyes |
 | `Future.wait` (3-way parallel) | Cache write after fetch | Write 3 caches simultaneously | All three members |
 | `Timer` debounce (500 ms) | Application Search | Reduce rebuilds during text input | Guillermo Hernández |
 | Fire-and-forget background | Offer list & analytics refresh | Silent background update without blocking UI | Santiago Reyes |
@@ -808,7 +808,7 @@ suspend fun updateRutUrl(userId: Int, url: String, updatedAt: Long = System.curr
 suspend fun markRutPending(userId: Int)
 ```
 
-**CRUD operations — BQ16 Analytics Cache example (Nicolás Torres):**
+**CRUD operations — BQ18 Analytics Cache example (Nicolás Torres):**
 
 ```kotlin
 // app/src/main/java/com/example/goatly/data/local/AnalyticsCache.kt
@@ -1076,7 +1076,7 @@ def get_offer_lifecycle(db: Session = Depends(get_db)):
     }
 ```
 
-**Multi-threading:** `compute` (Dart isolate) for the statistical computation on the client side; `Future.wait` for parallel fetch alongside BQ13 and BQ15.
+**Multi-threading:** `compute` (Dart isolate) for the statistical computation on the client side; `Future.wait` for parallel fetch alongside BQ16 and BQ17.
 
 **Eventual Connectivity:** Cache-first — LRU → Hive → `shared_preferences` → empty state with retry button.
 
@@ -1109,7 +1109,7 @@ def get_staff_activity(days: int = 30, db: Session = Depends(get_db)):
     return [{"name": r.name, "offersCreated": r.offers_created} for r in results]
 ```
 
-**Multi-threading:** `Future.wait` in parallel with BQ11 and BQ13.
+**Multi-threading:** `Future.wait` in parallel with BQ15 and BQ16.
 
 **Eventual Connectivity:** Cache-first with timestamp label.
 

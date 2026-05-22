@@ -4,13 +4,13 @@
 
 Goatly is a mobile-first platform built in Flutter (Staff App) and Kotlin (Student App) that centralizes occasional job opportunities at Universidad de los Andes, replacing the current system of mass emails and dispersed channels. The value proposition rests on four pillars solidified across all sprints:
 
-**Implemented features:** Secure login with biometric authentication, job offer creation and management, applicant list views with academic filters (GPA, semester, career), analytics dashboards answering multiple business questions, full-text application search with offline history, student rating system, user profile with theme preferences, and a complete offline-first architecture backed by a 4-tier caching stack.
+**Implemented features:** Secure login with biometric authentication, job offer creation and management, applicant list views with academic filters (GPA, semester, career), analytics dashboards answering multiple business questions, full-text application search with offline history, student rating system, user profile with theme preferences, payment document upload for job compensation, application history tracking, and a complete offline-first architecture backed by a multi-tier caching stack.
 
-**Answered business questions:** Staff can make data-driven decisions — which offers attract the most applicants, what is the average GPA per offer, how long before a posting receives its first application, what is the application acceptance rate, and which applicants are the most academically qualified.
+**Answered business questions:** Staff can make data-driven decisions — which offers attract the most applicants, what is the average GPA per offer, how long before a posting receives its first application, what is the application acceptance rate, and which applicants are the most academically qualified. Students can track their own application history, earnings by category, and academic competitiveness per offer.
 
 **Proposed revenue model:** Institutional subscription for academic units (departments and deanships) that publish offers frequently; a per-successful-hire commission reported through the platform; and licensing of the analytics module to other Colombian universities that face the same occasional-hiring inefficiency.
 
-**Collected data:** Application timestamps, acceptance/rejection rates, GPA distributions by academic program, average application counts per student per semester. These data points allow the university to optimize its occasional hiring process and generate reports for its administrative bodies.
+**Collected data:** Application timestamps, acceptance/rejection rates, GPA distributions by academic program, average application counts per student per semester, student earnings by job category, and payment document metadata. These data points allow the university to optimize its occasional hiring process and generate reports for its administrative bodies.
 
 ---
 
@@ -29,15 +29,15 @@ Goatly is a mobile-first platform built in Flutter (Staff App) and Kotlin (Stude
 | **BQ11** | What is the average number of days a job offer remains open before being closed or filled? | Type 2 | This offer-lifecycle metric allows the institution to understand the average urgency of its occasional positions, optimize publication durations, and plan hiring capacity. Computed from the `created_at` and `closed_at` timestamps on the `offers` table in the FastAPI/PostgreSQL backend. | Santiago Reyes | Flutter | **Sprint 4** |
 | **BQ13** | What is the distribution of application statuses (pending, accepted, rejected) across all offers this semester? | Type 3 | A feature-analysis question that lets staff evaluate the overall health of the hiring pipeline. Detects bottlenecks (e.g., many applications stuck as "pending" for weeks) and guides product decisions about the review flow. Served by a new `/analytics/status-distribution` endpoint on the FastAPI backend. | David Hernandez | Flutter | **Sprint 4** |
 | **BQ15** | Which staff members have the highest offer-creation rate in the last 30 days? | Type 3 | Measures platform adoption by the staff side. A low rate indicates friction in the offer-creation flow. Allows the product team to prioritize improvements. Served by a new `/analytics/staff-activity` endpoint on the FastAPI backend. | Guillermo Hernández | Flutter | **Sprint 4** |
-| BQ1 | How many of my job applications are pending, accepted, or rejected? | Type 2 | Knowing the breakdown of their own application statuses allows students to track their job search progress at a glance without manually reviewing each application. The system aggregates the student's application records by status in real time using data collected each time a staff member updates an application, returning a stats object (total, pending, accepted, rejected) alongside the filtered list in GET /applications/my. The answer is derived automatically from the student's interaction history with the platform. | Nicolás Torres | Kotlin | **Sprint 2**|
-| BQ4 | Which job offers have the highest number of applications? | Type 2 | Understanding which job offers attract the most student applications allows the university to identify the most in-demand work opportunities, helping staff prioritize the creation of similar offers and optimize resource allocation. Correct from the BQ "Which job categories have the highest view-to-application ratio?" from Sprint 1, this is simplified to focus on application count per offer using data collected when students apply. | Andrés Cárdenas Layton | Kotlin | **Sprint 2**|
-| BQ5 | What is the most common academic program among registered students on the platform? | Type 2 | Understanding which academic programs have the highest student participation allows the university to tailor occasional job offers toward the most active student segments, improving relevance and increasing application rates. Derived from Type 4 Question #12 from Sprint 1, simplified to focus on the academic program data collected during student registration. | Isabella Lozano | Kotlin | **Sprint 2**|
+| BQ1 | How many of my job applications are pending, accepted, or rejected? | Type 2 | Knowing the breakdown of their own application statuses allows students to track their job search progress at a glance without manually reviewing each application. The system aggregates the student's application records by status in real time using data collected each time a staff member updates an application, returning a stats object (total, pending, accepted, rejected) alongside the filtered list in GET /applications/my. | Nicolás Torres | Kotlin | Sprint 2 |
+| BQ4 | Which job offers have the highest number of applications? | Type 2 | Understanding which job offers attract the most student applications allows the university to identify the most in-demand work opportunities, helping staff prioritize the creation of similar offers and optimize resource allocation. | Andrés Cárdenas | Kotlin | Sprint 2 |
+| BQ5 | What is the most common academic program among registered students on the platform? | Type 2 | Understanding which academic programs have the highest student participation allows the university to tailor occasional job offers toward the most active student segments, improving relevance and increasing application rates. | Isabella Lozano | Kotlin | Sprint 2 |
 | **BQ12** | What is the average GPA of students who have applied to this offer? | Type 2 | Allows the student to assess the academic competitiveness of a specific job offer before applying. Fetched from GET /analytics/gpa-by-offer and displayed in OfferDetailScreen. | Isabella Lozano | Kotlin | Sprint 3 |
 | **BQ13** | What is the student's average rating broken down by evaluation dimension (overall, punctuality, quality, attitude)? | Type 2 | Allows students to understand performance strengths and areas for improvement. Computed entirely offline via Room SQL aggregation on completed and rated applications. | Nicolás Torres | Kotlin | Sprint 3 |
 | **BQ14** | How many applications does each student submit on average per semester? | Type 2 | An engagement metric showing student behavior per academic stage. Fetched via GET /applications/bq/avg-per-semester in parallel with other data loads. | Andrés Cárdenas | Kotlin | Sprint 3 |
 | **BQ16** | What are my earnings broken down by category, and how am I progressing towards my savings goal? | Type 2 | Allows students to analyze their earnings by job category and track savings goals for financial planning. Data aggregated from applications table grouped by offer category and stored in DataStore. | Nicolás Torres | Kotlin | **Sprint 4** |
-| | | | | | Kotlin | **Sprint 4** |
-| | | | | | Kotlin | **Sprint 4** |
+| **BQ — Application History** | What is the history of my application statuses over time? | Type 2 | Allows students to track the chronological progression of their job applications, identifying patterns in acceptance and rejection over time. Computed from GET /applications/my (existing endpoint) sorted by created_at descending. Displayed in ApplicationHistoryScreen with status chips and a summary card showing total, accepted, pending, and rejected counts. | Isabella Lozano | Kotlin | **Sprint 4** |
+| **BQ — [Andrés S4]** | [Question] | [Type] | [Rationale] | Andrés Cárdenas | Kotlin | **Sprint 4** |
 
 ---
 
@@ -86,7 +86,6 @@ Future<void> loadAllAnalytics() async {
 ```dart
 // analytics_viewmodel.dart — AFTER
 Future<void> loadAllAnalytics() async {
-  // 1. Check LRU cache first (~μs)
   final cachedBq2 = _lruCache.get('bq2');
   final cachedBq3 = _lruCache.get('bq3');
   final cachedBq7 = _lruCache.get('bq7');
@@ -99,7 +98,6 @@ Future<void> loadAllAnalytics() async {
     return;
   }
 
-  // 2. Parallel fetch — total time = max(t_BQ2, t_BQ3, t_BQ7)
   final results = await Future.wait([
     _apiService.fetchGpaPerOffer(),
     _apiService.fetchAcceptanceRate(),
@@ -110,12 +108,11 @@ Future<void> loadAllAnalytics() async {
   _bq3Data = results[1];
   _bq7Data = results[2];
 
-  // 3. Update LRU cache
   _lruCache.put('bq2', results[0]);
   _lruCache.put('bq3', results[1]);
   _lruCache.put('bq7', results[2]);
 
-  notifyListeners(); // Single rebuild for all data
+  notifyListeners();
 }
 ```
 
@@ -169,8 +166,6 @@ RepaintBoundary(
 )
 ```
 
-Additionally, the `ListView.builder` was optimized:
-
 ```dart
 // offers_screen.dart — AFTER
 ListView.builder(
@@ -204,7 +199,7 @@ ListView.builder(
 // applications_search_screen.dart — BEFORE
 TextField(
   onChanged: (value) {
-    _viewModel.filterApplications(value); // fires on every keystroke
+    _viewModel.filterApplications(value);
   },
   decoration: const InputDecoration(
     hintText: 'Search applications...',
@@ -213,7 +208,7 @@ TextField(
 )
 ```
 
-**Profiler observation (before):** The CPU flame chart shows a solid "wall of blue" — an unbroken block of CPU activity spanning the entire typing session (~1.2 s). Multiple repeated "mountain" shapes appear at intervals (e.g., at 432 ms and 576 ms), each representing a complete `_drawFrame` cycle. The Timeline Events view shows red jank bars for frames exceeding 16 ms.
+**Profiler observation (before):** The CPU flame chart shows a solid "wall of blue" — an unbroken block of CPU activity spanning the entire typing session (~1.2 s). Multiple repeated "mountain" shapes appear at intervals, each representing a complete `_drawFrame` cycle. The Timeline Events view shows red jank bars for frames exceeding 16 ms.
 
 > 📸 **[Insert Flutter DevTools — CPU Profiler screenshot BEFORE here]**
 > 📸 **[Insert Flutter DevTools — Timeline Events screenshot BEFORE here]**
@@ -267,23 +262,21 @@ class _ApplicationsSearchScreenState extends State<ApplicationsSearchScreen> {
 | Scenario Name | Description & Objective | Sequence of Activities |
 |---|---|---|
 | **1. Redundant ApplicationCard Recomposition in MyApplicationsScreen** | **Objective:** Eliminate unnecessary Compose recomposition cycles triggered by filter state changes, reducing CPU usage by stabilizing item identity through explicit key mapping. | 1. Open MyApplicationsScreen in Android Studio Profiler (CPU tab). 2. Start CPU recording and navigate to "My Applications" section. 3. Rapidly toggle filter buttons ("All", "Accepted", "Rejected", "Pending") for 8-10 seconds to force repeated list filtering. 4. Stop recording and observe CPU flame chart showing high spike activity. 5. Apply key optimization fix. 6. Repeat steps 1-4 with same filter toggles and compare CPU reduction. |
-| **2. [Scenario name]** | **Objective:** | 1. 2. 3. |
-| **3. [Scenario name]** | **Objective:** | 1. 2. 3. |
+| **2. Redundant applyFilters() Recomputation in HomeViewModel** | **Objective:** Eliminate unnecessary filter recomputations triggered when the same filter value is set multiple times (e.g., tapping the same category chip twice), reducing CPU usage by introducing reactive flow composition with `distinctUntilChanged()`. | 1. Open StudentHomeScreen in Android Studio Profiler (CPU — Find CPU Hotspots). 2. Start recording and navigate to the Home screen with offers loaded. 3. Rapidly tap the same category chip 5-6 times, then toggle "Solo próximas" on and off 4-5 times. 4. Stop recording and capture the CPU flame chart. 5. Apply `combine()` + `distinctUntilChanged()` optimization. 6. Repeat steps 1-4 with identical interactions and compare flame charts. |
+| **3. [Scenario name — Andrés]** | **Objective:** | 1. 2. 3. |
 
 ---
 
-## Performance Evaluation
+### Performance Evaluation
 
-### 1. Redundant ApplicationCard Recomposition in MyApplicationsScreen
+#### 1. Redundant ApplicationCard Recomposition in MyApplicationsScreen — Nicolás Torres
 
-**Problem identified:**
-
-The `MyApplicationsScreen.kt` LazyColumn renders a list of applications without stable item keys. When filter state changes, Compose's diffing algorithm cannot identify which items remain stable across recompositions. This causes the entire list to be destroyed and reconstructed, even when individual `ApplicationCard` items logically represent the same data. Specifically, at line 147, the `items(apps)` lambda lacks a `key` parameter, forcing Compose to recompose every card by position rather than by identity.
+**Problem identified:** The `MyApplicationsScreen.kt` LazyColumn renders a list of applications without stable item keys. When filter state changes, Compose's diffing algorithm cannot identify which items remain stable across recompositions. This causes the entire list to be destroyed and reconstructed, even when individual `ApplicationCard` items logically represent the same data. Specifically, the `items(apps)` lambda lacks a `key` parameter, forcing Compose to recompose every card by position rather than by identity.
 
 **Problematic code (before):**
 
 ```kotlin
-// app/src/main/java/com/example/goatly/ui/applications/MyApplicationsScreen.kt — BEFORE (Line 147)
+// app/src/main/java/com/example/goatly/ui/applications/MyApplicationsScreen.kt — BEFORE
 items(apps) { app ->
     ApplicationCard(app = app, onClick = { onNavigateToDetail(app) })
 }
@@ -291,17 +284,14 @@ items(apps) { app ->
 
 **Profiler observation (before):**
 
->
-<img width="871" height="153" alt="image" src="https://github.com/user-attachments/assets/d9f97b15-8cda-4e70-ace5-152ef027a149" />
-
-
+> 📸 **[Insert Android Studio Profiler screenshot BEFORE here]**
 >
 > CPU Profiler (Timeline tab) shows repeated high-amplitude spikes reaching ~21% CPU usage. When toggling filter buttons rapidly, the flame chart displays a dense wall of orange and red blocks in the Compose Layout and Draw threads, indicating continuous recomposition cycles. Frame timeline exhibits jank bars (red frames exceeding 16ms threshold) occurring at approximately 100-150ms intervals during active filtering.
 
 **Optimization implemented:**
 
 ```kotlin
-// app/src/main/java/com/example/goatly/ui/applications/MyApplicationsScreen.kt — AFTER (Line 147)
+// app/src/main/java/com/example/goatly/ui/applications/MyApplicationsScreen.kt — AFTER
 items(apps, key = { app -> app.id }) { app ->
     ApplicationCard(app = app, onClick = { onNavigateToDetail(app) })
 }
@@ -309,45 +299,115 @@ items(apps, key = { app -> app.id }) { app ->
 
 **Result:**
 
->
-<img width="922" height="143" alt="image" src="https://github.com/user-attachments/assets/2578de15-9226-4f7d-967d-bb73db8cf725" />
-
-
+> 📸 **[Insert Android Studio Profiler screenshot AFTER here]**
 >
 > CPU usage reduced from ~21% to ~10% during rapid filter toggling (52% reduction). Frame timeline jank bars decreased significantly; sustained 60 FPS achieved during filter transitions. Compose Layout thread flamechart shows 60-70% fewer recomposition calls. Stable item keying allows Compose to recognize that ApplicationCard instances with matching `app.id` values should preserve internal state and skip unnecessary rebuilds.
 
 ---
 
+#### 2. Redundant applyFilters() Recomputation in HomeViewModel — Isabella Lozano
 
-#### 2. [Scenario name]
-
-**Problem identified:**
+**Problem identified:** `HomeViewModel.applyFilters()` was called manually every time `selectCategory()` or `applyDistanceFilter()` was invoked, regardless of whether the filter values had actually changed. Tapping the same category chip twice, or toggling "Solo próximas" rapidly, triggered a full list recomputation on each call — iterating over all offers, applying date/category/distance filters, and sorting — even when the output would be identical to the previous result.
 
 **Problematic code (before):**
 
 ```kotlin
-// [file name] — BEFORE
+// app/src/main/java/com/example/goatly/ui/home/HomeViewModel.kt — BEFORE
+fun selectCategory(cat: String?) {
+    _selectedCategory.value = cat
+    applyFilters() // called unconditionally — runs even if cat == _selectedCategory.value
+}
 
+fun applyDistanceFilter(filter: DistanceFilter) {
+    _distanceFilter.value = filter
+    applyFilters() // called unconditionally — runs even if filter is identical
+}
+
+private fun applyFilters() {
+    val cat = _selectedCategory.value
+    val filter = _distanceFilter.value
+    val now = Date()
+    var result = _allOffers.value
+    // full recomputation on every call regardless of input changes
+    result = result.filter { it.dateTime.after(now) }
+    if (cat != null) result = result.filter { it.category == cat }
+    if (!filter.showRemote) result = result.filter { it.isOnSite }
+    // ... sorting
+    _offers.value = result
+}
 ```
 
-**Profiler observation (before):**
+**Profiler observation (before):** The CPU flame chart (Find CPU Hotspots — Callstack Sample) shows repeated processing spikes in the main thread each time a filter is toggled. Multiple consecutive orange blocks appear in the `com.example.goatly` thread, representing redundant `applyFilters()` invocations triggered by identical input values.
 
-> 📸 **[Insert Android Studio Profiler screenshot BEFORE here]**
+> 📸 **Profiler — CPU Flame Chart BEFORE:**
+>
+> ![profiler_before](https://github.com/user-attachments/assets/8b3ae94a-3a87-41ce-9b22-4f024843e86d)
 
 **Optimization implemented:**
 
 ```kotlin
-// [file name] — AFTER
+// app/src/main/java/com/example/goatly/ui/home/HomeViewModel.kt — AFTER
+// Isabella — Sprint 4: Micro-optimization — combine + distinctUntilChanged
+// Before: applyFilters() was called manually on every filter change, recomputing
+// the full list even when inputs had not changed (e.g. tapping the same category twice).
+// After: combine() + distinctUntilChanged() ensures applyFilters() only triggers
+// when _allOffers, _selectedCategory, _distanceFilter, or _showOnlyUpcoming
+// actually change value — eliminating redundant recomputations.
+init {
+    viewModelScope.launch {
+        combine(
+            _allOffers,
+            _selectedCategory,
+            _distanceFilter,
+            _showOnlyUpcoming
+        ) { allOffers, category, filter, onlyUpcoming ->
+            Triple(allOffers, category, Pair(filter, onlyUpcoming))
+        }
+            .distinctUntilChanged()
+            .collect { (allOffers, category, filterPair) ->
+                val (filter, onlyUpcoming) = filterPair
+                applyFilters(allOffers, category, filter, onlyUpcoming)
+            }
+    }
+    refresh()
+}
 
+fun selectCategory(cat: String?) {
+    // Isabella — Sprint 4: Micro-optimization — no manual applyFilters() call needed
+    // distinctUntilChanged() in combine() handles recomputation automatically
+    _selectedCategory.value = cat
+}
+
+fun applyDistanceFilter(filter: DistanceFilter) {
+    _distanceFilter.value = filter
+}
+
+private fun applyFilters(
+    allOffers: List<OfferUiItem>,
+    cat: String?,
+    filter: DistanceFilter,
+    onlyUpcoming: Boolean
+) {
+    // pure function — only runs when combine() detects actual value changes
+    val now = Date()
+    var result = allOffers
+    if (onlyUpcoming) result = result.filter { it.dateTime.after(now) }
+    if (cat != null) result = result.filter { it.category == cat }
+    if (!filter.showRemote) result = result.filter { it.isOnSite }
+    // ... sorting
+    _offers.value = result
+}
 ```
 
-**Result:**
+**Result:** The CPU flame chart after optimization shows significantly fewer processing events during the same interaction sequence. Tapping the same category chip multiple times no longer triggers recomputation — `distinctUntilChanged()` suppresses the downstream `collect` when the combined flow value is identical to the previous emission. CPU spikes are reduced in frequency and the flame chart shows larger idle gaps between active processing blocks.
 
-> 📸 **[Insert Android Studio Profiler screenshot AFTER here]**
+> 📸 **Profiler — CPU Flame Chart AFTER:**
+>
+> ![profiler_after](https://github.com/user-attachments/assets/bd847a68-a44e-4850-9db1-e76e7d2ce14c)
 
 ---
 
-#### 3. [Scenario name]
+#### 3. [Scenario name — Andrés]
 
 **Problem identified:**
 
@@ -410,7 +470,7 @@ The table below lists **all** features delivered across sprints, indicating whic
 
 ---
 
-### New Sprint 4 Views
+### New Sprint 4 Views — Flutter
 
 The Flutter team has 3 members, so 3 new views must be implemented (different from all Sprint 2 views).
 
@@ -422,7 +482,7 @@ The Flutter team has 3 members, so 3 new views must be implemented (different fr
 
 ---
 
-### Technical Implementation Details
+### Technical Implementation Details — Flutter
 
 #### Eventual Connectivity Strategy
 
@@ -454,7 +514,7 @@ The Flutter Staff App uses an **offline-aware, cache-first architecture** consis
 
 ---
 
-#### Local Storage Strategy
+#### Local Storage Strategy — Flutter
 
 The Flutter Staff App uses a **5-tier local storage architecture** established in Sprint 3 and extended in Sprint 4.
 
@@ -497,7 +557,7 @@ Future<Map<String, dynamic>?> getCachedBq13Data() async {
 
 ---
 
-#### Multi-Threading Strategy
+#### Multi-Threading Strategy — Flutter
 
 Flutter uses Dart's single-threaded event loop with `async`/`await` for concurrency. Sprint 4 introduces two new patterns on top of those established in Sprint 3.
 
@@ -585,7 +645,7 @@ Already documented above in the Micro-Optimization section. The 500 ms debounce 
 
 ---
 
-#### Caching Strategy
+#### Caching Strategy — Flutter
 
 Sprint 4 applies the same 4-tier cache stack established in Sprint 3 to all three new BQs.
 
@@ -601,7 +661,6 @@ Sprint 4 applies the same 4-tier cache stack established in Sprint 3 to all thre
 **Cache-first read pattern applied to BQ11, BQ13, BQ15:**
 
 ```dart
-// Example for BQ13 — same pattern applies to BQ11 and BQ15
 Future<Map<String, dynamic>> getStatusDistribution() async {
   final lruHit = _lruCache.get('bq13');
   if (lruHit != null) return lruHit;
@@ -626,15 +685,6 @@ Future<Map<String, dynamic>> getStatusDistribution() async {
   _hiveBox.put('bq13', fresh);
   await _cacheService.cacheBq13Data(fresh);
   return fresh;
-}
-
-void _refreshInBackground(String key) {
-  _apiService.fetchByKey(key).then((fresh) async {
-    _lruCache.put(key, fresh);
-    _hiveBox.put(key, fresh);
-    await _cacheService.cacheByKey(key, fresh);
-    notifyListeners();
-  }).catchError((_) {});
 }
 ```
 
@@ -663,8 +713,6 @@ class LruCache<K, V> {
 
 ---
 
-# Functionalities
-
 ## Kotlin — Student App
 
 The table below lists **all** features delivered across sprints, indicating which technical strategies are applied to each.
@@ -688,68 +736,91 @@ The table below lists **all** features delivered across sprints, indicating whic
 | o. [S3] Offline Session Restore | ✅ | ✅ (SharedPreferences) | ❌ | ✅ | Sprint 3 |
 | p. [S3] Biometric Double Authentication | ✅ | ✅ (SharedPreferences + JWT) | ✅ (Dispatchers.IO) | ✅ | Sprint 3 |
 | q. [S3] BQ14 — Applications per Semester | ✅ | ✅ (Room) | ✅ (async/await triple parallel) | ✅ | Sprint 3 |
-| **r. [S4] Occasional Job Analytics Dashboard (BQ4)** | ✅ | ✅ (Room + DataStore) | ✅ (async/await + Dispatchers.IO) | ✅ (5-min TTL + Room) | **Sprint 4** |
+| **r. [S4] Occasional Job Analytics Dashboard (BQ16)** | ✅ | ✅ (Room + DataStore) | ✅ (async/await + Dispatchers.IO) | ✅ (5-min TTL + Room) | **Sprint 4** |
 | **s. [S4] Job Calendar with Timeline & Conflict Detection** | ✅ | ✅ (Room) | ✅ (async/await + Dispatchers.IO) | ✅ (5-min TTL + Room) | **Sprint 4** |
-| **[S4]** | | | | | **Sprint 4** |
+| **t. [S4] Payment Documents Upload** | ✅ | ✅ (Room — PaymentInfoEntity: daviplata, phone, rut_url, cedula_url, pending flags) | ✅ (2 async(Dispatchers.IO) in parallel: Coroutine 1 uploads RUT + cedula to Supabase Storage; Coroutine 2 persists text to Room) | ✅ (PaymentInfoCache singleton, TTL 10 min) | **Sprint 4** |
+| **u. [S4] Application History — BQ** | ✅ | ✅ (Room via ApplicationsViewModel fallback) | ✅ (Dispatchers.IO via ApplicationsViewModel) | ✅ (ApplicationsViewModel in-memory cache) | **Sprint 4** |
+| **[S4] [Andrés feature]** | | | | | **Sprint 4** |
 
 ---
 
-### New Sprint 4 Views
+### New Sprint 4 Views — Kotlin
 
 | View | Implemented By | Sprint |
 |---|---|---|
 | `OccasionalJobAnalyticsScreen` | Nicolás Torres | Sprint 4 |
 | `JobCalendarScreen` | Nicolás Torres | Sprint 4 |
-| `[S4] [View name]` | [Teammate name] | Sprint 4 |
+| `PaymentDocumentsScreen` | Isabella Lozano | Sprint 4 |
+| `ApplicationHistoryScreen` | Isabella Lozano | Sprint 4 |
+| `[S4] [View name]` | Andrés Cárdenas | Sprint 4 |
 
 ---
 
-### Technical Implementation Details
+### Technical Implementation Details — Kotlin
 
 #### Eventual Connectivity Strategy
 
-**General architecture:**
-
-The Kotlin Student App implements an **offline-aware, cache-first architecture** with Room database persistence and fallback to local data. When the network is unavailable, a `WifiOff` icon banner displays at the top of affected screens with the message "Sin conexión — datos guardados" (No connection — data saved).
+The Kotlin Student App implements an **offline-aware, cache-first architecture** with Room database persistence and fallback to local data. When the network is unavailable, a `WifiOff` icon banner displays at the top of affected screens with the message "Sin conexión — datos guardados".
 
 **Sprint 4 features — connectivity strategy:**
 
 | Feature | Offline Scenario | Strategy |
 |---|---|---|
-| BQ4 — Occasional Job Analytics (earnings, goals) | Student opens analytics dashboard offline | Cache-first: serve last Room payload with offline banner + timestamps |
+| BQ16 — Occasional Job Analytics (earnings, goals) | Student opens analytics dashboard offline | Cache-first: serve last Room payload with offline banner + timestamps |
 | Job Calendar (timeline view) | Student opens calendar without connectivity | Cache-first: serve locally stored events from Room with conflict detection intact |
-| [S4] [Feature] | | [Strategy] |
+| Payment Documents Upload | Student opens PaymentDocumentsScreen offline | Text fields (Daviplata, phone) always saved to Room. Files marked as pendingUploadRut/pendingUploadCedula = true. Yellow WifiOff banner displayed. |
+| Application History | Student opens ApplicationHistoryScreen offline | Cache-first: ApplicationsViewModel serves data from in-memory cache or Room (ApplicationDao). WifiOff banner displayed. |
 
-**Quality Scenario — BQ4 Analytics Offline:**
+**Quality Scenario — PaymentDocumentsScreen offline:**
 
 | Attribute | Detail |
 |---|---|
-| Scenario Name | Student opens the Occasional Job Analytics dashboard without internet |
+| Scenario Name | Student opens PaymentDocumentsScreen and saves documents without internet connectivity |
 | Quality Attributes | Eventual connectivity, offline usability, data persistence |
-| App Status & Context | Student previously loaded analytics data during an online session. The app is reopened without network connectivity. |
-| Change in Context | Network is unavailable when the OccasionalJobAnalyticsScreen is navigated to. |
-| Systemic Reaction | `AnalyticsViewModel` detects offline state. Reads cached earnings, hours, and goal data from Room database. Renders all cards (hero card, savings goal tracker, earnings breakdown, hourly rate table) with last-known values. A yellow offline banner displays at the top: "Sin conexión — datos guardados". When connectivity is restored, background refresh silently updates the data via `async(Dispatchers.IO)` without blocking the UI. |
+| App Status & Context | Student navigates to PaymentDocumentsScreen without network connectivity. |
+| Change in Context | Network is unavailable when the student taps "Guardar documentos". |
+| Systemic Reaction | `PaymentDocumentsViewModel.savePaymentDocuments()` catches `IOException` on the file upload coroutine. Text fields (Daviplata, phone) are persisted to Room via `PaymentInfoEntity` regardless of connectivity. `pendingUploadRut` and/or `pendingUploadCedula` are set to `true` in Room. A yellow WifiOff banner is shown: "Sin conexión — el texto se guardó. Los archivos se subirán cuando haya red." Logcat tag: `GOATLY_EVC`. |
 
 ---
 
-#### Local Storage Strategy
+#### Local Storage Strategy — Kotlin
 
 The Kotlin Student App uses a **2-tier local storage architecture** combining structured database and user preferences.
 
 | Tier | Technology | Purpose | Latency |
 |---|---|---|---|
-| 1 | Room (SQLite) | Applications, offers, and analytics history with query support | ~ms |
+| 1 | Room (SQLite) — `GoatlyDatabase` | Offers, applications, and payment document metadata with query support | ~ms |
 | 2 | DataStore (Proto) | User preferences (language, dark mode, savings goals) encrypted and atomic | ~ms |
 
 **New tables / fields added in Sprint 4:**
 
 | Table / Key | Content | Feature |
 |---|---|---|
-| `analytics_cache` (Room table) | Cached earnings data with timestamp (5-min TTL validation) | BQ4 — Analytics Dashboard |
-| `calendar_events` (Room table) | Job events with start/end times for timeline display and conflict detection | Job Calendar Timeline |
-| `user_goals` (DataStore) | Savings goal target amount and currency, persisted across sessions | BQ4 — Savings Goal Tracker |
+| `payment_info` (Room table) | userId, daviplata, phone, rutUrl, cedulaUrl, pendingUploadRut, pendingUploadCedula, updatedAt | PaymentDocumentsScreen — Isabella Lozano |
+| `analytics_cache` (Room table) | Cached earnings data with timestamp (5-min TTL validation) | BQ16 — Analytics Dashboard — Nicolás Torres |
+| `calendar_events` (Room table) | Job events with start/end times for timeline display and conflict detection | Job Calendar — Nicolás Torres |
+| `user_goals` (DataStore) | Savings goal target amount and currency, persisted across sessions | BQ16 — Savings Goal Tracker — Nicolás Torres |
 
-**CRUD operations — BQ4 Analytics Cache example:**
+**CRUD operations — PaymentInfoEntity example (Isabella Lozano):**
+
+```kotlin
+// app/src/main/java/com/example/goatly/data/local/PaymentInfoDao.kt
+// Isabella — Sprint 4: Local Storage — PaymentInfoDao
+
+@Insert(onConflict = OnConflictStrategy.REPLACE)
+suspend fun insertOrReplace(paymentInfo: PaymentInfoEntity)
+
+@Query("SELECT * FROM payment_info WHERE userId = :userId")
+suspend fun getByUserId(userId: Int): PaymentInfoEntity?
+
+@Query("UPDATE payment_info SET rutUrl = :url, pendingUploadRut = 0, updatedAt = :updatedAt WHERE userId = :userId")
+suspend fun updateRutUrl(userId: Int, url: String, updatedAt: Long = System.currentTimeMillis())
+
+@Query("UPDATE payment_info SET pendingUploadRut = 1 WHERE userId = :userId")
+suspend fun markRutPending(userId: Int)
+```
+
+**CRUD operations — BQ16 Analytics Cache example (Nicolás Torres):**
 
 ```kotlin
 // app/src/main/java/com/example/goatly/data/local/AnalyticsCache.kt
@@ -757,109 +828,98 @@ class AnalyticsCache {
     companion object {
         private const val CACHE_VALIDITY_MINUTES = 5
     }
-    
+
     fun isCacheValid(lastFetch: Long): Boolean {
         val age = System.currentTimeMillis() - lastFetch
         return age < (CACHE_VALIDITY_MINUTES * 60 * 1000)
     }
 }
-
-// In AnalyticsViewModel.kt
-suspend fun loadAnalytics() = coroutineScope {
-    val lastFetch = analyticsDao.getLastFetchTime() ?: 0L
-    
-    if (AnalyticsCache.isCacheValid(lastFetch)) {
-        val cached = analyticsDao.getCachedAnalytics()
-        if (cached != null) {
-            _analytics.value = cached
-            return@coroutineScope
-        }
-    }
-    
-    // Cache miss or invalid — parallel fetch
-    val deferredApps = async(Dispatchers.IO) { 
-        apiService.getApplications() 
-    }
-    val deferredOffers = async(Dispatchers.IO) { 
-        apiService.getOffers() 
-    }
-    
-    val apps = deferredApps.await()
-    val offers = deferredOffers.await()
-    
-    val analytics = computeAnalytics(apps, offers)
-    analyticsDao.insertAnalytics(analytics)
-    _analytics.value = analytics
-}
 ```
 
 ---
 
-#### Multi-Threading Strategy
+#### Multi-Threading Strategy — Kotlin
 
 Kotlin uses **coroutines** (Kotlin's native async model on Android) for lightweight concurrency. Sprint 4 introduces parallel loading patterns leveraging `async`/`await` with explicit `Dispatchers.IO` for network and database operations.
 
-**Pattern 1 — Dual `async(Dispatchers.IO)` for parallel data fetch:**
+**Pattern 1 — Dual `async(Dispatchers.IO)` for parallel analytics fetch (Nicolás Torres):**
 
 ```kotlin
 // app/src/main/java/com/example/goatly/ui/analytics/AnalyticsViewModel.kt
 suspend fun loadAnalyticsData() = coroutineScope {
     val deferredApplications = async(Dispatchers.IO) {
-        try {
-            apiService.fetchApplications()
-        } catch (e: Exception) {
-            analyticsDao.getApplications()  // Room fallback
-        }
+        try { apiService.fetchApplications() }
+        catch (e: Exception) { analyticsDao.getApplications() }
     }
-    
+
     val deferredOffers = async(Dispatchers.IO) {
-        try {
-            apiService.fetchOffers()
-        } catch (e: Exception) {
-            analyticsDao.getOffers()  // Room fallback
-        }
+        try { apiService.fetchOffers() }
+        catch (e: Exception) { analyticsDao.getOffers() }
     }
-    
+
     val applications = deferredApplications.await()
     val offers = deferredOffers.await()
-    
+
     val metrics = calculateMetrics(applications, offers)
     _analyticsState.value = AnalyticsUiState.Success(metrics)
 }
-
-fun calculateMetrics(apps: List<Application>, offers: List<Offer>): AnalyticsMetrics {
-    val byCategory = apps.groupBy { it.offer?.category }
-        .mapValues { (_, group) -> 
-            AnalyticsByCategory(
-                totalEarnings = group.sumOf { it.offer?.valueCoP?.toFloat() ?: 0f },
-                hoursWorked = group.sumOf { it.offer?.durationHours?.toFloat() ?: 0f },
-                hourlyRate = (group.sumOf { it.offer?.valueCoP ?: 0.0 }.toInt()) 
-                    / maxOf(1, group.sumOf { (it.offer?.durationHours ?: 0.0).toInt() })
-            )
-        }
-    return AnalyticsMetrics(byCategory = byCategory)
-}
 ```
 
-**Pattern 2 — DataStore persistence for non-network data (savings goals):**
+**Pattern 2 — Dual `async(Dispatchers.IO)` for parallel document upload + Room write (Isabella Lozano):**
+
+```kotlin
+// app/src/main/java/com/example/goatly/ui/payment/PaymentDocumentsViewModel.kt
+// Isabella — Sprint 4: Multi-threading — 2 async(Dispatchers.IO) in parallel
+// Coroutine 1: uploads RUT + cedula to Supabase Storage via backend
+// Coroutine 2: persists daviplata + phone to Room
+// Total time = max(t_upload, t_roomWrite) instead of t_upload + t_roomWrite
+
+val saveTextAsync = async(Dispatchers.IO) {
+    Log.d("GOATLY_MT", "Coroutine 2 START: saving text to Room userId=$userId")
+    val entity = PaymentInfoEntity(
+        userId = userId,
+        daviplata = daviplata.trim(),
+        phone = phone.trim(),
+        rutUrl = current?.rutUrl,
+        cedulaUrl = current?.cedulaUrl
+    )
+    db.paymentInfoDao().insertOrReplace(entity)
+    Log.d("GOATLY_MT", "Coroutine 2 DONE: text saved to Room")
+    entity
+}
+
+val uploadFilesAsync = async(Dispatchers.IO) {
+    Log.d("GOATLY_MT", "Coroutine 1 START: uploading files userId=$userId")
+    var rutUrl: String? = null
+    var rutPending = false
+    if (rutUri != null) {
+        try {
+            val result = api.uploadRut("Bearer $token", buildMultipartPart(context, rutUri, "file"))
+            rutUrl = result.rutUrl
+            Log.d("GOATLY_MT", "Coroutine 1 — RUT upload SUCCESS")
+        } catch (e: IOException) {
+            rutPending = true
+            Log.d("GOATLY_EVC", "Coroutine 1 — RUT upload PENDING (no network)")
+        }
+    }
+    // same pattern for cedula
+    Log.d("GOATLY_MT", "Coroutine 1 DONE")
+}
+
+val savedEntity = saveTextAsync.await()
+val uploadResult = uploadFilesAsync.await()
+// withContext(Dispatchers.Main) updates UI when both coroutines complete
+```
+
+**Pattern 3 — DataStore atomic writes for savings goals (Nicolás Torres):**
 
 ```kotlin
 // app/src/main/java/com/example/goatly/data/local/UserPreferences.kt
-object UserPreferencesRepository {
-    suspend fun setSavingsGoal(amount: Double, currency: String) {
-        dataStore.edit { preferences ->
-            preferences[SAVINGS_GOAL_AMOUNT] = amount
-            preferences[SAVINGS_GOAL_CURRENCY] = currency
-        }
+suspend fun setSavingsGoal(amount: Double, currency: String) {
+    dataStore.edit { preferences ->
+        preferences[SAVINGS_GOAL_AMOUNT] = amount
+        preferences[SAVINGS_GOAL_CURRENCY] = currency
     }
-    
-    fun getSavingsGoalFlow(): Flow<UserGoals> = dataStore.data
-        .map { preferences ->
-            UserGoals(
-                targetAmount = preferences[SAVINGS_GOAL_AMOUNT] ?: 0.0,
-                currency = preferences[SAVINGS_GOAL_CURRENCY] ?: "COP"
-            )
-        }
 }
 ```
 
@@ -870,82 +930,90 @@ object UserPreferencesRepository {
 | `async(Dispatchers.IO)` + `await` (dual parallel) | Analytics Dashboard (apps + offers) | Parallel fetch — time = max(t_apps, t_offers) instead of sum | Nicolás Torres |
 | Room query on `Dispatchers.IO` | Offline fallback in analytics VM | Non-blocking database read without blocking UI thread | Nicolás Torres |
 | DataStore (atomic transactions) | Savings goal persistence | Typed, encrypted, atomic preference updates across app lifecycle | Nicolás Torres |
-| Calendar event queries | Timeline date grouping and conflict detection | Efficient Room queries for date-based filtering and time-range overlaps | Nicolás Torres |
-| [S4] [Pattern name] | [Feature] | [Purpose] | [Teammate name] |
+| `async(Dispatchers.IO)` + `await` (dual parallel) | PaymentDocumentsScreen save | Parallel upload + Room write — time = max(t_upload, t_write) | Isabella Lozano |
+| `combine()` + `distinctUntilChanged()` | HomeViewModel filter recomputation | Eliminates redundant applyFilters() calls when inputs have not changed | Isabella Lozano |
+| Calendar event queries on `Dispatchers.IO` | Timeline date grouping and conflict detection | Efficient Room queries for date-based filtering | Nicolás Torres |
+| [S4] [Pattern name] | [Feature] | [Purpose] | Andrés Cárdenas |
 
 ---
 
-#### Caching Strategy
+#### Caching Strategy — Kotlin
 
-Sprint 4 applies a **3-tier cache stack** (in-memory TTL validation → Room persistence → network fallback) to all analytics and calendar operations.
+Sprint 4 applies a **3-tier cache stack** to all new features.
 
 **Cache stack (Kotlin Student App):**
 
 | Layer | Technology | Latency | Persistence | Applied To |
 |---|---|---|---|---|
-| 1 | In-memory TTL validation (5 min) | ~μs | Session only | Analytics data (earnings, goals) |
-| 2 | Room (SQLite) | ~ms | Across restarts | Applications, offers, analytics snapshots |
+| 1 | In-memory singleton (TTL validation) | ~μs | Session only | PaymentInfoCache (TTL 10 min), OfferCache (TTL 5 min), ApplicationsViewModel in-memory cache |
+| 2 | Room (SQLite) | ~ms | Across restarts | Applications, offers, payment info, analytics snapshots |
 | 3 | FastAPI backend (HTTP) | ~s | Source of truth | Real-time data fetch on cache miss |
 
-**Cache-first read pattern — BQ4 Analytics:**
+**Cache-first read pattern — PaymentInfoCache (Isabella Lozano):**
+
+```kotlin
+// app/src/main/java/com/example/goatly/data/local/PaymentInfoCache.kt
+// Isabella — Sprint 4: Caching — PaymentInfoCache singleton, TTL 10 min
+// Fallback chain: PaymentInfoCache (RAM) → Room (payment_info table) → backend (GET /users/me)
+
+object PaymentInfoCache {
+    private const val TTL_MS = 10 * 60 * 1000L
+    private var cachedData: PaymentInfoEntity? = null
+    private var cachedAt: Long = 0L
+
+    fun get(userId: Int): PaymentInfoEntity? {
+        val data = cachedData ?: return null
+        if (data.userId != userId) {
+            Log.d("GOATLY_LRU", "PaymentInfoCache MISS — userId mismatch")
+            return null
+        }
+        val age = System.currentTimeMillis() - cachedAt
+        return if (age < TTL_MS) {
+            Log.d("GOATLY_LRU", "PaymentInfoCache HIT — age=${age}ms userId=$userId")
+            data
+        } else {
+            Log.d("GOATLY_LRU", "PaymentInfoCache MISS — expired age=${age}ms")
+            null
+        }
+    }
+
+    fun put(data: PaymentInfoEntity) {
+        cachedData = data
+        cachedAt = System.currentTimeMillis()
+        Log.d("GOATLY_LRU", "PaymentInfoCache PUT — userId=${data.userId}")
+    }
+
+    fun invalidate() {
+        cachedData = null
+        cachedAt = 0L
+        Log.d("GOATLY_LRU", "PaymentInfoCache INVALIDATED")
+    }
+}
+```
+
+**Cache-first read pattern — BQ16 Analytics (Nicolás Torres):**
 
 ```kotlin
 // app/src/main/java/com/example/goatly/ui/analytics/AnalyticsViewModel.kt
-private val _lastAnalyticsFetch = mutableStateOf(0L)
-
 suspend fun getAnalyticsWithCache(): AnalyticsMetrics {
     val now = System.currentTimeMillis()
     val cacheAgeMinutes = (now - _lastAnalyticsFetch.value) / (60 * 1000)
-    
-    // Layer 1: Check in-memory TTL (5-minute window)
+
     if (cacheAgeMinutes < 5 && _cachedAnalytics != null) {
         return _cachedAnalytics!!
     }
-    
-    // Layer 2: Check Room persistence
+
     val roomData = analyticsDao.getCachedAnalytics()
     if (roomData != null && cacheAgeMinutes < 60) {
         _cachedAnalytics = roomData
         return roomData
     }
-    
-    // Layer 3: Network fetch — parallel async calls
-    val analytics = loadAnalyticsData()  // Uses async(Dispatchers.IO) pattern
-    
-    // Write to both layers
+
+    val analytics = loadAnalyticsData()
     analyticsDao.insertAnalytics(analytics)
     _cachedAnalytics = analytics
     _lastAnalyticsFetch.value = now
-    
     return analytics
-}
-```
-
-**Cache validation for Calendar events:**
-
-```kotlin
-// app/src/main/java/com/example/goatly/ui/calendar/JobCalendarViewModel.kt
-suspend fun getCalendarEventsWithCache(startDate: LocalDate, endDate: LocalDate): List<CalendarEvent> {
-    val lastFetch = calendarDao.getLastFetchTime() ?: 0L
-    val cacheAge = System.currentTimeMillis() - lastFetch
-    
-    val cached = calendarDao.getEventsByDateRange(startDate, endDate)
-    
-    if (cached.isNotEmpty() && cacheAge < (5 * 60 * 1000)) {
-        return cached  // Valid cache — return immediately
-    }
-    
-    // Expired or empty — network fetch in background
-    viewModelScope.launch {
-        val fresh = apiService.getEvents(startDate, endDate).onFailure {
-            return@launch  // Network error — stick with cached data
-        }.getOrNull() ?: return@launch
-        
-        calendarDao.insertEvents(fresh)
-        _events.value = fresh
-    }
-    
-    return cached.ifEmpty { emptyList() }  // Serve stale while fetching
 }
 ```
 
@@ -959,7 +1027,7 @@ suspend fun getCalendarEventsWithCache(startDate: LocalDate, endDate: LocalDate)
 
 **Description:** A new analytics screen answering: *"What is the distribution of application statuses (pending, accepted, rejected) across all offers this semester?"*
 
-Displays a donut chart with counts and percentages per status, plus a per-offer breakdown table. Allows staff to identify bottlenecks in the review pipeline — for example, offers where most applications have been pending for an unusually long time.
+Displays a donut chart with counts and percentages per status, plus a per-offer breakdown table. Allows staff to identify bottlenecks in the review pipeline.
 
 **Backend endpoint:** `GET /analytics/status-distribution?semester=2026-10`
 
@@ -996,7 +1064,7 @@ def get_status_distribution(semester: str, db: Session = Depends(get_db)):
 
 **Description:** A new analytics screen answering: *"What is the average number of days a job offer remains open before being closed or filled?"*
 
-Displays average, minimum, and maximum open duration, plus a histogram of duration distribution buckets (0–7 days, 8–14 days, 15–30 days, 30+ days). Allows the institution to optimize publication durations and plan hiring capacity.
+Displays average, minimum, and maximum open duration, plus a histogram of duration distribution buckets (0–7 days, 8–14 days, 15–30 days, 30+ days).
 
 **Backend endpoint:** `GET /analytics/offer-lifecycle`
 
@@ -1034,8 +1102,6 @@ def get_offer_lifecycle(db: Session = Depends(get_db)):
 
 **Description:** A new analytics screen answering: *"Which staff members have the highest offer-creation rate in the last 30 days?"*
 
-Displays a ranked list with gold/silver/bronze medals for the top 3 entries, showing each staff member's name, number of offers created, and a relative activity bar. Mirrors the structure of the Top Applicants Leaderboard (Sprint 2) but applied to the staff side of the platform.
-
 **Backend endpoint:** `GET /analytics/staff-activity?days=30`
 
 ```python
@@ -1067,16 +1133,16 @@ def get_staff_activity(days: int = 30, db: Session = Depends(get_db)):
 
 ## Kotlin — Student App
 
-### a. [S4] Occasional Job Analytics Dashboard — BQ4 (Nicolás Torres)
+### a. [S4] Occasional Job Analytics Dashboard — BQ16 (Nicolás Torres)
 
 **Description:** A new financial analytics screen answering: *"What are my earnings broken down by category, and how am I progressing towards my savings goal?"*
 
-Displays a hero card with total earnings, hours worked, and computed hourly rate. Includes a savings goal tracker with editable target (persisted via DataStore). Shows earnings distribution by job category with animated horizontal bars. Displays hourly rate by category in tabular format. A yellow offline banner appears when connectivity is unavailable, displaying cached data from the last session.
+Displays a hero card with total earnings, hours worked, and computed hourly rate. Includes a savings goal tracker with editable target (persisted via DataStore). Shows earnings distribution by job category with animated horizontal bars.
 
 **Backend endpoint:** `GET /analytics/student?userId=<id>` (parallel with offers fetch)
 
 ```python
-# app/routers/analytics.py (new endpoint)
+# app/routers/analytics.py
 @router.get("/analytics/student")
 def get_student_analytics(userId: str, db: Session = Depends(get_db)):
     applications = (
@@ -1084,14 +1150,12 @@ def get_student_analytics(userId: str, db: Session = Depends(get_db)):
         .filter(Application.student_id == userId, Application.status == "accepted")
         .all()
     )
-    offers = {app.offer_id: app.offer for app in applications}
-    
     by_category = defaultdict(lambda: {"earnings": 0, "hours": 0})
     for app in applications:
         offer = app.offer
         by_category[offer.category]["earnings"] += offer.valueCop or 0
         by_category[offer.category]["hours"] += offer.durationHours or 0
-    
+
     return {
         "totalEarnings": sum(c["earnings"] for c in by_category.values()),
         "totalHours": sum(c["hours"] for c in by_category.values()),
@@ -1099,26 +1163,26 @@ def get_student_analytics(userId: str, db: Session = Depends(get_db)):
     }
 ```
 
-**Multi-threading:** Dual `async(Dispatchers.IO)` — applications and offers fetched in parallel. Computation happens on UI thread (lightweight aggregation). Room fallback queries also use `Dispatchers.IO` to prevent blocking.
+**Multi-threading:** Dual `async(Dispatchers.IO)` — applications and offers fetched in parallel. Room fallback queries also use `Dispatchers.IO`.
 
 **Eventual Connectivity:** Cache-first with WifiOff banner. Room-persisted analytics snapshots serve offline; background refresh silently updates on reconnect.
 
 **Caching:** 5-minute TTL in-memory validation → Room persistence → network fetch on miss.
 
-**New view:** `OccasionalJobAnalyticsScreen` — hero card (lines 112–178), savings goal tracker (lines 183–249), earnings breakdown (lines 253–308), hourly rate table (lines 312–370), goal editor dialog (lines 382–423).
+**New view:** `OccasionalJobAnalyticsScreen`
 
 ---
 
-### b. [S4] Job Calendar with Timeline & Conflict Detection — (Nicolás Torres)
+### b. [S4] Job Calendar with Timeline & Conflict Detection (Nicolás Torres)
 
 **Description:** A new calendar view answering: *"When are my scheduled job shifts, and are there any time conflicts?"*
 
-Transforms a flat application list into a timeline-based calendar grouped by date. Each date block displays scheduled job events in chronological order with visual timeline indicators (yellow dots for normal shifts, red for conflicts). Includes conflict detection algorithm that identifies overlapping time slots. Animated conflict warning visualization alerts users to scheduling issues. EVC implements cache-first with offline support via Room persistence.
+Transforms a flat application list into a timeline-based calendar grouped by date. Includes conflict detection algorithm that identifies overlapping time slots.
 
-**Backend endpoint:** `GET /calendar/student?userId=<id>&startDate=<date>&endDate=<date>` (parallel fetch)
+**Backend endpoint:** `GET /calendar/student?userId=<id>&startDate=<date>&endDate=<date>`
 
 ```python
-# app/routers/calendar.py (new endpoint)
+# app/routers/calendar.py
 @router.get("/calendar/student")
 def get_student_calendar(userId: str, startDate: str, endDate: str, db: Session = Depends(get_db)):
     events = (
@@ -1132,29 +1196,119 @@ def get_student_calendar(userId: str, startDate: str, endDate: str, db: Session 
         )
         .all()
     )
-    return [
-        {
-            "id": e.id,
-            "title": e.title,
-            "startTime": e.start_time,
-            "endTime": e.end_time,
-            "date": e.start_date
-        }
-        for e in events
-    ]
+    return [{"id": e.id, "title": e.title, "startTime": e.start_time, "endTime": e.end_time, "date": e.start_date} for e in events]
 ```
 
-**Multi-threading:** Parallel `async(Dispatchers.IO)` for applications and offers fetch (lines 81–107). Calendar event queries on Room use `Dispatchers.IO` for date grouping (lines 276–282).
+**Multi-threading:** Parallel `async(Dispatchers.IO)` for applications and offers fetch. Calendar event queries on Room use `Dispatchers.IO` for date grouping.
 
-**Eventual Connectivity:** Cache-first from Room (lines 79–107). EVC banner displays "Sin conexión — datos guardados" when offline. Background refresh on reconnect.
+**Eventual Connectivity:** Cache-first from Room. EVC banner displays "Sin conexión — datos guardados" when offline.
 
-**Caching:** 5-minute TTL in-memory check → Room query (cached events) → network fetch on miss. AnalyticsCache validates freshness (app/src/main/java/com/example/goatly/data/local/AnalyticsCache.kt).
+**Caching:** 5-minute TTL in-memory check → Room query → network fetch on miss.
 
-**New view:** `JobCalendarScreen` — date grouping (lines 276–282), timeline indicator (lines 315–346), conflict detection (lines 154–167), compact card layout (lines 348–391).
+**New view:** `JobCalendarScreen`
 
 ---
 
-### [S4] [Feature name] — [BQ number] ([Assigned member])
+### c. [S4] Payment Documents Upload — Isabella Lozano
+
+**Description:** A new screen allowing students to upload the documents required to receive payment for accepted occasional jobs: RUT vigente (PDF or image), cédula de ciudadanía (PDF or image), Daviplata account number, and phone number. Accessible from `StudentProfileScreen` via the "Documentos" button.
+
+Text fields (Daviplata, phone) are always persisted in Room regardless of network state. File uploads (RUT, cédula) are sent to Supabase Storage via the backend. If the network is unavailable at upload time, the fields are marked as `pendingUploadRut = true` / `pendingUploadCedula = true` in Room and a yellow offline banner is displayed.
+
+**Backend endpoints:**
+
+```python
+# app/routers/users.py — Isabella Sprint 4
+
+# POST /users/me/rut
+# Uploads RUT document (PDF or image) to Supabase Storage bucket "Documents".
+# Allowed MIME types: image/jpeg, image/png, image/jpg, application/pdf.
+# Saves public URL in users.rut_url. Deletes previous file if one exists.
+
+# DELETE /users/me/rut
+# Removes RUT file from Supabase Storage and clears users.rut_url.
+
+# POST /users/me/cedula
+# Uploads cedula document (PDF or image) to Supabase Storage bucket "Documents".
+# Saves public URL in users.cedula_url. Deletes previous file if one exists.
+
+# DELETE /users/me/cedula
+# Removes cedula file from Supabase Storage and clears users.cedula_url.
+
+# Migration: columns rut_url VARCHAR(500) and cedula_url VARCHAR(500)
+# added to users table via Alembic migration e378ec0005ff_add_payment_documents.py
+```
+
+**Multi-threading:** `savePaymentDocuments()` in `PaymentDocumentsViewModel` launches 2 `async(Dispatchers.IO)` coroutines in parallel:
+
+```kotlin
+// app/src/main/java/com/example/goatly/ui/payment/PaymentDocumentsViewModel.kt
+// Isabella — Sprint 4: Multi-threading — 2 async(Dispatchers.IO) in parallel
+
+val saveTextAsync = async(Dispatchers.IO) {
+    Log.d("GOATLY_MT", "Coroutine 2 START: saving text to Room userId=$userId")
+    db.paymentInfoDao().insertOrReplace(entity)
+    Log.d("GOATLY_MT", "Coroutine 2 DONE: text saved to Room")
+    entity
+}
+
+val uploadFilesAsync = async(Dispatchers.IO) {
+    Log.d("GOATLY_MT", "Coroutine 1 START: uploading files userId=$userId")
+    if (rutUri != null) {
+        try {
+            val result = api.uploadRut("Bearer $token", buildMultipartPart(context, rutUri, "file"))
+            rutUrl = result.rutUrl
+            Log.d("GOATLY_MT", "Coroutine 1 — RUT upload SUCCESS url=$rutUrl")
+        } catch (e: IOException) {
+            rutPending = true
+            Log.d("GOATLY_EVC", "Coroutine 1 — RUT upload PENDING (no network)")
+        }
+    }
+    if (cedulaUri != null) {
+        try {
+            val result = api.uploadCedula("Bearer $token", buildMultipartPart(context, cedulaUri, "file"))
+            cedulaUrl = result.cedulaUrl
+            Log.d("GOATLY_MT", "Coroutine 1 — cedula upload SUCCESS url=$cedulaUrl")
+        } catch (e: IOException) {
+            cedulaPending = true
+            Log.d("GOATLY_EVC", "Coroutine 1 — cedula upload PENDING (no network)")
+        }
+    }
+    Log.d("GOATLY_MT", "Coroutine 1 DONE")
+}
+
+val savedEntity = saveTextAsync.await()
+val (rutUrl, cedulaUrl, pending) = uploadFilesAsync.await()
+// withContext(Dispatchers.Main) updates UI when both coroutines complete
+```
+
+Total time = max(t_upload, t_roomWrite) instead of t_upload + t_roomWrite.
+
+**Eventual Connectivity:** If upload fails due to `IOException`, `pendingUploadRut` and/or `pendingUploadCedula` are set to `true` in `PaymentInfoEntity`. A yellow WifiOff banner is shown: "Sin conexión — el texto se guardó. Los archivos se subirán cuando haya red." Text fields are always saved to Room. Logcat tag: `GOATLY_EVC`.
+
+**Caching:** `PaymentInfoCache` singleton with TTL of 10 minutes. Fallback chain: `PaymentInfoCache` (RAM, ~μs) → Room `payment_info` table (~ms) → backend `GET /users/me` (~s). Logcat tag: `GOATLY_LRU`.
+
+**New view:** `PaymentDocumentsScreen` — `app/src/main/java/com/example/goatly/ui/payment/PaymentDocumentsScreen.kt`
+
+---
+
+### d. [S4] Application History — BQ Type 2 — Isabella Lozano
+
+**Description:** A new screen answering: *"What is the history of my application statuses over time?"* Displays the student's applications in reverse chronological order with status chips (Aceptada/Pendiente/Rechazada) and a summary card at the top showing total, accepted, pending, and rejected counts. Data is sourced from `GET /applications/my` (existing endpoint) already loaded in `ApplicationsViewModel`. No new backend endpoint required.
+
+**Backend endpoint:** `GET /applications/my` (existing — returns applications with `created_at`, `status`, and nested `offer.title`)
+
+**Multi-threading:** Reuses `ApplicationsViewModel` which already uses `async(Dispatchers.IO)` for parallel fetching of applications, top offers, and semester averages. `ApplicationHistoryScreen` sorts the list by `createdAt` descending using a `remember(uiState)` block — lightweight O(n log n) sort on an already-loaded list.
+
+**Eventual Connectivity:** Fully served by `ApplicationsViewModel`'s offline fallback chain: in-memory `_allApplicationsCache` → Room `ApplicationDao` → empty state with error message. When offline, a yellow WifiOff banner is displayed: "Sin conexión — mostrando datos guardados". Logcat tag: `GOATLY_EVC`.
+
+**Caching:** Reuses `ApplicationsViewModel`'s in-memory `_allApplicationsCache` (session) and Room `ApplicationDao` (cross-session). No additional cache layer needed.
+
+**New view:** `ApplicationHistoryScreen` — `app/src/main/java/com/example/goatly/ui/payment/ApplicationHistoryScreen.kt`
+
+---
+
+### e. [S4] [Feature name — Andrés] ([Assigned member])
 
 **Description:**
 
@@ -1195,15 +1349,15 @@ def get_student_calendar(userId: str, startDate: str, endDate: str, db: Session 
 
 | BQ | Question | Sprint | Implemented By |
 |---|---|---|---|
-| | [S2] Student login & profile management | Sprint 2 | |
-| | [S2] Job offer browsing with GPS mapping | Sprint 2 | |
-| | [S2] Application submission & form validation | Sprint 2 | |
-| **BQ12** | Average GPA of students who applied to this offer | Sprint 3 | Isabella Lozano |
-| **BQ13** | Student average rating breakdown by dimension | Sprint 3 | Nicolás Torres |
-| **BQ14** | Applications per student per semester | Sprint 3 | Andrés Cárdenas |
-| **BQ4** | Earnings breakdown by category & savings goal tracking | Sprint 4 | Nicolás Torres |
-| | [S4] [Question] | Sprint 4 | [Teammate] |
-| | [S4] [Question] | Sprint 4 | [Teammate] |
+| BQ1 | Application status breakdown (pending, accepted, rejected) | Sprint 2 | Nicolás Torres |
+| BQ4 | Job offers with the highest number of applications | Sprint 2 | Andrés Cárdenas |
+| BQ5 | Most common academic program among registered students | Sprint 2 | Isabella Lozano |
+| BQ12 | Average GPA of students who applied to this offer | Sprint 3 | Isabella Lozano |
+| BQ13 | Student average rating breakdown by dimension | Sprint 3 | Nicolás Torres |
+| BQ14 | Applications per student per semester | Sprint 3 | Andrés Cárdenas |
+| BQ16 | Earnings breakdown by category and savings goal tracking | Sprint 4 | Nicolás Torres |
+| BQ — Application History | History of application statuses over time | Sprint 4 | Isabella Lozano |
+| [S4] [BQ] | [Question] | Sprint 4 | Andrés Cárdenas |
 
 ## All New Views — Flutter Sprint 4
 
@@ -1219,7 +1373,9 @@ def get_student_calendar(userId: str, startDate: str, endDate: str, db: Session 
 |---|---|
 | `OccasionalJobAnalyticsScreen` | Nicolás Torres |
 | `JobCalendarScreen` | Nicolás Torres |
-| `[S4] [View name]` | [Teammate name] |
+| `PaymentDocumentsScreen` | Isabella Lozano |
+| `ApplicationHistoryScreen` | Isabella Lozano |
+| `[S4] [View name]` | Andrés Cárdenas |
 
 ## Strategies Summary — Flutter Sprint 4
 
@@ -1234,7 +1390,7 @@ def get_student_calendar(userId: str, startDate: str, endDate: str, db: Session 
 
 | Strategy | Implementation | Sprint introduced |
 |---|---|---|
-| **Eventual Connectivity** | WifiOff icon banner + cache-first Room persistence → network fetch with exponential backoff on error | S4 |
-| **Local Storage** | 2-tier: Room (applications, offers, analytics snapshots) + DataStore (typed Proto preferences for user settings, goals) with atomic transactions | S4 |
-| **Multi-threading** | `async(Dispatchers.IO)` for parallel network/DB operations (e.g., applications + offers fetch simultaneously); DataStore atomic writes; Room queries on IO dispatcher | S4 |
-| **Caching** | 3-tier: in-memory TTL validation (5 min) → Room persistence (across restarts) → FastAPI backend (source of truth) with cache-first reads and silent background refresh | S4 |
+| **Eventual Connectivity** | WifiOff icon banner + cache-first Room persistence. Text data always saved to Room offline. File uploads marked as pending (pendingUploadRut/pendingUploadCedula) and retried on reconnect. ApplicationsViewModel serves cached data from Room when offline. | S2 → extended S4 |
+| **Local Storage** | 2-tier: Room (GoatlyDatabase v2 — offers, applications, payment_info, analytics snapshots, calendar events) + DataStore (typed Proto preferences: language, dark mode, savings goals). Migration MIGRATION_1_2 adds payment_info table. | S2 → extended S4 |
+| **Multi-threading** | `async(Dispatchers.IO)` for parallel network/DB operations. PaymentDocumentsViewModel: 2 parallel coroutines (upload + Room write). HomeViewModel: `combine()` + `distinctUntilChanged()` eliminates redundant filter recomputations. ApplicationsViewModel: triple parallel async for apps + top offers + semester averages. | S2 → extended S4 |
+| **Caching** | 3-tier: in-memory singleton TTL validation (PaymentInfoCache 10 min, OfferCache 5 min) → Room persistence (across restarts) → FastAPI backend (source of truth). Cache-first reads with silent background refresh on reconnect. | S2 → extended S4 |

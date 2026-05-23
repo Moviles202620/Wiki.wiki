@@ -75,7 +75,8 @@ Future<void> loadAllAnalytics() async {
 
 **Profiler observation (before):** The CPU flame chart shows three sequential blue blocks separated by idle periods while awaiting each response. The `FutureBuilder` for each dashboard card rebuilds independently, producing three distinct `Element.rebuild` cycles.
 
-> 📸 **[Insert Flutter DevTools — CPU Profiler screenshot BEFORE here]**
+<img width="1472" height="694" alt="image" src="https://github.com/user-attachments/assets/6c679329-43fc-4a8d-b192-0ff9c99a7cb7" />
+
 
 **Optimization implemented — `Future.wait` + LRU cache check:**
 
@@ -114,7 +115,8 @@ Future<void> loadAllAnalytics() async {
 
 **Result:** Load time reduced from ~2.1 s to ~max(800, 600, 700) ms ≈ 800 ms. A single `notifyListeners()` at the end replaces three cascading rebuilds, eliminating the redundant `Element.rebuild` cycles visible in the flame chart.
 
-> 📸 **[Insert Flutter DevTools — CPU Profiler screenshot AFTER here]**
+<img width="1472" height="642" alt="image" src="https://github.com/user-attachments/assets/2c2bb46a-fd9a-46ef-b7cd-67c8fdf31a6b" />
+
 
 ---
 
@@ -136,7 +138,8 @@ CachedNetworkImage(
 
 **Profiler observation (before):** Memory heap shows spikes on scroll as Flutter decodes full-resolution images. Frame timeline shows repeated red bars (>16 ms) on fast scroll.
 
-> 📸 **[Insert Flutter DevTools — Memory screenshot BEFORE here]**
+<img width="1472" height="656" alt="image" src="https://github.com/user-attachments/assets/466fae75-fce7-49ce-9d68-fb78d528b33f" />
+
 
 **Optimization implemented:**
 
@@ -180,8 +183,10 @@ ListView.builder(
 
 **Result:** Memory usage reduced from ~200 MB to ~40 MB for a 20-card list. Frame timeline shows consistent 60 fps on fast scroll (no red bars).
 
-> 📸 **[Insert Flutter DevTools — Memory screenshot AFTER here]**
-> 📸 **[Insert Flutter DevTools — Frame Timeline screenshot AFTER here]**
+<img width="1472" height="646" alt="image" src="https://github.com/user-attachments/assets/6b8c8a84-1377-4e9a-a4dc-27e63ba9042a" />
+
+<img width="1472" height="620" alt="image" src="https://github.com/user-attachments/assets/4bd4f48f-c137-414d-a0f4-db5ec67bc1d8" />
+
 
 ---
 
@@ -206,8 +211,10 @@ TextField(
 
 **Profiler observation (before):** The CPU flame chart shows a solid "wall of blue" — an unbroken block of CPU activity spanning the entire typing session (~1.2 s). Multiple repeated "mountain" shapes appear at intervals, each representing a complete `_drawFrame` cycle. The Timeline Events view shows red jank bars for frames exceeding 16 ms.
 
-> 📸 **[Insert Flutter DevTools — CPU Profiler screenshot BEFORE here]**
-> 📸 **[Insert Flutter DevTools — Timeline Events screenshot BEFORE here]**
+<img width="1472" height="626" alt="image" src="https://github.com/user-attachments/assets/0e6b5aec-a4ca-47a7-9631-a482fa9a2335" />
+
+<img width="1472" height="538" alt="image" src="https://github.com/user-attachments/assets/1c9904c3-0139-405f-9a54-766197077fbe" />
+
 
 **Optimization implemented — 500 ms debounce `Timer`:**
 
@@ -246,8 +253,10 @@ class _ApplicationsSearchScreenState extends State<ApplicationsSearchScreen> {
 
 **Result:** Typing "ingenieria" in under 500 ms now produces only 1 rebuild instead of 9. The CPU flame chart shows large idle gaps during the typing phase and a single processing event at the end. Red jank bars disappear from the Timeline Events view, confirming stable 60 fps.
 
-> 📸 **[Insert Flutter DevTools — CPU Profiler screenshot AFTER here]**
-> 📸 **[Insert Flutter DevTools — Timeline Events screenshot AFTER here]**
+<img width="1472" height="626" alt="image" src="https://github.com/user-attachments/assets/7c4b4519-074b-4ad3-b025-5bcb9be09d36" />
+
+<img width="1472" height="550" alt="image" src="https://github.com/user-attachments/assets/660204cc-c41d-4b8b-9306-58148e5c5083" />
+
 
 ---
 

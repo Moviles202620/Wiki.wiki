@@ -420,7 +420,8 @@ val stats = when (val s = uiState) {
 
 **Profiler observation (before):**
 
-> 📸 **[Insert Android Studio CPU Profiler screenshot BEFORE here]**
+<img width="1592" height="511" alt="image" src="https://github.com/user-attachments/assets/06e67a1a-24ca-4171-b1e2-e9d962a736c7" />
+
 >
 > CPU Profiler (Callstack Sample) shows that toggling filter chips or typing in the search bar produces repeated recomposition blocks for the entire `MyApplicationsScreen` composable tree. The `apps` and `stats` derivations appear in every recomposition cycle even when `uiState` has not changed — observable as redundant `MyApplicationsScreen` entries in the flame chart at high frequency.
 

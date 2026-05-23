@@ -295,7 +295,8 @@ items(apps, key = { app -> app.id }) { app ->
 
 **Result:**
 
-> 📸 **[Insert Android Studio Profiler screenshot AFTER here]**
+<img width="1710" height="745" alt="image" src="https://github.com/user-attachments/assets/9320b4d1-e7fd-437f-9cb4-7688a0ef69ef" />
+
 >
 > CPU usage reduced from ~21% to ~10% during rapid filter toggling (52% reduction). Frame timeline jank bars decreased significantly; sustained 60 FPS achieved during filter transitions. Compose Layout thread flamechart shows 60-70% fewer recomposition calls. Stable item keying allows Compose to recognize that ApplicationCard instances with matching `app.id` values should preserve internal state and skip unnecessary rebuilds.
 

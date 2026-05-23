@@ -1117,3 +1117,5 @@ coroutineScope {
 | **Local Storage** | 3-tier: Room (`AppDatabase` v2 — applications with ratingStatus, GoatlyDatabase — offers, payment_info, analytics, calendar) + DataStore (savings goals, preferences) + SharedPreferences (JWT, pending queues). Migration MIGRATION_1_2 adds `ratingStatus` column. | S2 → extended S4 |
 | **Multi-threading** | `async(Dispatchers.IO)` dual parallel for rating submission (network + Room), analytics (apps + offers), and payment documents (upload + Room write). `combine()` + `distinctUntilChanged()` for filter recomputation. `derivedStateOf` for Compose memoization. | S2 → extended S4 |
 | **Caching** | 3-tier: in-memory TTL singletons (PaymentInfoCache 10 min, OfferCache 5 min) → Room (cross-session) → FastAPI backend. Cache invalidated via `_ratingSubmitted` SharedFlow after successful rating. | S2 → extended S4 |
+
+## Ethics Video

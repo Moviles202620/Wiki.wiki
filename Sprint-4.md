@@ -463,8 +463,9 @@ val currentStats = stats  // local val for Kotlin smart cast compatibility
 
 **Result:**
 
-> 📸 **[Insert Android Studio CPU Profiler screenshot AFTER here]**
->
+<img width="1710" height="745" alt="image" src="https://github.com/user-attachments/assets/f00f5e2a-19aa-4d39-a37d-3f5627615c3a" />
+
+
 > After applying `derivedStateOf`, the CPU flame chart shows that `apps` and `stats` derivations no longer appear in every recomposition cycle. Recompositions triggered by `isOffline` or `ratingStats` state changes no longer re-execute the list derivation logic. The flame chart shows fewer and shorter recomposition blocks for `MyApplicationsScreen`, with the derivation work consolidated only to frames where `uiState`, `searchQuery`, or `filteredApplications` actually changed.
 
 ---

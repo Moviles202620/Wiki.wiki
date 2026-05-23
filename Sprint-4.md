@@ -1119,3 +1119,5 @@ coroutineScope {
 | **Caching** | 3-tier: in-memory TTL singletons (PaymentInfoCache 10 min, OfferCache 5 min) → Room (cross-session) → FastAPI backend. Cache invalidated via `_ratingSubmitted` SharedFlow after successful rating. | S2 → extended S4 |
 
 ## Ethics Video
+
+Link: https://www.youtube.com/watch?v=GCJj2DmBCAM
